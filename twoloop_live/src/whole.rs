@@ -139,7 +139,7 @@ pub fn evaluate(library: &Library, channel: Channel, loops: &BTreeSet<Loops>, ev
     // Only loops that no graph has need no products.
     if loops.iter().any(|l| !elsewhere.iter().any(|e| e.0 == *l)) {
         step("products of one-loop integrals")?;
-        evaluations.push(library.factors(channel)?.evaluate(event, options.threads, 0.1 * options.accuracy, context)?);
+        evaluations.push(library.factors(channel)?.evaluate(event, options.threads, 0.1 * options.accuracy.min(Options::default().accuracy), context)?);
     }
     cost.products = spent();
     let mut others: Vec<(Known, Vec<KnownSum>)> = vec![];

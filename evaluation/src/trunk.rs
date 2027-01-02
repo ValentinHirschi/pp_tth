@@ -48,6 +48,7 @@ impl TwoLoop for Trunk {
         // The scale that has the same place beside the top mass of the library.
         let mu = nearest(&Rational::from(r.mu_squared / Rational::from(&p.mt * &p.mt))).sqrt() * nearest(&Rational::from(TOP));
         // The poles alone follow from one loop.
+        monitor.forecast().step("predicted poles");
         let poles = whole::predicted_poles(channel, &event, form, mu).map_err(refused)?;
         let wanted: BTreeSet<Loops> = r.terms.iter().filter(|t| !t.poles).flat_map(loops).collect();
         let (mut parts, mut report) = (vec![], None);
@@ -70,7 +71,7 @@ impl Trunk {
 
     /// The parts with these closed loops, from memory or calculated; and where finished parts are kept.
     fn whole(&self, channel: live::Channel, wanted: &BTreeSet<Loops>, event: &Event, r: &Request, monitor: &Monitor) -> Result<(Arc<Whole>, String)> {
-        let Settings { data, save, memory, start, second_start } = r.settings;
+        let Settings { data, save, memory, start, second_start, one_set } = r.settings;
         if !(*memory > 0.0 && memory.is_finite()) {
             return Err(Error::InvalidInput(format!("the memory must be a positive number of GiB, not {memory}")));
         }
@@ -84,10 +85,11 @@ impl Trunk {
             memory: (memory * (1u64 << 30) as f64) as u64,
             save: Some(save.join("parts")),
             watch: Some(Watching(Arc::new(Watcher(monitor.forecast().clone())))),
-            accuracy: r.precision,
+            // One set cannot reach much, and a repetition with more digits would not change that; the answer is judged by its errors.
+            accuracy: if *one_set { f64::MAX } else { r.precision },
             ..Options::default()
         };
-        let key = format!("{channel:?} {:?} {:e} {} {:?} {:?}", event.invariants, options.accuracy, data.display(), options.start, options.second_start);
+        let key = format!("{channel:?} {one_set} {:?} {:e} {} {:?} {:?}", event.invariants, options.accuracy, data.display(), options.start, options.second_start);
         let last = || self.last.lock().unwrap_or_else(|e| e.into_inner());
         if let Some((_, found)) = last().iter().find(|x| x.0 == key && x.1.loops.is_superset(wanted)) {
             return Ok((found.clone(), save.display().to_string()));
@@ -100,7 +102,10 @@ impl Trunk {
         if !live::licensed() {
             return Err(Error::Licence(format!("no valid licence of Symbolica was found. {}", crate::licence::status().summary)));
         }
-        let library = Library::open(&data, &save.join("records")).map_err(|e| missing(e.to_string()))?;
+        let mut library = Library::open(&data, &save.join("records")).map_err(|e| missing(e.to_string()))?;
+        if *one_set {
+            library.one_set(false).map_err(refused)?;
+        }
         if !library.names().any(|n| n.0 == name) {
             return Err(missing("the data of this channel are not installed".into()));
         }

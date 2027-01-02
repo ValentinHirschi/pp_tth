@@ -29,6 +29,7 @@ class Calculator(_core.Calculator):
     ``data``: folder of the data, by default ``$PP_TTH_DATA_DIR`` or ``~/.local/share/pp_tth``; ``pp_tth.data("fetch")`` fills it.
     ``start``: name of the stored event from which the integrals are carried to the point; by default the nearest for each part.
     ``second_start``: carry them over a second way too and compare; twice the time. Without it a call warns "way not guarded".
+    ``one_set``: 8 values of eps in place of 16: half the time, and a stated error far above the true one.
     """
 
     @overload

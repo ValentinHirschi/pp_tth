@@ -31,11 +31,14 @@ pub struct Settings {
     pub start: Option<String>,
     /// Carry the integrals over a second way too, from the next nearest stored event, and compare. Twice the time.
     pub second_start: bool,
+    /// Eight values of eps for each graph in place of two times eight: half the time. Nothing is repeated to reach the precision, and
+    /// the stated error is much larger than the true one.
+    pub one_set: bool,
 }
 
 impl Default for Settings {
     fn default() -> Self {
-        Self { data: None, save: None, memory: 32.0, start: None, second_start: false }
+        Self { data: None, save: None, memory: 32.0, start: None, second_start: false, one_set: false }
     }
 }
 

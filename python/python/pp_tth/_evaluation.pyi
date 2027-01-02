@@ -59,6 +59,7 @@ class Calculator:
         data: str | PathLike[str] | None = None,
         start: str | None = None,
         second_start: bool = False,
+        one_set: bool = False,
         progress: _Progress = None,
     ) -> None: ...
     @property

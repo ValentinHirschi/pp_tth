@@ -28,6 +28,7 @@ pp_tth eval [FILE] --channel CHANNEL --term TERM [options]
     --data FOLDER          of the data (default $PP_TTH_DATA_DIR, else ~/.local/share/pp_tth)
     --start NAME           the stored event to start from (default: the nearest for each part)
     --second-start         carry the integrals over a second way too and compare; twice the time
+    --one-set              8 values of eps in place of 16: half the time, and a stated error far above the true one
     --csv | --json         instead of a table
     --output FILE          write there instead of standard output
 pp_tth terms [--csv]       the terms, and what is there for which channel and scheme
@@ -132,6 +133,7 @@ fn eval(arguments: &[String]) -> Done {
             "--data" => settings.data = Some(value()?.into()),
             "--start" => settings.start = Some(value()?),
             "--second-start" if attached.is_none() => settings.second_start = true,
+            "--one-set" if attached.is_none() => settings.one_set = true,
             "--output" => output = Some(value()?),
             "--csv" if attached.is_none() => format = Format::Csv,
             "--json" if attached.is_none() => format = Format::Json,

@@ -2,8 +2,9 @@
 
 Long, and only on request: the data must be there (``pp_tth data fetch``), and ``PP_TTH_TWO_LOOP_TESTS`` names the cases, separated by
 commas: ``quarks-T2`` and ``quarks-N600`` (about 1,000 CPU seconds each), ``gluons-N600`` (about 3,000) and ``new`` (a point that is not stored,
-only the graphs with one closed top loop). ``PP_TTH_THREADS`` sets the threads. With ``PP_TTH_SAVE``, a folder, a repeated run takes the
-finished parts.
+only the graphs with one closed top loop). ``PP_TTH_THREADS`` sets the threads. ``PP_TTH_ONE_SET=1`` takes half the values of eps:
+half the time; the stated errors are then too large for a test, and the numbers are compared within 3e-5 of the largest part. With ``PP_TTH_SAVE``,
+a folder, a repeated run takes the finished parts.
 """
 
 import csv
@@ -21,6 +22,7 @@ import pp_tth
 ROOT = Path(__file__).parents[2]
 CASES = os.environ.get("PP_TTH_TWO_LOOP_TESTS", "").split(",")
 THREADS = int(os.environ.get("PP_TTH_THREADS", "4"))
+ONE_SET = bool(os.environ.get("PP_TTH_ONE_SET"))
 WHOLE = "2Re(2loop tree*)"
 # The split of a channel, and the names of its parts in results.tsv
 PARTS = {WHOLE: "F", f"{WHOLE}[nl^0]": "F0", f"{WHOLE}[nl^1]": "F1", f"{WHOLE}[nl^2]": "F2"}
@@ -52,13 +54,17 @@ def compare(numbers, channel, point):
         (value, error), (stored, its) = numbers[term], published(channel, point)[quantity]
         print(f"{channel} point {point} {term}: {value:.10e} +- {error:.1e}, published {stored:.10e} +- {its:.1e}")
         # The published numbers end at a digit, so 1e-9 of them is no difference.
+        largest = max(abs(x[0]) for x in published(channel, point).values())
+        if ONE_SET:
+            assert abs(value - stored) <= 3e-5 * largest, term
+            continue
         assert abs(value - stored) <= 3 * (error + its) + 1e-9 * abs(stored), term
-        assert error <= 1e-5 * max(abs(x[0]) for x in published(channel, point).values()), term
+        assert error <= 1e-5 * largest, term
 
 
 def through_python(channel, name, point, save):
     log = pp_tth.progress.Recorder()
-    calc = pp_tth.Calculator(precision=1e-5, threads=THREADS, memory=32, save=save, progress=log)
+    calc = pp_tth.Calculator(precision=1e-5, threads=THREADS, memory=32, save=save, one_set=ONE_SET, progress=log)
     terms = [*PARTS, f"{WHOLE}[nl^0 nh^0]", f"{WHOLE}[nl^0 nh^1]", f"{WHOLE}[nl^0 nh^2]"]
     ask = {"invariants": invariants(point), "channel": channel, "terms": terms}
     out = calc.evaluate(**ask, scheme="subtracted", normalization="averaged", detailed=True)
@@ -83,6 +89,7 @@ def through_the_command_line(channel, name, point, save):
     command = [program, "eval", "--channel", channel, "--scheme", "subtracted", "--normalization", "averaged", "--json"]
     command += [x for t in PARTS for x in ("--term", t)]
     command += ["--invariants", " ".join(map(str, invariants(point))), "--threads", str(THREADS), "--memory", "32", "--save", save]
+    command += ["--one-set"] if ONE_SET else []
     done = subprocess.run(command, capture_output=True, text=True)
     print(done.stderr)
     assert done.returncode in (0, 4), done.stderr

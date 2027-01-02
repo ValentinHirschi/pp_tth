@@ -294,7 +294,7 @@ struct Calculator {
 #[pymethods]
 impl Calculator {
     #[new]
-    #[pyo3(signature = (parameters=None, *, precision=1e-5, threads=1, memory=32.0, save=None, data=None, start=None, second_start=false, progress=None))]
+    #[pyo3(signature = (parameters=None, *, precision=1e-5, threads=1, memory=32.0, save=None, data=None, start=None, second_start=false, one_set=false, progress=None))]
     #[allow(clippy::too_many_arguments)]
     fn new(
         py: Python<'_>,
@@ -306,6 +306,7 @@ impl Calculator {
         data: Option<PathBuf>,
         start: Option<String>,
         second_start: bool,
+        one_set: bool,
         progress: Option<Py<PyAny>>,
     ) -> PyResult<Self> {
         let parameters = parameters.map_or_else(Inputs::default, |p| p.get().0.clone());
@@ -315,7 +316,7 @@ impl Calculator {
             if !(x.is_none() || x.is_callable() || x.is_instance_of::<PyBool>()) { Report::of(py, Some(x), String::new())?; }
         }
         let core = Core::new(parameters, precision, threads).map_err(|e| raise(py, e))?;
-        Ok(Self { core: Core { settings: Settings { data, save, memory, start, second_start }, ..core }, progress })
+        Ok(Self { core: Core { settings: Settings { data, save, memory, start, second_start, one_set }, ..core }, progress })
     }
     #[getter]
     fn parameters(&self) -> Parameters { Parameters(self.core.parameters.clone()) }
