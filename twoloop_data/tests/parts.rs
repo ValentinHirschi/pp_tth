@@ -283,3 +283,28 @@ fn packing_is_repeatable() {
     let (p, q) = (part(&a, "one", 8), part(&b, "one", 8));
     assert_eq!((p.sha256, p.index_sha256), (q.sha256, q.index_sha256));
 }
+
+/// The list in the program: each channel has all its parts, and without an address the program
+/// says so and downloads nothing.
+#[test]
+fn the_list_of_the_release() {
+    let release = Release::known().unwrap();
+    for channel in ["gg", "qqbar"] {
+        let names: Vec<&str> = release.select(Some(channel)).iter().map(|p| p.name.as_str()).collect();
+        for kind in ["", "-coefficients", "-reductions", "-factors"] {
+            assert!(names.contains(&format!("{channel}{kind}").as_str()), "{channel}{kind} is missing: {names:?}");
+        }
+        assert!(names.contains(&"node-T2"), "{names:?}");
+    }
+    let mut names: Vec<(&str, &str)> = release.parts.iter().map(|p| (p.name.as_str(), p.file.as_str())).collect();
+    names.sort();
+    names.dedup_by(|a, b| a.0 == b.0 || a.1 == b.1);
+    assert_eq!(names.len(), release.parts.len());
+    assert!(!release.version.is_empty());
+    if release.url.is_empty() {
+        let work = Folder::new("list");
+        let error = install::fetch(&work.join("data"), &release, &release.select(Some("gg")), None, &quiet).unwrap_err();
+        assert!(error.to_string().contains("is not published yet"), "{error}");
+        assert_eq!(files(&work.join("data")), Vec::<String>::new());
+    }
+}
