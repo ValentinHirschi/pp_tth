@@ -103,7 +103,9 @@ fn two_nodes_agree_at_a_new_event() {
         let result = chart.evaluate(&new, &options(None, Some(NEXT_NEAREST)), &context).unwrap();
         assert!(result.guarded);
         say(&result);
-        let farther = chart.evaluate(&new, &options(Some("P500"), None), &context).unwrap();
+        // D143 and D432 of the quark chart cancel strongly. From P500 the values are right with 14
+        // digits, but the stated error is 6e-5 of the line.
+        let farther = chart.evaluate(&new, &Options { integral_digits: 18, ..options(Some("P500"), None) }, &context).unwrap();
         say(&farther);
         println!("{}: apart {:.1e}", chart.description().name, compare(&result, &farther));
     }
