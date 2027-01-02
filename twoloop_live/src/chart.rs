@@ -120,11 +120,13 @@ pub struct Options {
     /// Bytes that the jobs running side by side may need together, by estimate; a job that
     /// needs more runs alone.
     pub memory: u64,
+    /// A folder for finished transports: a call that is repeated takes what is there.
+    pub save: Option<std::path::PathBuf>,
 }
 
 impl Default for Options {
     fn default() -> Self {
-        Self { integral_digits: 14, threads: 1, start: None, second_start: None, unguarded: false, check: false, accuracy: 1e-6, memory: 32 << 30 }
+        Self { integral_digits: 14, threads: 1, start: None, second_start: None, unguarded: false, check: false, accuracy: 1e-6, memory: 32 << 30, save: None }
     }
 }
 

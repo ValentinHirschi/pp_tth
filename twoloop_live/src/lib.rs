@@ -29,6 +29,7 @@ pub mod replay;
 pub mod replayed;
 mod rewriting;
 pub mod scan;
+pub mod saved;
 pub mod schedule;
 pub mod stored;
 pub mod sum;

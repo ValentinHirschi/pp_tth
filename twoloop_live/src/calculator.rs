@@ -3,10 +3,12 @@ use crate::chart::{Chart, Evaluation, Options};
 use crate::error::Result;
 use crate::integrals::{Carry, Integrals};
 use crate::kinematics::Event;
+use crate::saved::Saved;
 use crate::schedule::{self, Need};
 use crate::sum;
 use rustflow::RunContext;
 use std::collections::{HashMap, HashSet};
+use std::path::Path;
 use std::sync::{Arc, Mutex, OnceLock};
 
 /// What decides the result of a transport: digests of the equations and of the stored
@@ -31,13 +33,30 @@ type Slot = Arc<OnceLock<Result<Arc<Integrals>>>>;
 /// The transports of one call. Charts that share equations, node and placement share them
 /// too, across both channels.
 #[derive(Default)]
-pub struct TransportCache(Mutex<HashMap<TransportKey, Slot>>);
+pub struct TransportCache(Mutex<HashMap<TransportKey, Slot>>, Option<Saved>);
 
 impl TransportCache {
+    /// Every finished transport is written to `folder` at once, and one that is there is taken.
+    pub fn with_folder(folder: &Path) -> Result<Self> {
+        Ok(Self(Mutex::default(), Some(Saved::open(folder)?)))
+    }
+
     /// The stored result, or that of `carry`; a second asker waits for the first one.
     pub(crate) fn get(&self, key: TransportKey, carry: impl FnOnce() -> Result<Integrals>) -> Result<Arc<Integrals>> {
-        let slot = self.0.lock().expect("no panic in a transport").entry(key).or_default().clone();
-        slot.get_or_init(|| carry().map(Arc::new)).clone()
+        let slot = self.0.lock().expect("no panic in a transport").entry(key.clone()).or_default().clone();
+        let make = || {
+            let Some(saved) = &self.1 else { return carry() };
+            if let Some(found) = saved.read(&key) {
+                return Ok(found);
+            }
+            let found = carry()?;
+            // The result is good without the file. A full disk costs the saving and not the run.
+            if found.report.steps > 0 && let Err(why) = saved.write(&key, &found) {
+                eprintln!("a transport of {} was not saved: {why}", key.system);
+            }
+            Ok(found)
+        };
+        slot.get_or_init(|| make().map(Arc::new)).clone()
     }
 
     /// Whether a result or a refusal is stored.
@@ -71,12 +90,18 @@ const REDUCTION_SECONDS: f64 = 8e-9;
 ///
 /// Every different transport and every chart is a job of its own. All transports start before
 /// the first chart, both the longest first, so a chart waits at the end for running transports
-/// only. The accuracy is asked of the sums ([`sum::judge`]) and not of every line: a small line
+/// only. The accuracy is asked of the whole channel ([`sum::judge`]) and not of every line: a small line
 /// can have a larger error of its own size. `options.memory` limits what the running jobs are expected to need.
 pub fn evaluate(charts: &[Chart], event: &Event, options: &Options, context: &RunContext) -> Result<Vec<Evaluation>> {
-    let found = run(charts, event, options, context, true)?.into_iter().collect::<Result<Vec<_>>>()?;
+    let found = evaluate_open(charts, event, options, context)?;
     sum::judge(&found, options.accuracy)?;
     Ok(found)
+}
+
+/// The same without the test of the accuracy, so that one bad part does not take the others with
+/// it. The caller has to ask [`sum::misses`] and to show what it says.
+pub fn evaluate_open(charts: &[Chart], event: &Event, options: &Options, context: &RunContext) -> Result<Vec<Evaluation>> {
+    run(charts, event, options, context, true)?.into_iter().collect()
 }
 
 /// The same, but a refusal ends one chart only. For tests: a sum needs all charts.
@@ -85,7 +110,7 @@ pub fn evaluate_each(charts: &[Chart], event: &Event, options: &Options, context
 }
 
 fn run(charts: &[Chart], event: &Event, options: &Options, context: &RunContext, stop: bool) -> Result<Vec<Result<Evaluation>>> {
-    let cache = TransportCache::default();
+    let cache = options.save.as_ref().map_or_else(|| Ok(TransportCache::default()), |folder| TransportCache::with_folder(folder))?;
     let threads = options.threads.max(1);
     let mut transports = vec![];
     let mut known = HashSet::new();

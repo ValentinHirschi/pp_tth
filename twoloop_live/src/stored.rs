@@ -469,6 +469,7 @@ fn standing(node: &NodeValues) -> Result<Integrals> {
         close_poles: "nothing carried".into(),
         error_growth: "nothing carried".into(),
         guarded: true,
+        saved: false,
     };
     Ok(Integrals { values, errors, report })
 }
