@@ -3,7 +3,7 @@
 Long, and only on request: the data must be there (``pp_tth data fetch``), and ``PP_TTH_TWO_LOOP_TESTS`` names the cases, separated by
 commas: ``quarks-T2`` and ``quarks-N600`` (about 1,000 CPU seconds each), ``gluons-N600`` (about 3,000), ``new`` (a point that is not stored,
 only the graphs with one closed top loop, about 100), ``symmetric`` (the same graphs at a point with charts from neighbours, about 300),
-``second-start`` (the same graphs with two starts) and ``quarks-E640`` (all of the quarks at a point that is not stored, about 1,500).
+``second-start`` (the same graphs with two starts, about 500) and ``quarks-E640`` (all of the quarks at a point that is not stored, about 1,500).
 ``PP_TTH_THREADS`` sets the threads. ``PP_TTH_ALL_SETS=1`` takes all values of eps, in twice the time. With ``PP_TTH_SAVE``, a folder, a repeated run takes
 the finished parts.
 """
@@ -128,20 +128,39 @@ def test_a_new_point_with_the_graphs_of_one_top_loop(save):
     assert not full["two_loop"][0]["guarded"]
 
 
+def data_with(folder, *points):
+    """A data folder with only these stored points, made of links."""
+    default = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share") / "pp_tth"
+    data = Path(os.environ.get("PP_TTH_DATA_DIR") or default).resolve()
+    for part in data.iterdir():
+        if part.name not in ("nodes", "index"):
+            (folder / part.name).symlink_to(part)
+            continue
+        (folder / part.name).mkdir()
+        for file in part.iterdir():
+            if (part.name == "index" and not file.name.startswith("node-")) or file.name.split(".")[0].removeprefix("node-") in points:
+                (folder / part.name / file.name).symlink_to(file)
+    return folder
+
+
 @case("second-start")
-def test_a_second_start_is_another_stored_point_or_the_call_refuses(save):
-    # N600 is the nearest stored point of some of these graphs. First without, then in a new process with the finished parts.
-    term = f"{WHOLE}[nl^0 nh^1]"
-    command = [Path(sys.executable).with_name("pp_tth"), "eval", "--channel", "qq~", "--term", term, "--scheme", "subtracted", "--json", "--threads", str(THREADS)]
-    command += ["--invariants", "509/20 -15031/1740 -271/29 -172/15 -97683/13340", "--start", "N600", "--second-start", "--require-guarded", "--save", save]
-    for _ in range(2):
-        done = subprocess.run(command, capture_output=True, text=True)
-        print(done.stderr)
-        report = json.loads(done.stdout)["two_loop"][0]
-        if done.returncode == 1:
-            assert report is None and "require_guarded" in done.stderr
-        else:
-            assert done.returncode == 0 and len(set(report["start"])) > 1 and report["guarded"]
+def test_a_second_start_is_another_stored_point_or_tests_nothing(save, tmp_path_factory):
+    command = [Path(sys.executable).with_name("pp_tth"), "eval", "--channel", "qq~", "--term", f"{WHOLE}[nl^0 nh^1]", "--scheme", "subtracted", "--json"]
+    command += ["--invariants", "12 -147/50 -19/5 -399/100 -2919/1000", "--threads", str(THREADS), "--start", "N600", "--second-start"]
+    # With N600 alone the second start has no other point, and one way must not count as two that agree: who asks for tested ways gets no number.
+    # With T2 beside it both are used, also where N600 itself is the nearest.
+    # The second time, in a new process, with the finished parts of the first.
+    for points, strict in [(("N600",), ["--require-guarded"]), (("N600", "T2"), [])]:
+        env = os.environ | {"PP_TTH_DATA_DIR": str(data_with(tmp_path_factory.mktemp("data"), *points))}
+        for _ in range(2):
+            done = subprocess.run([*command, *strict, "--save", f"{save}/{len(points)}"], capture_output=True, text=True, env=env)
+            print(points, done.returncode, done.stderr)
+            report = json.loads(done.stdout)["two_loop"][0]
+            if strict:
+                assert done.returncode == 1 and report is None and "no second way" in done.stderr
+            else:
+                print(report)
+                assert done.returncode == 0 and sorted(report["start"]) == sorted(points)
 
 
 @case("symmetric")
