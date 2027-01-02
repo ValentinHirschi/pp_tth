@@ -9,7 +9,9 @@ Every contribution goes the same way: **event → charts → coefficients → in
 | coefficients | trait `CoefficientSource`, result `Coefficients`; `Replayed` is the fast one for all charts, `Recorded` the generic one | `coefficients.rs`, `replayed.rs` (`replay.rs`, `wide.rs`) |
 | node | `NodeValues`: the integrals of one chart at a stored event | `integrals.rs` |
 | transport | `Transport::carry(&node, &target, &eps, digits, threads, &context) -> Integrals` | `integrals.rs` |
-| Laurent series | `Fit::new(eps, highest, bits)`, `eps^-4 … eps^0` from 16 values of eps | `laurent.rs` |
+| integrals of a chart | trait `IntegralSource`: `nodes`, `transports(&carry) -> Vec<TransportKey>`, `carry(&key, &carry)`, `at(&carry) -> ChartIntegrals` | `integrals.rs` |
+| stored data | `stored::Library::open(data folder, folder for records)`, `library.chart("gg/Md8dda5b17e-FamBeam")`, `names`, `nodes` | `stored.rs`, `rewriting.rs` |
+| Laurent series | `Fit::new(eps, highest, bits)`, `eps^-4 … eps^0` from 16 values of eps, 8 for some charts | `laurent.rs` |
 | all charts of an event | `calculator::evaluate(&charts, …)`, `TransportCache`: charts with the same equations, node, placement, eps and digits share one transport, across both channels | `calculator.rs` |
 | order of jobs | `schedule::run(&needs, threads, memory, …)`: longest first under a memory limit; the calculator does not use it yet | `schedule.rs` |
 | line, sum | `Line`, `LineName`, `sum::sum_by(evaluations, key) -> Series`, `sum::by_part` (channel, interference or square, n_h, n_l, power of N) | `chart.rs`, `sum.rs` |
@@ -30,6 +32,16 @@ Every contribution goes the same way: **event → charts → coefficients → in
 
 ## A chart folder
 `chart.json` (names, masters, eps, lines, digests), `transport.record.gz`, `reduction.record.gz`, `numerator-*.bin.gz`, `node-EVENT.json.gz`. Every file but `chart.json` is compared with its BLAKE3 digest when it is read. A node of the grid is one event name that all charts have.
+
+## Charts from the stored data
+`Library` reads the data of `pp_tth data fetch` (form: `../twoloop_data/FORMAT.md`) and makes a `Chart` with `Chart::from_parts(description, coefficients, integrals)`; coefficients and integrals can be any `CoefficientSource` and `IntegralSource`. `Chart::load` still reads a chart folder.
+
+- A chart can need **several transports**: some of its integrals belong to the system of another family or placement. `Evaluation::transports` has the report of each. The point is guarded only if all of them are, or if a second node was used for all.
+- `chart.transports(…)` names the needed transports as `TransportKey` before anything runs. `chart.carry(&key, …)` puts one into the `TransportCache`. So each can be run once for all charts. Only those are named that the coefficients need.
+- Every integral keeps its own error, also in `Md553a7978f`, where the system was transported with other numerators than the charts have (`rewriting.rs`).
+- The record of a transport is made when it is missing, written beside and then renamed; two programs can share the folder.
+- At the stored event itself nothing is carried.
+- The coefficients come from `Replayed` if the data have the reduction of the chart, else from `Recorded`.
 
 ## Coefficients by replay
 `Replayed::new(numerators, packed, placement, masters)` takes one file a family and channel: the chosen equations in their order and where a number is exactly zero, 0.5 MB packed on average; no pattern of the elimination, which is found again on the way. The same file serves all crossings: `placement` is the exchange of momenta from the chart to the crossing that was recorded, and is **not** the placement of the transport. `m_H/m_t` enters only through the event, but the zeros were found at 125/173.3.
