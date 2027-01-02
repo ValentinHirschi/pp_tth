@@ -6,15 +6,22 @@ use crate::equations::Index;
 use crate::error::{Error, Result};
 use crate::kinematics::{Event, Placement, higgs_mass_squared};
 use crate::numerators::{Numerator, sums_at};
-use crate::replay::{Fault, Point, Record};
+use crate::replay::{Fault, Point, Record, Request};
 use rug::Rational;
 use rustflow::RunContext;
 use std::collections::HashMap;
 use std::io::Read;
 use std::time::Instant;
 
+/// A sum of integrals. Every one has a factor `c[0] + c[1] s_1 + .. + c[5] s_5` with the five
+/// invariants of the event, in units of the squared top mass, after the exchange of momenta to
+/// the chart of the record; so all crossings of a family have the same combinations.
+pub type Combination = Vec<(Index, [i32; 6])>;
+
 pub struct Replayed {
     numerators: Vec<Numerator>,
+    /// Wanted in terms of the masters too, after the numerators.
+    combinations: Vec<Combination>,
     record: Record,
     placement: Placement,
     /// Place of every master of the chart in the record.
@@ -34,18 +41,34 @@ impl Replayed {
         let own: HashMap<&Index, usize> = own.map(|(i, m)| (m, i)).collect();
         let places = masters.iter().map(|m| own.get(m).copied()).collect::<Option<Vec<usize>>>();
         match places {
-            Some(places) if places.len() == own.len() => Ok(Self { numerators, record, placement, places }),
+            Some(places) if places.len() == own.len() => Ok(Self { numerators, combinations: vec![], record, placement, places }),
             _ => Err(Error::Data("the record of the reduction has other masters than the chart".into())),
         }
     }
 }
 
 impl Replayed {
+    /// Gives these combinations of integrals in terms of the masters too, as further entries of
+    /// [`Coefficients::values`] after the numerators. A chart needs it if its transported
+    /// integrals are not its masters, for example if they have another numerator.
+    pub fn with_combinations(mut self, combinations: Vec<Combination>) -> Self {
+        self.combinations = combinations;
+        self
+    }
+
     /// Estimated peak of the memory, in bytes, at `eps` values of eps, for the order of the jobs
     /// under a limit. See [`Record::memory`].
     pub fn memory(&self, eps: usize) -> usize {
         self.record.memory(eps)
     }
+}
+
+fn combined(combination: &Combination, invariants: &[Rational; 5]) -> Vec<Request> {
+    let factor = |c: &[i32; 6]| {
+        let terms = c[1..].iter().zip(invariants).map(|(&c, x)| Rational::from(x * c));
+        terms.fold(Rational::from(c[0]), |sum, x| sum + x)
+    };
+    combination.iter().map(|(x, c)| (*x, [factor(c), Rational::new(), Rational::new()])).collect()
 }
 
 impl From<Fault> for Error {
@@ -82,9 +105,11 @@ impl Replayed {
             let one = vec![(0, Rational::from(1))];
             sums_at(&self.numerators[i..=i], &[one], event)
         });
-        let requests = requests.into_iter().collect::<Result<Vec<_>>>()?.concat();
-        let numerators = begin.elapsed().as_secs_f64();
+        let mut requests = requests.into_iter().collect::<Result<Vec<_>>>()?.concat();
         let invariants = event.placed(self.placement);
+        let others: Vec<Vec<Request>> = self.combinations.iter().map(|c| combined(c, &invariants)).collect();
+        requests.extend(others.iter().cloned());
+        let numerators = begin.elapsed().as_secs_f64();
         let higgs = higgs_mass_squared();
         let point = Point { invariants: &invariants, higgs: &higgs };
         let stop = || context.cancellation.check().is_err();
@@ -92,7 +117,7 @@ impl Replayed {
             let all = parallel(threads, self.numerators.len(), |i| {
                 if stop() { Err(Fault::Stopped) } else { self.numerators[i].at(event).map_err(|e| e.to_string().into()) }
             });
-            all.into_iter().collect()
+            all.into_iter().chain(others.iter().cloned().map(Ok)).collect()
         };
         let found = self.record.coefficients(&point, &requests, &exact, eps, threads, &stop)?;
         let needed = Needed { doubles: found.doubles, own_record: found.special };

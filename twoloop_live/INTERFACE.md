@@ -36,6 +36,8 @@ Every contribution goes the same way: **event → charts → coefficients → in
 
 Numbers are sums of 3 doubles, eight values of eps side by side (AVX-512, AVX2 or plain, same results). Beside them runs a replay with one double less for the group with the smallest eps; the difference is the measured loss and gives the errors. If they miss the goal written in the file (good bits relative to the largest coefficient of a numerator, for six digits of every line), exact numbers modulo a prime tell which coefficients vanish and whether a pivot does; then another record is made, or 4 and 5 doubles are used, and after that the call refuses. `at_with_report` says what was needed. `Replayed::memory(eps)` estimates the peak in bytes (0.4 to 14 GiB).
 
+`Replayed::with_combinations(..)` adds sums of integrals after the numerators, for a chart whose transported integrals are not its masters (family `Md553a7978f`, five integrals with another numerator). Their factors are linear in the invariants after `placement`, so all crossings have the same combinations.
+
 The numerators come from `numerators::sums_at`: sums of stored numerators with factors, rounded to about 380 bits, eight times faster than `Numerator::at` and equal to 110 digits. The exact ones are formed only for the test modulo a prime.
 
 ## Poles close to the way
@@ -44,11 +46,12 @@ RustFlow does not know the zeros of the denominators of a recorded system. `Tran
 ## Changes
 - 0: first version.
 - 0, same day, after a review: fit tested with orders 9 and 10 (values of eps in pairs: 9 tests odd orders only); `LineName` has `kind`, `heavy_loops`, `light_loops`; sums keep them apart; refusal without a guard; `Coefficients::relative_errors`, rounding counted before terms cancel; `Options::accuracy`.
-- 0, 2 January: `Replayed`, a second `CoefficientSource`. Later `numerators::sums_at` and `Replayed::memory`.
+- 0, 2 January: `Replayed`, a second `CoefficientSource`. Later `numerators::sums_at`, `Replayed::memory` and `Replayed::with_combinations`.
 
 ## Compared so far (2 January 2027)
 - N600, one gluon chart (Md8dda5b17e-FamBeam, 4 lines) and one quark chart (M50201ed2d8-FamBeam, 6 lines): equal to the values of the earlier programs in double precision. Same start event and same method, so this tests the program, not the method.
 - A new event at 640 GeV, started from T2 and from D05: both charts agree within their errors (relative 1e-17 and better at eps^0). Both ways share the coefficients, so this does not test those.
 - 1 and 8 threads give the same digits. Without a guard, and with an accuracy out of reach, the call refuses.
 - Coefficients: `Recorded` and `Replayed` agree within the stated errors at N600 and at the 640 GeV event for both charts (`examples/two_sources.rs`). They share the equations and the numerators, nothing else.
+- Coefficients of all 360 gluon and 77 quark charts at N600 from `Replayed` against the stored eliminations with 512-bit numbers: none missing, the largest difference 1.5e-29 of the largest coefficient of a numerator; within the stated error in all charts but one, where four and five doubles agree with each other and the stored numbers are the worse ones. 5,500 CPU seconds in all, numerators included, 16 values of eps.
 - Not compared: every other chart, and no sum of a whole part yet.
