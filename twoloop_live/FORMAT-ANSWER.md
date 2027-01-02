@@ -23,7 +23,7 @@
 | `require_guarded` | `true`: refuse an answer over ways that were not tested for singular points. Left out: the answer comes with a `WARNING`. With `second_start` the last ways test each other, at about twice the time; the ways on which the stored points were made keep their own word. |
 | `unguarded` | For tests: `true` gives an answer also where a way is known to be bad: it crosses a threshold, or a second way gave other values. |
 | `start`, `second_start` | Name of the stored event to start from. Left out: the nearest. |
-| `all_sets` | `true`: all values of eps that the data have, for every chart from the start. For tests; about twice the time. |
+| `all_sets` | `true`: all values of eps that the data have, for every chart from the start; about twice the time. Advised for an `accuracy` below 5e-6: the error from the end of the series is an estimate, and with one set it can be too small without the poles showing it. |
 | `second_set` | `"auto"` if left out: every chart starts with one set of eight values of eps, and the charts that keep `value` from its accuracy take all values that the data have. `"never"`: they keep their error. |
 | `log`, `plan` | A line for every finished job; only a list of the jobs. |
 
