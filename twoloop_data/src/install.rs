@@ -148,13 +148,23 @@ pub fn digest(path: &Path) -> Result<(u64, String)> {
 }
 
 /// Only one process installs at a time. The lock goes with the process.
-fn lock(directory: &Path) -> Result<File> {
+struct Lock(File);
+
+/// Closing the file is not enough: a program that another thread starts at this moment holds a
+/// copy of it until it runs.
+impl Drop for Lock {
+    fn drop(&mut self) {
+        let _ = self.0.unlock();
+    }
+}
+
+fn lock(directory: &Path) -> Result<Lock> {
     let work = directory.join(WORK);
     std::fs::create_dir_all(&work).map_err(at(&work))?;
     let path = work.join("lock");
     let file = File::create(&path).map_err(at(&path))?;
     file.try_lock().map_err(|_| Error::Io(format!("{}: another process installs data there", directory.display())))?;
-    Ok(file)
+    Ok(Lock(file))
 }
 
 /// What [`fetch`] or [`install`] did with a part.

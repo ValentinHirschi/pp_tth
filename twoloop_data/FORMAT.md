@@ -87,12 +87,13 @@ A part is one tar file, uncompressed because its files are. It starts with `inde
 |---|---|---|
 | `qqbar`, `gg` | the channel | charts, systems, numerators |
 | `qqbar-coefficients`, `gg-coefficients` | the channel | equations of the coefficients; apart, so that another form can replace them |
-| `qqbar-reductions`, `gg-reductions` | the channel | recorded eliminations for the coefficients, in the form of `replay.rs` of `twoloop_live` |
+| `qqbar-reductions`, `gg-reductions` | the channel | recorded eliminations for the coefficients, in the form `ttHred05` of `replay.rs` of `twoloop_live`. Programs from before 2 January 2027, 06:52 UTC, read only the older form `ttHred03`; newer ones read both, but convert the older at every load |
 | `qqbar-top` | quarks | charts with a closed top loop |
 | `gg-factors` | gluons | tables of the graphs that are products of one-loop integrals or hold a self-energy |
 | `qqbar-factors` | quarks | the same for quarks; `factors-qq-top` holds all products with a closed top loop, which are therefore no charts of `qqbar-top` |
 | `gg-light` | gluons | eleven charts `light-NAME` with a closed light loop: families, masters and ways of the charts `NAME`, other numerators; the other graphs with a light loop are in `factors-gg-light` |
-| `node-T2` | both | the first node |
+| `node-T2` | both | the first node, 500 GeV |
+| `node-N600`, `node-M1`, `node-D05` | both | further nodes at 600, 500 and 500 GeV. `T2`, `N600` and `M1` are each enough alone; `D05` lacks 23 of the 817 blocks |
 
 Further graphs for a family that is already there come as charts with a name of their own, with their numerators and a copy of the equations; nothing in the older part changes. Two parts may hold the same file with the same content, for example a system that both channels use. The library knows name, size and SHA-256 of every part (`src/release.json`).
 
