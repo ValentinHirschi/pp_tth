@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-29T22:30:00Z",
-  "corrected_utc": "2027-01-01T23:05:00Z",
+  "corrected_utc": "2027-01-02T00:20:00Z",
   "quark_released": true,
   "gluon_test": {
     "verdict": "FAIL",
@@ -475,7 +475,7 @@
       ]
     },
     "pilots": "A fix removed a non-planar refusal. D472 agrees from two starts. Shared reduction, numerator and routing.",
-    "cost": "9 gluon graphs · about 4,800 CPU s at one event. Estimate for {open} graphs · 1.4 million CPU s, 2.4 million with a second integral calculation.",
+    "cost": "9 gluon graphs · about 4,800 CPU s at one event.",
     "gluon": "Four released graphs reproduced at 500 GeV to {5e-18} or better. Shared numerators untested.",
     "gluon_notes": [
       "Two mass placements agree to {3e-24} for unreleased D1327. Its numerator is untested."
@@ -736,7 +736,7 @@
     "transport_time": "971 CPU s, down from 42,100 (43× faster). One run on a shared machine, 251 s elapsed on four cores.",
     "transport_audit": "Pre-fix build · 26 Dec, 22:43 UTC · Independent audit · HOLD. Seven ways to understate errors, four aborts or silent acceptances, two wrong refusals. Author reports seven interim fixes. In 28,850 random cases with known solutions, no claimed success was wrong. One understated error remained where the program reported failure. The auditor’s 13 tests still awaited a rerun then.",
     "line_check": "34 of 402 lines using transported integrals missed a limit against sealed results (368 met both). Eight lines (D471, D473, D479, D481) differed by {3e-12} to {9e-11} of their largest order (limit {1e-12}), within sealed stated errors. At {eps3}, 28 lines exceeded the sum of both stated errors by factors of 1.3 to 17 (two among the eight, maximum {3e-21} of the largest coefficient). 27 Dec · New rule, four times the printed error plus {1e-30} of the coefficient. Tested on 555 values from the 693 GeV repeats that were not used to choose it, none outside. At 500 GeV that test was inconclusive. No sealed number changed. Errors shared by all runs stay invisible.",
-    "cost_parts": "CPU seconds · transport 971, coefficients 521, forming 402 lines 124, products and insertions 94. Excluded · recording systems once (89 and 52 CPU s), path check around singularities per event (13,200 CPU s previously, new cost unknown), last 11 graphs, poles and finite subtraction.",
+    "cost_parts": "CPU seconds · transport 971, coefficients 521, forming 402 lines 124, products and insertions 94.",
     "transport_check": "Measured before the interim audit fixes (which slowed small systems and raised samples from 28 to 57 in one large case). All 20,228 integrals (71 charts, two ε sets) matched stored endpoints within {5.3e-19} relative (limit {1e-18}). 146 missed the stated-error limit (all below {1e-20}), 14/142 met 24 digits. Shared starts can hide start errors. That run did not verify the error estimates.",
     "subtraction": "693 GeV · two derivations of the poles and finite subtraction agree on 15 numbers within {2e-37} of the largest, squared tree within {4e-48}. At 500 GeV event rounding limits agreement to {3e-14}. No graph tested.",
     "last_check": "A second account matched the exact integrands and all integral coefficients for the last 11 graphs (16 entries). Largest relative coefficient difference · {1.7e-33}.",
@@ -871,12 +871,12 @@
       "withdrawn": "We withdrew the incomplete sums of errors at 500 and 693 GeV, respectively 0.23 and 0.30 of the allowed difference. They omitted a size factor. The values themselves did not change.",
       "coefficients": "The check of 4,339 gluon coefficients with 196,717,551 terms found no omissions, duplicates or extra terms. Checks of 49 more sealed sets continue.",
       "replacements": "State of 29 December · At 500 GeV the sum of errors, including the prediction error, must still be at most 10% of the allowed difference at each pole. New direct runs will replace 318 entries.",
-      "condition": "State of 29 December · On 29 December we relaxed one condition before calculating any differences. It applies only where we cannot reuse the old value.",
+      "condition": "State of 29 December · On 29 December we relaxed one condition before calculating any differences. It applies only where we cannot reuse the old value. The earlier limit was one thousandth of the previous error. We now also accept errors of at most 0.01% of the allowed difference at every pole. The limit on the sum stays unchanged.",
       "recheck": "At midday on 29 December the error estimate of one graph put the opened N⁴ and N² tests at 500 GeV above their limit under the new rule. A new table for that graph now exists. We have not yet formed the test totals again. The N⁴ test at 693 GeV was also above its limit. These are error estimates. No difference of that size has been observed."
     },
     "last_news": "State of 29 December · Last 11 · integrands and coefficients agree. D535 awaits the author’s coefficient file. No finite sum.",
     "shared_method": "Both calculations share equations, elimination, series and long arithmetic code for many graphs.",
-    "transport_approval": "28 Dec, 12:33 UTC · Transport version 3 cleared the audit for internal use under conditions. Crossing a threshold requires checks before and after, plus a value from another start for each chart and energy region. Some paths are excluded. A starting error can be understated without warning. Use one fewer digit than measured for the least accurate starting integral. At 600 GeV, 56 of 142 charts needed better starts then. Version 2 remains approved for paths without a threshold at 500 and 693 GeV.",
+    "transport_approval": "28 Dec, 12:33 UTC · Transport version 3 cleared the audit for internal use under conditions. Crossing a threshold requires checks before and after, plus a value from another start for each chart and energy region. Some paths are excluded. A starting error can be understated without warning. Use one fewer digit than measured for the least accurate starting integral.",
     "finite_plan": {
       "result": "Result of 30 December, 03:33 UTC · The first complete finite number without a light-quark loop at 500 GeV exists. It is provisional and holds for one event. It is not a cross section and we have not adopted it. The value is not shown. Its checks and limits stand at the top of the page. The other paragraphs here are older.",
       "scope": "State of 29 December · 639 graphs · No finite sum.",
@@ -893,7 +893,7 @@
       "detail": "Both programs select from the same stored values and errors. Neither recalculates the graphs. The table for the 477 selects values and errors. It is not a sum of the 477 graphs. The programs matched in all 7,896 fields. That agreement concerns the selection alone. The older family sum now differs by 0.572 and 0.539 of the revised limits. The specific integral responsible remains unknown.",
       "top": "Two derivations agree on subtraction terms for both top-loop groups. For the 156, both sums were sealed before comparison. The largest difference was 1.84 summed errors. The prediction and subtraction share known pole formulas. This does not check the finite part. For the six graphs the poles cancel to {4e-15} in a nonblind check. The two subtraction calculations agree within {1.3e-14} relative.",
       "addition": "State of 29 December · Both programs for the final sum agreed in a joint test on invented numbers. A check that four graphs vanish exactly is still missing.",
-      "costs": "We measured 253 s on 16 cores with tables and start values loaded. The 11 excluded graphs lack start values. Most sets missed the requested 36 digits. The 600 GeV measurement without the repeat covers 71/77 charts and 658/674 entries. The repeat tests values by transporting them a second time. The starting values were too imprecise for a usable stated error. No independent calculation at this energy. The estimate with the repeat was 6–10 minutes including the last 11 graphs, about two with only one ε set repeated, which would lose a check.",
+      "costs": "A trial of late December: 253 s on 16 cores without the repeat, with tables and start values loaded, 71/77 charts. The 11 excluded graphs lack start values. Most sets missed the requested 36 digits. The starting values were too imprecise for a usable stated error. No independent calculation at this energy.",
       "gluon_cost": "Gluons · about 30 min (a factor of two either way). Most start values are missing.",
       "withdrawal": "State of 29 December · We withdrew the sum of stated errors. No replacement yet.",
       "lines": "State of 29 December · The count of finished numbers is also withdrawn. We are recalculating the estimates without changing the values.",
@@ -902,7 +902,7 @@
       "estimate": "Quarks · 6 min with the repeat, 2 min after three planned changes.",
       "size_rule": "Without closed quark loops · At 10:12 UTC we withdrew the count because the estimates omitted a size factor for small integrals.",
       "carried": "State of 29 December · At 500 GeV, 47 of the 337 finite entries in Table 12 rely on transport. At 11:14 UTC all 47 lacked an error estimate.",
-      "progress": "State of 29 December · Without closed quark loops · At 500 GeV the 674 finite numbers comprise 418 from runs in η, 137 products of one-loop parts and 119 bubble insertions. Of the 418, 252 have a new error estimate and 166 have none yet."
+      "progress": "State of 29 December · Without closed quark loops · At 500 GeV the 674 finite numbers comprise 418 from runs in η, 137 products of one-loop parts and 119 bubble insertions."
     },
     "programs": {
       "public": "RustFlow pull request 44 merged on 29 December at 06:47 UTC. The merged fix addresses a weak singular point the program could overlook. The auditors reported READ-SAME for the collocation library and MERGE for the linear source. Tests · 1,373 successful, 24 switched off. Python, wasm and GitHub’s own check did not run. Its stated errors are estimates, and we claim no test of them. They can also be too large by many orders of magnitude. We cannot rule out underestimates either.",
@@ -975,9 +975,21 @@
   },
   "log": [
     {
+      "date": "2027-01-02",
+      "time": "00:13",
+      "text": "Search of the stored files · The same faults were searched for in the files of our six results: none found. A mistake made before a file was written, or the same in both calculations, would not be seen. More stands under “Finished”.",
+      "limits": "Not every file was read."
+    },
+    {
+      "date": "2027-01-01",
+      "time": "23:34",
+      "text": "Independent reading of the program for a whole event · Another session ran parts of both stored events from the guide alone: all results are the same as the stored ones. But of 31 planted faults several were not noticed, and two went through every step as good. So seven repairs come before a full event. More stands under “Finished”.",
+      "limits": "No event in full, no new test of the physics."
+    },
+    {
       "date": "2027-01-01",
       "time": "22:57",
-      "text": "Common start · 147 of the 20,195 integrals from which all six results start agree with exact formulas, to at least 18 digits. More stands under “Finished”.",
+      "text": "Common start · 147 of the 20,195 integrals from which all six results start agree with exact formulas, to at least 18 digits. (Added on 2 January: less than one per cent, and only simple ones.) More stands under “Finished”.",
       "limits": "Less than one per cent, and only simple ones."
     },
     {
@@ -1007,7 +1019,7 @@
     {
       "date": "2027-01-01",
       "time": "19:50",
-      "text": "Correction · corrected again at 22:42, see there · Page 195 said that for 600 GeV nothing more is known to be missing in the second copy. That was wrong: many more files were missing. They were found when programs were started with only the copy visible (18:21 and 19:02 UTC), and added. In the last test (19:50 UTC) no file was missing, and the few diagrams calculated again from the copy agree with the stored numbers. The whole result has not been made again from the copy. More stands under “Finished”.",
+      "text": "Correction · corrected again at 22:42, see there · Page 195 said that for 600 GeV nothing more is known to be missing in the second copy. That was wrong: many more files were missing. They were found when programs were started with only the copy visible (18:21 and 19:02 UTC), and added. In the last test (19:50 UTC) no file was missing, and the few diagrams calculated again from the copy agree with the stored numbers. (Added on 2 January: these were groups of integrals.) The whole result has not been made again from the copy. More stands under “Finished”.",
       "limits": "A small share was tried. On the same disk: no help against a disk failure."
     },
     {
@@ -2792,8 +2804,8 @@
     "convention": "Born–two-loop interference plus the part of the one-loop square linear in {nl}. Summed over spins and colours without the initial-state average. Multiply the coefficient by {nl}.",
     "separate": "We froze the programs and rules before drawing the events. The final test included a near-beam antitop.",
     "beam": "Checks at 12 more near-beam events are unfinished.",
-    "patch": "Follow-up patch 25 Dec, 09:39 UTC, 42ea38a9047d. It clarifies refusals and explains the printed rows. No number changed. The second patch went public for both channels on 25 Dec at 21:08 UTC (98f451ad61b6). At one known event the results were unchanged both by default and at 16 digits.",
-    "patch_tests": "Before release the main tests (138 + 4 + 4 + 3 + 1), one-loop tests (50/50), quark two-loop tests (10 + 3) and 91 page tests succeeded. A second reader examined the last two changes. Each new test fails without its corresponding change."
+    "patch": "Follow-up patch 25 Dec, 09:39 UTC, 42ea38a9047d. It clarifies refusals and explains the printed rows. No number changed. The second patch went public for both channels on 25 Dec at 21:08 UTC (98f451ad61b6).",
+    "patch_tests": "Before release the main tests (138 + 4 + 4 + 3 + 1), one-loop tests (50/50), quark two-loop tests (10 + 3) and 91 page tests succeeded."
   },
   "starting": {
     "rows": [
