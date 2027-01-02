@@ -10,7 +10,8 @@ use crate::coefficients::{CoefficientSource, Recorded};
 use crate::common::{fraction, parallel};
 use crate::equations::{Family, Index, sector};
 use crate::error::{Error, Result};
-use crate::integrals::{Carry, ChartIntegrals, IntegralSource, Integrals, MISSING, NodeValues, Transport, TransportReport};
+use crate::grid::{self, Limits, NEAREST, Starts};
+use crate::integrals::{Along, Carry, ChartIntegrals, IntegralSource, Integrals, MISSING, NodeValues, Transport, TransportReport};
 use crate::kinematics::{Event, Placement, higgs_mass_squared};
 use crate::numerators::Numerator;
 use crate::replayed::Replayed;
@@ -51,20 +52,21 @@ impl From<charts::Placement> for Placement {
 }
 
 /// A system of differential equations with its record.
-struct WaySystem {
-    family: Family,
+pub(crate) struct WaySystem {
+    pub(crate) family: Family,
     transport: Transport,
 }
 
 type Slot = Arc<OnceLock<Result<Arc<WaySystem>>>>;
 
 /// What the charts share.
-struct Shared {
-    directory: PathBuf,
+pub(crate) struct Shared {
+    pub(crate) directory: PathBuf,
     records: PathBuf,
     /// Values of eps by the name of the set.
-    eps: BTreeMap<String, Vec<String>>,
-    nodes: Vec<Node>,
+    pub(crate) eps: BTreeMap<String, Vec<String>>,
+    pub(crate) nodes: Vec<Node>,
+    starts: Starts,
     systems: Mutex<HashMap<String, Slot>>,
     /// Digests of the equations by the name of the system.
     digests: Mutex<HashMap<String, String>>,
@@ -72,7 +74,7 @@ struct Shared {
 
 /// The data folder, open.
 pub struct Library {
-    shared: Arc<Shared>,
+    pub(crate) shared: Arc<Shared>,
     charts: Vec<charts::Chart>,
 }
 
@@ -95,7 +97,8 @@ impl Library {
             }
             nodes.push(node);
         }
-        let shared = Shared { directory: directory.into(), records: records.into(), eps: list.eps, nodes, systems: Mutex::default(), digests: Mutex::default() };
+        let starts = Starts::new(&nodes)?;
+        let shared = Shared { directory: directory.into(), records: records.into(), eps: list.eps, nodes, starts, systems: Mutex::default(), digests: Mutex::default() };
         Ok(Self { shared: Arc::new(shared), charts: list.charts })
     }
 
@@ -332,7 +335,7 @@ impl Shared {
         })
     }
 
-    fn system(&self, name: &str) -> Result<Arc<WaySystem>> {
+    pub(crate) fn system(&self, name: &str) -> Result<Arc<WaySystem>> {
         let slot = self.systems.lock().expect("no panic with the list of systems").entry(name.into()).or_default().clone();
         let make = || {
             let (system, digest) = self.system_file(&way_file(name))?;
@@ -344,6 +347,10 @@ impl Shared {
             Ok(Arc::new(WaySystem { family, transport: Transport { record, functions } }))
         };
         slot.get_or_init(make).clone()
+    }
+
+    pub(crate) fn limits(&self, name: &str) -> Result<Arc<Limits>> {
+        self.starts.limits(name, || Ok(self.system_file(&way_file(name))?.0))
     }
 
     /// Digest of the equations of a system, without its record.
@@ -377,24 +384,34 @@ impl StoredIntegrals {
         sets.flat_map(|(set, list)| list.iter().flatten().map(move |(way, _)| (set, *way))).collect()
     }
 
-    /// Where the integrals of a way stand in the node, and the key of their transport.
+    /// Where the integrals of a way stand in the node, and the key of their transport. If the
+    /// node is a choice, the integrals may stand there with another exchange of momenta.
     fn key(&self, set: usize, way: usize, ask: &Carry) -> Result<(&Node, &Entry, TransportKey)> {
         let (way, set) = (&self.chart.ways[way], &self.chart.eps[set]);
-        let node = self.shared.node(ask.node)?;
-        let entry = node.find(&way.system, way.placement, set).ok_or_else(|| {
-            Error::Data(format!("the stored point {} has no integrals of {} for {set}", ask.node, way.system))
-        })?;
         let eps = &self.shared.eps[set];
+        let target = ask.event.placed(way.placement.into());
+        let (name, placement) = if grid::is_choice(ask.node) {
+            let limits = self.shared.limits(&way.system)?;
+            let start = self.shared.starts.choose(ask.node, &limits, eps, &target, ask.digits)?;
+            (start.node, start.placement)
+        } else {
+            (ask.node.to_owned(), way.placement)
+        };
+        let node = self.shared.node(&name)?;
+        let entry = node.find(&way.system, placement, set).ok_or_else(|| {
+            Error::Data(format!("the stored point {name} has no integrals of {} for {set}", way.system))
+        })?;
         if node.head.eps.get(set) != Some(eps) {
-            return Err(Error::Data(format!("the stored point {} has other values of eps for {set}", ask.node)));
+            return Err(Error::Data(format!("the stored point {name} has other values of eps for {set}")));
         }
         let key = TransportKey {
             system: way.system.clone(),
             equations: self.shared.digest(&way.system)?,
             node: entry.blake3.clone(),
-            target: ask.event.placed(way.placement.into()),
+            target,
             eps: eps.clone(),
             digits: ask.digits,
+            check: ask.check,
             functions: entry.masters,
         };
         Ok((node, entry, key))
@@ -403,26 +420,36 @@ impl StoredIntegrals {
     /// All integrals of a way for one set of eps.
     fn way(&self, set: usize, way: usize, threads: usize, ask: &Carry) -> Result<Arc<Integrals>> {
         let (node, entry, key) = self.key(set, way, ask)?;
-        let (way, set) = (&self.chart.ways[way], &self.chart.eps[set]);
+        let way = &self.chart.ways[way];
         let (target, eps) = (key.target.clone(), key.eps.clone());
         ask.cache.get(key, || {
             ask.context.cancellation.check()?;
             let system = self.shared.system(&way.system)?;
-            let stored = node.values(entry, &system.family.masters)?;
-            let values = NodeValues {
-                event: format!("{} {} {:?} {set}", ask.node, way.system, way.placement),
-                invariants: way.placement.order().map(|i| node.head.invariants[i].clone()),
-                values: stored.numbers.iter().map(|m| m.iter().map(|[re, im]| [re.to_hexadecimal(), im.to_hexadecimal()]).collect()).collect(),
-                relative_errors: stored.relative_errors.iter().map(|m| m.iter().map(|e| *e as f64).collect()).collect(),
-            };
+            let values = stored_values(node, entry, &system.family.masters)?;
             let eps = eps.iter().map(|e| fraction(e)).collect::<Result<Vec<_>>>()?;
-            let [a, b, c, d, e] = [0, 1, 2, 3, 4].map(|i| fraction(&values.invariants[i]));
-            if target == [a?, b?, c?, d?, e?] {
+            if target == standing_at(node, entry)? {
                 return standing(&values);
             }
             system.transport.carry(&values, &target, &eps, ask.digits, ask.check, threads, ask.context)
         })
     }
+}
+
+/// Invariants of a stored point as the system of an entry sees them.
+pub(crate) fn standing_at(node: &Node, entry: &Entry) -> Result<[Rational; 5]> {
+    let [a, b, c, d, e] = entry.placement.order().map(|i| fraction(&node.head.invariants[i]));
+    Ok([a?, b?, c?, d?, e?])
+}
+
+fn stored_values(node: &Node, entry: &Entry, masters: &[Index]) -> Result<NodeValues> {
+    let stored = node.values(entry, masters)?;
+    let text = |[re, im]: &[twoloop_data::node::Number; 2]| [re.to_hexadecimal(), im.to_hexadecimal()];
+    Ok(NodeValues {
+        event: format!("{} {} {:?} {}", node.head.name, entry.system, entry.placement, entry.eps),
+        invariants: entry.placement.order().map(|i| node.head.invariants[i].clone()),
+        values: stored.numbers.iter().map(|m| m.iter().map(text).collect()).collect(),
+        relative_errors: stored.relative_errors.iter().map(|m| m.iter().map(|e| f64::from(*e)).collect()).collect(),
+    })
 }
 
 /// The event is the stored point itself: nothing has to be carried.
@@ -440,8 +467,10 @@ fn standing(node: &NodeValues) -> Result<Integrals> {
     let report = TransportReport {
         start: node.event.clone(),
         seconds: 0.0,
+        cpu_seconds: 0.0,
         samples: 0,
         cells: 0,
+        steps: 0,
         own_error: 0.0,
         inherited_error: worst,
         close_poles: "nothing carried".into(),
@@ -449,6 +478,78 @@ fn standing(node: &NodeValues) -> Result<Integrals> {
         guarded: true,
     };
     Ok(Integrals { values, errors, report })
+}
+
+/// Digits that the way to the end of a line gets beyond those of the way across, which takes
+/// over its errors.
+const MORE_DIGITS: u32 = 10;
+
+impl StoredIntegrals {
+    /// One way for one set of eps at all events of a line: from a stored point to one end, then
+    /// once across. Every result is stored under the key that [`StoredIntegrals::way`] looks for.
+    fn way_along(&self, set: usize, way: usize, line: &Along) -> Result<usize> {
+        let last = line.chord.places.len() - 1;
+        let asked: Vec<_> = (0..=last).map(|place| self.key(set, way, &line.ask(place))).collect::<Result<_>>()?;
+        if asked.iter().all(|(.., key)| line.cache.has(key)) {
+            return Ok(0);
+        }
+        let limits = self.shared.limits(&self.chart.ways[way].system)?;
+        let mut single = vec![];
+        for (node, entry, key) in &asked {
+            // A threshold between: the way to that event will refuse, with its own words.
+            let Some(samples) = limits.samples(&standing_at(node, entry)?, &key.target, line.digits) else { return Ok(0) };
+            single.push(samples);
+        }
+        let Some(across) = limits.samples(&asked[0].2.target, &asked[last].2.target, line.digits) else { return Ok(0) };
+        let (near, far) = if single[0] <= single[last] { (0, last) } else { (last, 0) };
+        let (together, separate) = (single[near] + across, single.iter().sum::<usize>());
+        if together >= separate {
+            return Ok(0);
+        }
+        let (node, entry, first) = &asked[near];
+        let mut saved = 0;
+        line.cache.get(first.clone(), || {
+            line.context.cancellation.check()?;
+            let system = self.shared.system(&first.system)?;
+            let eps = first.eps.iter().map(|e| fraction(e)).collect::<Result<Vec<_>>>()?;
+            let stored = stored_values(node, entry, &system.family.masters)?;
+            let carry = |digits| system.transport.carry(&stored, &first.target, &eps, digits, line.check, line.threads, line.context);
+            let others: Vec<usize> = (0..=last).filter(|place| *place != near && single[*place] > 0).collect();
+            let across = || {
+                let (end, begin) = if single[near] == 0 {
+                    (standing(&stored)?, None)
+                } else {
+                    let end = carry(line.digits + MORE_DIGITS)?;
+                    let begin = end.as_start(&format!("{}, line", stored.event), &first.target);
+                    (end, Some(begin))
+                };
+                let places = others.iter().map(|place| {
+                    let x = &line.chord.places[*place].1;
+                    if near == 0 { x.clone() } else { Rational::from(1 - x) }
+                });
+                let places: Vec<Rational> = places.collect();
+                let from = begin.as_ref().unwrap_or(&stored);
+                let found = system.transport.carry_line(from, &asked[far].2.target, &places, &eps, line.digits, line.check, line.threads, line.context)?;
+                Ok((end, found))
+            };
+            match across() {
+                Ok((end, found)) => {
+                    for (place, mut integrals) in others.iter().zip(found) {
+                        integrals.report.steps = end.report.steps + 1;
+                        line.cache.get(asked[*place].2.clone(), || Ok(integrals))?;
+                    }
+                    saved = separate - together;
+                    Ok(end)
+                }
+                Err(Error::Interrupted) => Err(Error::Interrupted),
+                // One event can spoil a line, for example on a pole of the equations at its end:
+                // then every event goes its own way.
+                Err(_) if single[near] == 0 => standing(&stored),
+                Err(_) => carry(line.digits),
+            }
+        })?;
+        Ok(saved)
+    }
 }
 
 impl IntegralSource for StoredIntegrals {
@@ -460,7 +561,9 @@ impl IntegralSource for StoredIntegrals {
                 node.find(&way.system, way.placement, &self.chart.eps[*set]).is_some()
             })
         };
-        self.shared.nodes.iter().filter(has).map(|n| n.head.name.clone()).collect()
+        let names = self.shared.nodes.iter().filter(has).map(|n| n.head.name.clone());
+        let choice = (!self.shared.nodes.is_empty()).then(|| NEAREST.to_owned());
+        choice.into_iter().chain(names).collect()
     }
 
     fn transports(&self, ask: &Carry) -> Result<Vec<TransportKey>> {
@@ -507,5 +610,9 @@ impl IntegralSource for StoredIntegrals {
             }
         }
         Ok(out)
+    }
+
+    fn along(&self, line: &Along) -> Result<usize> {
+        self.needed().into_iter().map(|(set, way)| self.way_along(set, way, line)).sum()
     }
 }

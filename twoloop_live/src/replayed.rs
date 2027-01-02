@@ -41,7 +41,7 @@ impl Replayed {
         let mut bytes = vec![];
         let unpacked = flate2::read::GzDecoder::new(packed).read_to_end(&mut bytes);
         unpacked.map_err(|e| Error::Data(format!("record of a reduction: {e}")))?;
-        let record = Record::from_bytes(&bytes)?;
+        let record = Record::from_bytes(&bytes)?.renewed(&higgs_mass_squared())?;
         let own = record.equations.masters.iter().enumerate();
         let own: HashMap<&Index, usize> = own.map(|(i, m)| (m, i)).collect();
         let places = masters.iter().map(|m| own.get(m).copied()).collect::<Vec<Option<usize>>>();
@@ -79,7 +79,8 @@ impl Replayed {
     /// Estimated peak of the memory, in bytes, at `eps` values of eps, for the order of the jobs
     /// under a limit. See [`Record::memory`].
     pub fn memory(&self, eps: usize) -> usize {
-        self.record.memory(eps)
+        let numerators = if self.sums.is_empty() { self.numerators.len() } else { self.sums.len() };
+        self.record.memory(eps, numerators + self.combinations.len())
     }
 }
 
@@ -165,24 +166,14 @@ impl Replayed {
         let found = self.record.coefficients(&point, &requests, &exact, eps, threads, &stop)?;
         let needed = Needed { doubles: found.doubles, own_record: found.special };
         let mut values = vec![];
-        let mut relative_errors = vec![];
-        for (word, errors) in found.values.into_iter().zip(&found.errors) {
-            let mut word = word;
-            let sizes = self.places.iter().map(|p| {
-                let Some(p) = *p else { return 0.0 };
-                // The smallest of all values of eps, so that the error is never too small.
-                let least = |v: &Vec<rug::Float>| {
-                    let sizes = v.iter().map(|x| x.to_f64().abs()).filter(|x| *x > 0.0);
-                    sizes.fold(f64::INFINITY, f64::min)
-                };
-                word[p].as_ref().map_or(0.0, least)
-            });
-            relative_errors.push(sizes.zip(&self.places).map(|(s, p)| p.filter(|_| s > 0.0).map_or(0.0, |p| errors[p] / s)).collect());
+        let mut errors = vec![];
+        for (mut word, found) in found.values.into_iter().zip(&found.errors) {
+            errors.push(self.places.iter().map(|p| p.map_or(0.0, |p| found[p])).collect());
             values.push(self.places.iter().map(|p| p.and_then(|p| word[p].take())).collect());
         }
         let coefficients = Coefficients {
             values,
-            relative_errors,
+            errors,
             seconds_numerators: numerators,
             seconds_reduction: begin.elapsed().as_secs_f64() - numerators,
         };

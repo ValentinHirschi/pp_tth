@@ -23,8 +23,9 @@ pub(crate) const LANES: usize = 8;
 pub struct Coefficients {
     /// `values[numerator][master][eps]`; `None` is exactly zero at all values of eps.
     pub values: Vec<Vec<Option<Vec<Float>>>>,
-    /// `relative_errors[numerator][master]`, the worst of all values of eps.
-    pub relative_errors: Vec<Vec<f64>>,
+    /// `errors[numerator][master]`, absolute, one for all values of eps. Not relative: a
+    /// coefficient may nearly vanish at one value of eps.
+    pub errors: Vec<Vec<f64>>,
     pub seconds_numerators: f64,
     pub seconds_reduction: f64,
 }
@@ -109,8 +110,12 @@ impl CoefficientSource for Recorded {
                 }
             }
         }
+        let error = |values: &Option<Vec<Float>>| {
+            let sizes = values.iter().flatten().map(|x| x.to_f64().abs());
+            sizes.fold(0.0, f64::max) * 2f64.powi(2 - COEFFICIENT_BITS as i32)
+        };
         Ok(Coefficients {
-            relative_errors: vec![vec![2f64.powi(2 - COEFFICIENT_BITS as i32); self.masters.len()]; self.numerators.len()],
+            errors: out.iter().map(|word| word.iter().map(error).collect()).collect(),
             values: out,
             seconds_numerators: numerators,
             seconds_reduction: begin.elapsed().as_secs_f64() - numerators,

@@ -8,9 +8,11 @@ Every contribution goes the same way: **event → charts → coefficients → in
 | chart | `Chart::load(folder)`, `chart.evaluate(&event, &options, &context) -> Evaluation`, `Description` (= `chart.json`) | `chart.rs` |
 | coefficients | trait `CoefficientSource`, result `Coefficients`; `Replayed` is the fast one for all charts, `Recorded` the generic one | `coefficients.rs`, `replayed.rs` (`replay.rs`, `wide.rs`) |
 | node | `NodeValues`: the integrals of one chart at a stored event | `integrals.rs` |
-| transport | `Transport::carry(&node, &target, &eps, digits, threads, &context) -> Integrals` | `integrals.rs` |
-| integrals of a chart | trait `IntegralSource`: `nodes`, `transports(&carry) -> Vec<TransportKey>`, `carry(&key, &carry)`, `at(&carry) -> ChartIntegrals` | `integrals.rs` |
-| stored data | `stored::Library::open(data folder, folder for records)`, `library.chart("gg", "Md8dda5b17e-FamBeam")`, `names`, `nodes` | `stored.rs`, `rewriting.rs` |
+| transport | `Transport::carry(&node, &target, &eps, digits, threads, &context) -> Integrals`; `carry_line` gives several places of the way | `integrals.rs` |
+| integrals of a chart | trait `IntegralSource`: `nodes`, `transports(&carry) -> Vec<TransportKey>`, `carry(&key, &carry)`, `at(&carry) -> ChartIntegrals`, `along(&line)` for events on a line | `integrals.rs` |
+| stored data | `stored::Library::open(data folder, folder for records)`, `library.chart("gg", "Md8dda5b17e-FamBeam")`, `names`, `nodes`, `keep` | `stored.rs`, `rewriting.rs` |
+| start | `grid::NEAREST`, `grid::NEXT_NEAREST` in place of the name of a stored event | `grid.rs` |
+| many events | `scan::prepare(&charts, &events, …)`, `scan::rotations` | `scan.rs` |
 | Laurent series | `Fit::new(eps, highest, bits)`, `eps^-4 … eps^0` from 16 values of eps, 8 for some charts | `laurent.rs` |
 | all charts of an event | `calculator::evaluate(&charts, …)`, `TransportCache`: charts with the same equations, node, placement, eps and digits share one transport, across both channels | `calculator.rs` |
 | pole test | `poles::compare(channel, &event, &evaluations)`: the poles of the sum against the prediction of `twoloop_scheme`, by powers of n_l, n_h and N; only a complete part can pass | `poles.rs` |
@@ -26,7 +28,7 @@ Every contribution goes the same way: **event → charts → coefficients → in
 - Invariants `(p1+p2)², (p1−t)², (p1−t̄)², (p2−t)², (p2−t̄)²` over `m_t²`, exact fractions. `m_H/m_t = 125/173.3` is part of every record. `m_t` only sets the scale of the result; `mu = m_t`.
 - `values[master][eps]` everywhere, masters in the order of `chart.json`; coefficients `values[numerator][master][eps]`, `None` = exactly zero.
 - A line is `2/((16π²)² m_t²) Σ coefficient × integral`: bare, Born-projected, summed over spins and colours, not averaged, coefficient of one power of N. A factor `e^{γ eps}` per loop is taken out of the integrals, which carry no other normalisation.
-- Integrals are `WORKING_BITS = 400` long, coefficients good to `COEFFICIENT_BITS = 120` relative to themselves. Errors are estimates and absolute (`f64`).
+- Integrals are `WORKING_BITS = 400` long, recorded coefficients good to `COEFFICIENT_BITS = 120`. `Coefficients::errors` is absolute, one number for all values of eps. Errors are estimates and absolute (`f64`).
 
 ## What a replacement must keep
 1. **Never a number that is known to be rough.** If a goal is missed, return an `Error`.
@@ -59,17 +61,42 @@ Every contribution goes the same way: **event → charts → coefficients → in
 - Requests of `twoloop-live`: `"factors": [folders]` adds the packages to the sums, `"known": "gg"` or `"qqbar"` gives the renormalised parts apart.
 
 ## Coefficients by replay
-`Replayed::new(numerators, packed, placement, masters)` takes one file a family and channel: the chosen equations in their order and where a number is exactly zero, 0.5 MB packed on average; no pattern of the elimination, which is found again on the way. The same file serves all crossings: `placement` is the exchange of momenta from the chart to the crossing that was recorded, and is **not** the placement of the transport. `m_H/m_t` enters only through the event, but the zeros were found at 125/173.3.
+`Replayed::new(numerators, packed, placement, masters)` takes one file a family and channel: the chosen equations in their order, where a number is exactly zero, and the last use of every row, 1 MB packed on average; no pattern of the elimination, which is found again on the way. The same file serves all crossings: `placement` is the exchange of momenta from the chart to the crossing that was recorded, and is **not** the placement of the transport. `m_H/m_t` enters only through the event, but the zeros were found at 125/173.3.
 
-Numbers are sums of 3 doubles, eight values of eps side by side (AVX-512, AVX2 or plain, same results). Beside them runs a replay with one double less for the group with the smallest eps; the difference is the measured loss and gives the errors. If they miss the goal written in the file (good bits relative to the largest coefficient of a numerator, for six digits of every line), exact numbers modulo a prime tell which coefficients vanish and whether a pivot does; then another record is made, or 4 and 5 doubles are used, and after that the call refuses. `at_with_report` says what was needed. `Replayed::memory(eps)` estimates the peak in bytes (0.4 to 14 GiB).
+Numbers are sums of 3 doubles, eight values of eps side by side (AVX-512, AVX2 or plain, same results). Beside them runs a replay with one double less for the group with the smallest eps; the difference is the measured loss and gives the errors. If they miss the goal written in the file (good bits relative to the largest coefficient of a numerator, for six digits of every line), exact numbers modulo a prime tell which coefficients vanish and whether a pivot does; then another record is made, or 4 and 5 doubles are used, and after that the call refuses. `at_with_report` says what was needed. `Replayed::memory(eps)` estimates the peak in bytes.
+
+The equations stand in the order of the integrals that they give, the highest first. The numerators go along with them, and a row is forgotten as soon as no later one needs it: at most 2.7 GiB for 8 values of eps and 4.0 GiB for 16 (all charts at N600 and T2), a third of a GiB in the middle. Files of the first form (`ttHred03`) are still read; they are brought into this form on loading, which takes 0.5 to 16 CPU s, and the result is the same.
+
+`Record::reordered(higgs, search)` looks for an order of the equations that makes few products (`order.rs`). Three searches, the best depends on the chart; some lose more digits, so the files in use were chosen by the time of a whole replay. If integrals outside the basis do not cancel out of a numerator, this counts as an error: exact numbers then decide, and the call refuses if they remain.
 
 `Replayed::with_combinations(..)` adds sums of integrals after the numerators, for a chart whose transported integrals are not its masters (family `Md553a7978f`, five integrals with another numerator). Their factors are linear in the invariants after `placement`, so all crossings have the same combinations.
 
-`Replayed::with_sums(..)` reduces sums of numerators with constant factors in place of the single numerators; `values` then has one entry for every sum. For graphs that enter with the same colour and the same tree.
+`Replayed::with_sums(..)` reduces sums of numerators with constant factors in place of the single numerators; `values` then has one entry for every sum. For graphs that enter with the same colour and the same tree. It pays where there are at most half as many sums as numerators (177 of 360 gluon charts, together 6 % of the time of all); in 61 charts there are more sums than numerators and it costs time.
 
 The numerators come from `numerators::sums_at`: sums of stored numerators with factors, rounded to about 380 bits, eight times faster than `Numerator::at` and equal to 110 digits. The exact ones are formed only for the test modulo a prime.
 
+## The stored event to start from
+Charts of `stored::Library` start at `grid::NEAREST` unless `Options::start` names a stored event: every way (system and exchange of momenta) takes the stored event, and the image of it under the exchanges, from which the forecast of the samples is smallest. `grid::NEXT_NEAREST` is the best one at another stored event, for `Options::second_start`. The choice belongs to the way and not to the chart, so charts that share a way still share its transport; the key in the `TransportCache` holds the digest of the block that was chosen. At a stored event itself nothing is carried.
+
+The forecast (crate `twoloop_grid`) follows from the thresholds alone and is a lower bound: it orders the starts, runs need up to twice as many samples. All stored events of the release descend from one of them, so two starts test the transport, not that origin.
+
+`library.keep(name, &event, &cache, &GrowthRule::default())` makes a new stored event from the results of a run, for the ways that it carried. The run needs `Options::check`, errors carried in full. A block is taken only if it was guarded or if the run had a second start and both results agree for every integral; then `twoloop_grid::GrowthRule` decides. It is used from the next `Library::open` on.
+
+## Many events
+```rust
+let cache = TransportCache::default();
+let found = scan::prepare(&charts, &events, &options, &context, &cache)?; // lines in the list, each carried once
+for event in &events { for chart in &charts { chart.evaluate_with(event, &options, &context, &cache)?; } }
+```
+The solution of a transport is known at every place of its line. `scan::prepare` finds the events of a list that lie exactly on a straight line in the invariants (three or more), carries every way to one end of the line and then once across, where the forecast says that this is cheaper, and leaves the results in the cache under the keys that `evaluate_with` looks for. Events on no line are carried as always. `scan::rotations(&event, &cosines)` makes such events: the top pair turns about the direction of the Higgs, all energies stay. Invariants that were rounded one by one, as by `Event::from_momenta`, lie on no common line.
+
+If a line cannot be carried, each of its events goes its own way. An event where top and antitop have the same energy lies on a pole of the equations of some charts, and with it the whole line of its rotations; the call refuses there (seen for `M50201ed2d8-FamBeam`). Move such a scan a little.
+
+Results before the end of a line are not `guarded`, because RustFlow tests the growth of errors at the end only. `Options::second_start` gives every event a second way of its own, which does not use the line.
+
 ## Poles close to the way
+If the test points of a way find a defect above the goal (RustFlow: `Shortfall::Samples`), the way is carried once more with as many points as the report asks for, before the call refuses; `TransportReport::samples` counts both.
+
 RustFlow does not know the zeros of the denominators of a recorded system. `TransportReport::close_poles` says `NotTested`. Without a test the call **refuses**. The test that exists here is `Options::second_start`: the same point from another node; the call refuses if the two results differ by more than three times their errors. `TransportReport::guarded` becomes true as soon as RustFlow itself tests poles *and* growth of errors; then no second node is needed. `Options::unguarded` is for tests of the program only.
 
 ## Changes
@@ -78,6 +105,11 @@ RustFlow does not know the zeros of the denominators of a recorded system. `Tran
 - 0, same day: products and insertions (`loops.rs`), parts of other crates (`known.rs`), generators for quark graphs with closed loops, 8 values of eps. With two starts a line is the result with the smaller error.
 - 0, 2 January: `Replayed`, a second `CoefficientSource`. Later `numerators::sums_at`, `Replayed::memory`, `Replayed::with_combinations` and `Replayed::with_sums`.
 - 0, 2 January: errors of the stored integrals are estimated unless `Options::check` asks for the full sum. An event is refused if a top quark and the Higgs boson have a squared mass of 9 m_t² or more (threshold of three top quarks), no longer by its energy; above 693 GeV no transport has been compared yet.
+- 0, 2 January: `Replayed` forgets rows that are no longer needed (record form `ttHred05`, old files still load) and has records in new orders. A pivot whose first double cancels to zero no longer counts as zero; the call refused such an event for no reason.
+- 0, 2 January: `Coefficients::relative_errors` is now `Coefficients::errors`, absolute, one for all values of eps: a coefficient that nearly vanishes at one value of eps no longer blows up the error at the others. `twoloop-live` takes `"CHANNEL/*"` for every chart of a folder and lists under `"left_out"` the charts of the channel that a request did not take.
+- 0, 2 January: `TransportReport` and `Evaluation` have `cpu_seconds` (of their thread). The answer of `twoloop-live` has `"cost"`: CPU and elapsed seconds, largest memory, CPU seconds by step (load, transports, charts, products of loops, known parts, and what none of them explains).
+- 0, 2 January: `calculator::evaluate` asks `Options::accuracy` of the sums by part (`sum::judge`), errors added up, and no longer of every line; `Chart::evaluate` and `evaluate_each` still ask it of every line. `twoloop-live` asks again with the products of loops in the sums.
+- 0, 2 January: start at the nearest stored event, each way for itself; events on a line (`scan`).
 - 0, 2 January: `Library::one_set` takes 8 values of eps for every chart (request `"one_set": "smaller"` or `"larger"`); `calculator::plan` lists the jobs with expected time and memory (`"plan": true`); `Options::log` writes a line for every finished job (`"log": true`); `poles::finite` turns the sums into the finite remainder, in the answer as `finite_remainders` next to the pole test.
 
 ## Compared so far (2 January 2027)
@@ -85,7 +117,7 @@ RustFlow does not know the zeros of the denominators of a recorded system. `Tran
 - A new event at 640 GeV, started from T2 and from D05: both charts agree within their errors (relative 1e-17 and better at eps^0). Both ways share the coefficients, so this does not test those.
 - 1 and 8 threads give the same digits. Without a guard, and with an accuracy out of reach, the call refuses.
 - Coefficients: `Recorded` and `Replayed` agree within the stated errors at N600 and at the 640 GeV event for both charts (`examples/two_sources.rs`). They share the equations and the numerators, nothing else.
-- Coefficients of all 360 gluon and 77 quark charts at N600 from `Replayed` against the stored eliminations with 512-bit numbers: none missing, the largest difference 1.5e-29 of the largest coefficient of a numerator; within the stated error in all charts but one, where four and five doubles agree with each other and the stored numbers are the worse ones. 5,500 CPU seconds in all, numerators included, 16 values of eps.
+- Coefficients of all 360 gluon and 77 quark charts at N600 from `Replayed` against the stored eliminations with 512-bit numbers: none missing, the largest difference 1.2e-28 of the largest coefficient of a numerator. Where a stated error was smaller than the difference (four gluon charts, at 1e-38 and below, 6.6 times at most), it was with four doubles; their factor was then raised four times. 2,640 CPU seconds in all for 8 values of eps and 4,020 for 16, numerators included. At T2 the same: none missing, 1.5e-28, 3,490 and 5,340 CPU seconds.
 - Closed loops at N600 and D05, with stored integrals and no transport: the `n_l` and `n_l n_h` totals of the gluons equal those of a separate program to 2e-13, the `n_h` and `n_h^2` totals of the quarks the stored ones to 1e-12. All poles of these parts, and with the stored values of the 360 charts those of the gluons for `n_l = 0`, agree with the poles that follow from one-loop amplitudes, in the 8 digits compared.
 - The 23 quark charts with a top loop from T2 to N600 with a second start: each equals its value with stored integrals to 3e-16, the total the stored one to 1e-12.
 - The same in one call at a new event (10.565, -3.067, -2.789, -2.503, -2.477), from N600 with D05 as second start: the poles of the quark parts with one and two closed top loops, and of the gluon products for `n_h^2` and `n_l n_h`, are right to 1e-8 relative or better.

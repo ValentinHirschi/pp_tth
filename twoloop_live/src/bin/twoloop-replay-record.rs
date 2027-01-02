@@ -33,6 +33,7 @@ fn main() -> Outcome<()> {
         sectors,
         masters: serde_json::from_value(inner(file(&r["masters"])?, "masters"))?,
         rows: serde_json::from_value(file(&r["rows"])?["rows"].clone())?,
+        pivots: vec![],
     };
     let (given, begin) = (equations.rows.len(), Instant::now());
     let (record, _) = Record::make(equations, &higgs_mass_squared()).map_err(|fault| fault.to_string())?;
@@ -41,8 +42,8 @@ fn main() -> Outcome<()> {
     let packed = packed.finish()?;
     std::fs::write(out, &packed)?;
     println!(
-        "{}: {given} equations, {} dependent, {} entries, {} bytes, {:.1} s",
-        settings["name"], record.spare.len(), record.entries, packed.len(), begin.elapsed().as_secs_f64()
+        "{}: {given} equations, {} dependent, {} entries at the same time, {} bytes, {:.1} s",
+        settings["name"], record.spare.len(), record.live, packed.len(), begin.elapsed().as_secs_f64()
     );
     Ok(())
 }

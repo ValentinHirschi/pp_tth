@@ -7,8 +7,10 @@
 //!
 //! `"charts"` are folders, or, with `"records": "FOLDER"` for the eliminations that are made on
 //! the way, charts of the data folder by channel and name: `"qqbar/NAME"`. `"qqbar"` alone
-//! stands for all charts of the channel that have a line without closed loops. The data folder is
-//! `"data"`, or else the usual place.
+//! stands for all charts of the channel that have a line without closed loops, `"qqbar/*"` for all
+//! charts of this folder. Charts of the channel that are not taken (also those of `qqbar-top` or
+//! `gg-light`) are listed in the answer as `"left_out"`. The data folder is `"data"`, or else the
+//! usual place.
 //!
 //! `"invariants": ["12", "-147/50", ...]` in units of the top mass squared can stand in
 //! place of the momenta. The answer is JSON; a refusal is a line on standard error and exit
@@ -104,9 +106,35 @@ fn series(values: &[rug::Complex], errors: &[f64]) -> Value {
     values.iter().zip(errors).enumerate().map(order).collect()
 }
 
-fn charts(request: &Request) -> Result<Vec<Chart>> {
+/// The charts, and the names of those of the same channels that were not asked for.
+/// CPU seconds of the program so far and the largest memory in GiB, as Linux tells them.
+fn used() -> (f64, f64) {
+    let read = |name: &str| std::fs::read_to_string(format!("/proc/self/{name}")).unwrap_or_default();
+    let stat = read("stat");
+    // User and system time in hundredths of a second, after the name in brackets.
+    let ticks = stat.rsplit(')').next().unwrap_or_default().split_whitespace().skip(11).take(2);
+    let cpu = ticks.filter_map(|x| x.parse::<f64>().ok()).sum::<f64>() / 100.0;
+    let status = read("status");
+    let peak = status.lines().find_map(|l| l.strip_prefix("VmHWM:")?.split_whitespace().next()?.parse::<f64>().ok());
+    (cpu, peak.unwrap_or(0.0) / 1048576.0)
+}
+
+/// CPU seconds by step. The transports and charts are measured by thread, all others as a
+/// difference of the whole program.
+fn steps(evaluations: &[twoloop_live::chart::Evaluation], [load, work, factors, known]: [f64; 4]) -> Value {
+    let mut seen = std::collections::HashSet::new();
+    let transports = evaluations.iter().flat_map(|e| &e.transports);
+    // Charts share transports.
+    let transports = transports.filter(|t| seen.insert((t.start.clone(), t.cpu_seconds.to_bits())));
+    let (count, transports) = transports.fold((0, 0.0), |(n, s), t| (n + 1, s + t.cpu_seconds));
+    let charts = evaluations.iter().filter(|e| !e.chart.ends_with("-factors")).map(|e| e.cpu_seconds).sum::<f64>();
+    json!({"load": load, "transports": transports, "different_transports": count, "charts": charts,
+           "not_assigned": work - transports - charts, "factors": factors, "known": known})
+}
+
+fn charts(request: &Request) -> Result<(Vec<Chart>, Vec<String>)> {
     let Some(records) = &request.records else {
-        return request.charts.iter().map(Chart::load).collect();
+        return Ok((request.charts.iter().map(Chart::load).collect::<Result<_>>()?, vec![]));
     };
     let place = twoloop_data::place::directory(request.data.as_ref().map(|d| d.as_ref()))?;
     let mut library = Library::open(&place, records.as_ref())?;
@@ -117,6 +145,9 @@ fn charts(request: &Request) -> Result<Vec<Chart>> {
     let mut names: Vec<(String, String)> = vec![];
     for asked in &request.charts {
         match asked.split_once('/') {
+            Some((channel, "*")) => {
+                names.extend(library.names().filter(|n| n.0 == channel).map(|(c, n)| (c.to_string(), n.to_string())));
+            }
             Some((channel, name)) => names.push((channel.into(), name.into())),
             None => {
                 for (channel, name) in library.names().filter(|n| n.0 == asked) {
@@ -131,6 +162,13 @@ fn charts(request: &Request) -> Result<Vec<Chart>> {
     if names.is_empty() {
         return Err(Error::Unsupported("no chart of this name".into()));
     }
+    names.sort();
+    names.dedup();
+    let whole = |channel: &str| channel.split('-').next().unwrap_or_default().to_string();
+    let left_out = library.names().filter(|(channel, name)| {
+        names.iter().any(|n| whole(&n.0) == whole(channel)) && !names.iter().any(|n| n.0 == *channel && n.1 == *name)
+    });
+    let left_out = left_out.map(|(channel, name)| format!("{channel}/{name}")).collect();
     // Side by side: a few charts need an elimination here.
     let next = std::sync::atomic::AtomicUsize::new(0);
     let made: Vec<std::sync::OnceLock<Result<Chart>>> = names.iter().map(|_| Default::default()).collect();
@@ -145,7 +183,8 @@ fn charts(request: &Request) -> Result<Vec<Chart>> {
             });
         }
     });
-    made.into_iter().map(|c| c.into_inner().unwrap_or_else(|| Err(Error::Internal("a chart was not read".into())))).collect()
+    let charts = made.into_iter().map(|c| c.into_inner().unwrap_or_else(|| Err(Error::Internal("a chart was not read".into())))).collect::<Result<_>>()?;
+    Ok((charts, left_out))
 }
 
 fn run() -> Result<Value> {
@@ -176,11 +215,12 @@ fn run() -> Result<Value> {
         log: request.log,
     };
     let begin = std::time::Instant::now();
-    let charts = charts(&request)?;
+    let (charts, left_out) = charts(&request)?;
     let load = begin.elapsed().as_secs_f64();
     if request.plan {
         return Ok(json!({"load_seconds": load, "jobs": calculator::plan(&charts, &event, &options)?}));
     }
+    let loaded = used().0;
     let context = RunContext::default();
     let mut refused = vec![];
     let mut evaluations = vec![];
@@ -194,10 +234,15 @@ fn run() -> Result<Value> {
     } else {
         evaluations = calculator::evaluate(&charts, &event, &options, &context)?;
     }
+    let worked = used().0;
     if !request.factors.is_empty() {
         let factors = Factors::load(&request.factors)?;
         evaluations.push(factors.evaluate(&event, options.threads, options.accuracy, &context)?);
     }
+    if !request.keep_going {
+        sum::judge(&evaluations, options.accuracy)?;
+    }
+    let multiplied = used().0;
     let mut apart = Vec::new();
     if let Some(channel) = request.known {
         let light = (channel == Channel::Quarks).then_some((Known::QuarkLight, "n_l"));
@@ -209,6 +254,7 @@ fn run() -> Result<Value> {
             apart.push(json!({"part": name, "sums": sums, "seconds": begin.elapsed().as_secs_f64()}));
         }
     }
+    let steps = steps(&evaluations, [loaded, worked - loaded, multiplied - worked, used().0 - multiplied]);
     let charts = evaluations.iter().map(|e| {
         let lines = e.lines.iter().map(|l| {
             json!({"line": l.name, "series": series(&l.values, &l.errors),
@@ -216,7 +262,7 @@ fn run() -> Result<Value> {
         });
         json!({"chart": e.chart, "channel": e.channel, "guarded": e.guarded, "lines": lines.collect::<Vec<_>>(),
                "transports": e.transports, "seconds": {"numerators": e.seconds_numerators,
-               "coefficients": e.seconds_coefficients, "total": e.seconds_total}})
+               "coefficients": e.seconds_coefficients, "total": e.seconds_total, "cpu": e.cpu_seconds}})
     });
     let charts = charts.collect::<Vec<_>>();
     let sums = sum::by_part(&evaluations);
@@ -249,8 +295,10 @@ fn run() -> Result<Value> {
             });
         }
     }
+    let (cpu, peak) = used();
     Ok(json!({
-        "refused": refused, "poles": poles, "finite_remainders": finite, "invariants": event.invariants.iter().map(|x| x.to_string()).collect::<Vec<_>>(),
+        "cost": {"cpu_seconds": cpu, "elapsed_seconds": begin.elapsed().as_secs_f64(), "peak_gib": peak, "threads": options.threads, "cpu_by_step": steps},
+        "refused": refused, "left_out": left_out, "poles": poles, "finite_remainders": finite, "invariants": event.invariants.iter().map(|x| x.to_string()).collect::<Vec<_>>(),
         "meaning": "bare Born projections of single graphs, 2 conj(M0) M2 summed over spins and colours, (alpha_s/(4 pi))^2 and couplings taken out, in GeV^-2; poles of a part do not cancel",
         "load_seconds": load, "charts": charts, "sums": sums.collect::<Vec<_>>(),
         "renormalised_parts": apart,

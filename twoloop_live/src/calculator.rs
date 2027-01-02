@@ -4,6 +4,7 @@ use crate::error::Result;
 use crate::integrals::{Carry, Integrals};
 use crate::kinematics::Event;
 use crate::schedule::{self, Need};
+use crate::sum;
 use rustflow::RunContext;
 use std::collections::{HashMap, HashSet};
 use std::sync::{Arc, Mutex, OnceLock};
@@ -20,6 +21,8 @@ pub struct TransportKey {
     pub target: [rug::Rational; 5],
     pub eps: Vec<String>,
     pub digits: u32,
+    /// Errors of the stored integrals in full ([`Options::check`]).
+    pub check: bool,
     /// Number of integrals, for the order of the jobs.
     pub functions: usize,
 }
@@ -36,6 +39,17 @@ impl TransportCache {
     pub(crate) fn get(&self, key: TransportKey, carry: impl FnOnce() -> Result<Integrals>) -> Result<Arc<Integrals>> {
         let slot = self.0.lock().expect("no panic in a transport").entry(key).or_default().clone();
         slot.get_or_init(|| carry().map(Arc::new)).clone()
+    }
+
+    /// Whether a result or a refusal is stored.
+    pub(crate) fn has(&self, key: &TransportKey) -> bool {
+        self.0.lock().expect("no panic in a transport").get(key).is_some_and(|slot| slot.get().is_some())
+    }
+
+    /// All results that are there.
+    pub(crate) fn results(&self) -> Vec<(TransportKey, Arc<Integrals>)> {
+        let all = self.0.lock().expect("no panic in a transport");
+        all.iter().filter_map(|(key, slot)| Some((key.clone(), slot.get()?.as_ref().ok()?.clone()))).collect()
     }
 
     /// Number of different transports.
@@ -58,9 +72,12 @@ const REDUCTION_SECONDS: f64 = 8e-9;
 ///
 /// Every different transport and every chart is a job of its own. All transports start before
 /// the first chart, both the longest first, so a chart waits at the end for running transports
-/// only. `options.memory` limits what the running jobs are expected to need.
+/// only. The accuracy is asked of the sums ([`sum::judge`]) and not of every line: a small line
+/// can have a larger error of its own size. `options.memory` limits what the running jobs are expected to need.
 pub fn evaluate(charts: &[Chart], event: &Event, options: &Options, context: &RunContext) -> Result<Vec<Evaluation>> {
-    run(charts, event, options, context, true)?.into_iter().collect()
+    let found = run(charts, event, options, context, true)?.into_iter().collect::<Result<Vec<_>>>()?;
+    sum::judge(&found, options.accuracy)?;
+    Ok(found)
 }
 
 /// The same, but a refusal ends one chart only. For tests: a sum needs all charts.
@@ -153,7 +170,8 @@ fn run(charts: &[Chart], event: &Event, options: &Options, context: &RunContext,
     let found = schedule::run(&needs, threads, options.memory, context, |job| {
         let (from, cpu) = (begin.elapsed().as_secs_f64(), if options.log { used().0 } else { 0.0 });
         let Some((number, node, key)) = transports.get(job) else {
-            let found = charts[job - transports.len()].evaluate_with(event, &each, context, &cache);
+            let chart = &charts[job - transports.len()];
+            let found = if stop { chart.evaluate_open(event, &each, context, &cache) } else { chart.evaluate_with(event, &each, context, &cache) };
             log(job, from, cpu, found.is_ok());
             return if stop { found.map(|e| Some(Ok(e))) } else { Ok(Some(found)) };
         };
