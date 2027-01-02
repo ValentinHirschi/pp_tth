@@ -123,6 +123,9 @@ pub struct Report {
     pub charts: usize,
     /// Families that were calculated once more, because their error was too large.
     pub repeated: Vec<String>,
+    /// Families that could not be calculated at the point itself, where a denominator of the equations vanishes, and were interpolated
+    /// from points close by; each with their number and the largest difference to other such points, which is in the errors.
+    pub from_neighbours: Vec<String>,
     /// Whether every file of the data was compared with its index, and one digest for all of them.
     pub data: String,
     /// The commit of the program, if it was built with git.
@@ -154,6 +157,7 @@ impl Report {
             ("threads", Field::Number(self.threads as f64)),
             ("charts", Field::Number(self.charts as f64)),
             ("repeated", Field::List(self.repeated.clone())),
+            ("from_neighbours", Field::List(self.from_neighbours.clone())),
             ("ways", Field::Number(self.ways as f64)),
             ("ways_saved", Field::Number(self.ways_saved as f64)),
             ("data", Field::Text(self.data.clone())),

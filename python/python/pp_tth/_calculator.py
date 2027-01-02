@@ -23,7 +23,8 @@ class Calculator(_core.Calculator):
     ``threads``: the calculations of a call, one per point and kind of term, are shared among so many threads.
     ``progress``: the default of ``evaluate(progress=)``.
 
-    The complete two-loop part takes CPU hours per point. It uses all threads on one point after the other, and has settings of its own:
+    The complete two-loop part takes CPU hours per point. It uses all threads on one point after the other; without
+    a key of Symbolica (``SYMBOLICA_LICENSE``) one thread, in one process at a time, and a line on standard error says so. Its settings:
     ``memory``: GiB that the parts running side by side may need together, by estimate; one that needs more runs alone.
     ``save``: folder for finished parts, by default ``~/.cache/pp_tth``. The same call again takes them, also after Ctrl-C.
     ``data``: folder of the data, by default ``$PP_TTH_DATA_DIR`` or ``~/.local/share/pp_tth``; ``pp_tth.data("fetch")`` fills it.

@@ -238,6 +238,14 @@ impl<'py> Report<'py> {
     }
 }
 
+/// A plain line on Python's standard error, which a notebook shows too.
+fn say(py: Python<'_>, line: &str) -> PyResult<()> {
+    let keywords = PyDict::new(py);
+    keywords.set_item("file", py.import("sys")?.getattr("stderr")?)?;
+    keywords.set_item("flush", true)?;
+    py.import("builtins")?.getattr("print")?.call((format!("pp_tth: {line}"),), Some(&keywords)).map(|_| ())
+}
+
 /// `work` on a thread of its own, this one waiting. An interrupt, or any exception of a signal handler or of the display, stops
 /// the work and is raised when it has stopped.
 fn waiting<T: Send>(py: Python<'_>, report: &Report<'_>, monitor: &Monitor, work: impl FnOnce() -> evaluation::Result<T> + Send) -> PyResult<T> {
@@ -251,10 +259,11 @@ fn waiting<T: Send>(py: Python<'_>, report: &Report<'_>, monitor: &Monitor, work
         let mut pending: Option<PyErr> = None;
         while !worker.is_finished() {
             py.detach(|| std::thread::park_timeout(POLL));
+            let lines = monitor.lines().into_iter().try_for_each(|line| say(py, &line));
             if worker.is_finished() { break; }
             let status = if pending.is_some() { "cancelling" } else { "running" };
             // Further interrupts while the work stops are absorbed.
-            if let Err(e) = py.check_signals().and_then(|()| report.feed(py, &monitor.snapshot(), status)) {
+            if let Err(e) = py.check_signals().and(lines).and_then(|()| report.feed(py, &monitor.snapshot(), status)) {
                 monitor.cancel();
                 pending.get_or_insert(e);
             }
@@ -267,6 +276,7 @@ fn waiting<T: Send>(py: Python<'_>, report: &Report<'_>, monitor: &Monitor, work
         (None, Ok(_)) => "done",
         (None, Err(_)) => "failed",
     };
+    for line in monitor.lines() { say(py, &line)?; }
     let closing = report.feed(py, &monitor.snapshot(), status);
     if let Some(e) = pending { return Err(e); }
     let value = result.map_err(|e| raise(py, e))?;
@@ -503,7 +513,7 @@ fn _data(py: Python<'_>, arguments: Vec<String>) -> u8 {
     py.detach(|| evaluation::command::data(&arguments))
 }
 
-/// What needs a licence of Symbolica: {"needed", "key_set", "summary"}.
+/// What needs a licence of Symbolica: {"needed" (for more than one thread in the complete two-loop part), "key_set", "summary"}.
 #[pyfunction]
 fn licence_status(py: Python<'_>) -> PyResult<Bound<'_, PyDict>> {
     let s = evaluation::licence::status();

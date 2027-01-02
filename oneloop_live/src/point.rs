@@ -99,7 +99,7 @@ impl Point {
         for x in [dot(0, 1), one - dot(0, 2), one - dot(0, 3), one - dot(1, 2), one - dot(1, 3)] { r += " "; r += &fraction(&x, decimals.clamp(1, 190)); }
         // Volume p1.(top x antitop) in the c.m. frame, from four-vectors: eps(p1, p2, top, antitop).
         let o = volume(&p[0], &p[1], &p[2], &p[3]);
-        if o.is_zero() { return Err("all momenta in one plane: no orientation".into()); }
+        if o.is_zero() { return Err("all momenta lie in one plane, for example because the Higgs boson is at rest or along the beams: such a point is refused beyond the Born level; take one close by".into()); }
         Ok(r + if o.is_pos() { " 1" } else { " -1" })
     }
 
@@ -129,7 +129,7 @@ impl Point {
         let x3 = <Wide as Real>::sqrt(pt3);
         let x4 = cross / x3;
         let y2 = pt4 - x4 * x4;
-        if !y2.is_pos() { return Err("event line: no real momenta (Gram determinant not negative)".into()); }
+        if !y2.is_pos() { return Err(if y2.is_zero() { "all momenta lie in one plane, for example because the Higgs boson is at rest or along the beams: such a point is refused beyond the Born level; take one close by".into() } else { "event line: no real momenta (Gram determinant not negative)".into() }); }
         let y4 = <Wide as Real>::sqrt(y2);
         let y4 = if f[6] == "1" { y4 } else { -y4 };
         let (zero, beam) = (Wide::ZERO, w * half);

@@ -11,6 +11,8 @@ pub struct Monitor {
     points: AtomicUsize,
     detail: Mutex<String>,
     forecast: Arc<Forecast>,
+    /// Plain lines for the caller, each once, and those not yet read.
+    said: Mutex<(Vec<String>, usize)>,
     start: Instant,
 }
 
@@ -48,6 +50,7 @@ impl Default for Monitor {
             points: AtomicUsize::new(0),
             detail: Mutex::default(),
             forecast: Arc::default(),
+            said: Mutex::default(),
             start: Instant::now(),
         }
     }
@@ -72,6 +75,16 @@ impl Monitor {
     /// For a long calculation that tells how far it is.
     pub fn forecast(&self) -> &Arc<Forecast> {
         &self.forecast
+    }
+    /// Lines that came since the last time: to be shown at once, neither warnings nor errors.
+    pub fn lines(&self) -> Vec<String> {
+        let mut said = lock(&self.said);
+        let (lines, read) = &mut *said;
+        lines.split_at(std::mem::replace(read, lines.len())).1.to_vec()
+    }
+    pub(super) fn say(&self, line: &str) {
+        let mut said = lock(&self.said);
+        if !said.0.iter().any(|l| l == line) { said.0.push(line.into()); }
     }
     pub fn snapshot(&self) -> Snapshot {
         let (done, total) = (self.done.load(Ordering::Relaxed), self.total.load(Ordering::Relaxed));

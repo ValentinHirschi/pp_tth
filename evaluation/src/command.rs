@@ -17,7 +17,7 @@ pp_tth eval [FILE] --channel CHANNEL --term TERM [options]
     --scheme NAME          bare, renormalised (default) or subtracted
     --mu-r GEV             renormalisation scale (default m_t)
     --precision X          relative precision asked for (default 1e-5)
-    --threads N            (default 1)
+    --threads N            (default 1). Without a Symbolica key the complete two-loop part runs on one
     --mt GEV --mh GEV --alpha-s X --gf X --n-light N
     --normalization NAME   coefficient (default): coefficient of g_s^4 (m_t/v)^2 (alpha_s/(4 pi))^loops, summed over spins and colours;
                            averaged: coefficient of g_s^(4 + 2 loops) (m_t/v)^2, averaged over the beams;
@@ -36,7 +36,7 @@ pp_tth eval [FILE] --channel CHANNEL --term TERM [options]
     --output FILE          write there instead of standard output
 pp_tth terms [--csv]       the terms, and what is there for which channel and scheme
 pp_tth data status | fetch [--channel gg|qqbar] | ...   the data of the complete two-loop part; see pp_tth data --help
-pp_tth licence             what needs a licence of Symbolica
+pp_tth licence             what needs a licence of Symbolica, and whether a key is there
 pp_tth                     without a subcommand: the program for one event, JSON on standard input (see README.md)
 Exit code: 0; 1 if a point failed or the request is refused; 2 for a wrong command line; 4 if a number misses the precision.
 ";
@@ -184,7 +184,8 @@ fn watched(calculator: &Calculator, request: &Request) -> Result<Evaluation> {
         let work = scope.spawn(move || { let x = calculator.evaluate(request, monitor); caller.unpark(); x });
         let mut next = Instant::now() + Duration::from_secs(10);
         while !work.is_finished() {
-            std::thread::park_timeout(next.saturating_duration_since(Instant::now()).max(Duration::from_millis(1)));
+            std::thread::park_timeout(next.saturating_duration_since(Instant::now()).clamp(Duration::from_millis(1), Duration::from_secs(1)));
+            for line in monitor.lines() { eprintln!("pp_tth: {line}"); }
             if Instant::now() >= next && !work.is_finished() {
                 next += Duration::from_secs(60);
                 let s = monitor.snapshot();
@@ -192,7 +193,9 @@ fn watched(calculator: &Calculator, request: &Request) -> Result<Evaluation> {
                 eprintln!("pp_tth: {} since the start, {}{left}", duration(s.elapsed), s.detail);
             }
         }
-        work.join().unwrap_or_else(|_| Err(Error::Internal("the calculation ended without a result".into())))
+        let result = work.join();
+        for line in monitor.lines() { eprintln!("pp_tth: {line}"); }
+        result.unwrap_or_else(|_| Err(Error::Internal("the calculation ended without a result".into())))
     })
 }
 
@@ -296,6 +299,7 @@ fn report(r: &Report) -> String {
     let _ = writeln!(out, "    {} poles agree with those predicted from one loop", r.poles_compared);
     let _ = writeln!(out, "    {:.0} CPU s, {} on {} threads, {:.1} GiB; {} of {} ways were saved already, all parts are in {}", r.cpu_seconds, duration(r.elapsed_seconds), r.threads, r.peak_gib, r.ways_saved, r.ways, r.save);
     if !r.repeated.is_empty() { let _ = writeln!(out, "    {} charts were calculated once more, as their errors were too large", r.repeated.len()); }
+    if !r.from_neighbours.is_empty() { let _ = writeln!(out, "    {} charts were interpolated from points close by, as a denominator of the equations vanishes at this point", r.from_neighbours.len()); }
     for m in &r.not_met { let _ = writeln!(out, "    not met: {m}"); }
     out
 }
