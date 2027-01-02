@@ -1,0 +1,439 @@
+{
+ "schema": "pp-tth-two-loop-results-v1",
+ "state": "provisional",
+ "date": "2027-01-02",
+ "quantity": "2 Re sum conj(M0) M2 at order epsilon^0",
+ "unit": "GeV^-2",
+ "definition": {
+  "renormalisation": "coupling MS-bar with five light flavours, top decoupled; top mass, top field and top-Higgs coupling on shell",
+  "infrared": "poles removed by minimal subtraction in the amplitude",
+  "scheme": "'t Hooft-Veltman",
+  "top_mass_GeV": "173.3",
+  "mu_GeV": "173.3",
+  "higgs_mass_GeV": "125",
+  "strong_coupling_g_s": 1,
+  "ttH_vertex": 1,
+  "loop_factor": "(16 pi^2)^-2 is inside the numbers",
+  "colours": 3,
+  "closed_top_loops": 1
+ },
+ "flavours": "F = F0 + 5 F1 + 25 F2; F1 and F2 are the coefficients of n_l and n_l^2",
+ "average": {
+  "gg": "1/256",
+  "qqbar": "1/36"
+ },
+ "errors": "estimates, not strict bounds; the errors of F0, 5 F1 and 25 F2 are added linearly",
+ "digits": "a value ends two places below the first digit of its error and has at most 15 digits (then the error is one unit of the last digit), because some parts took the masses as double precision numbers; errors have two digits, rounded up",
+ "not_inside": [
+  "one-loop amplitude squared",
+  "real radiation",
+  "crossed channels such as quark-gluon"
+ ],
+ "points": [
+  {
+   "point": 1,
+   "old_name": "T2",
+   "sqrt_s_GeV_nominal": 500,
+   "gg": {
+    "summed": {
+     "F0": {
+      "value": "3.20537162e-5",
+      "error": "1.4e-11"
+     },
+     "F1": {
+      "value": "-3.2861196729409e-6",
+      "error": "3.3e-17"
+     },
+     "F2": {
+      "value": "-4.98657822732801e-9",
+      "error": "1.0e-23"
+     },
+     "F": {
+      "value": "1.54984534e-5",
+      "error": "1.4e-11"
+     }
+    },
+    "averaged": {
+     "F0": {
+      "value": "1.252098290e-7",
+      "error": "5.3e-14"
+     },
+     "F1": {
+      "value": "-1.2836404972425e-8",
+      "error": "1.3e-19"
+     },
+     "F2": {
+      "value": "-1.94788212005001e-11",
+      "error": "1.0e-25"
+     },
+     "F": {
+      "value": "6.05408336e-8",
+      "error": "5.3e-14"
+     }
+    }
+   },
+   "qqbar": {
+    "summed": {
+     "F0": {
+      "value": "7.0124746e-6",
+      "error": "1.3e-11"
+     },
+     "F1": {
+      "value": "2.0390544351346e-6",
+      "error": "3.9e-17"
+     },
+     "F2": {
+      "value": "-5.69105904022660e-7",
+      "error": "1.0e-21"
+     },
+     "F": {
+      "value": "2.9800992e-6",
+      "error": "1.3e-11"
+     }
+    },
+    "averaged": {
+     "F0": {
+      "value": "1.94790961e-7",
+      "error": "3.5e-13"
+     },
+     "F1": {
+      "value": "5.664040097596e-8",
+      "error": "1.1e-18"
+     },
+     "F2": {
+      "value": "-1.58084973339628e-8",
+      "error": "1.0e-22"
+     },
+     "F": {
+      "value": "8.2780533e-8",
+      "error": "3.5e-13"
+     }
+    }
+   }
+  },
+  {
+   "point": 2,
+   "old_name": "D02",
+   "sqrt_s_GeV_nominal": 500,
+   "gg": {
+    "summed": {
+     "F0": {
+      "value": "-6.1213364e-5",
+      "error": "4.9e-10"
+     },
+     "F1": {
+      "value": "-2.10514188773343e-6",
+      "error": "5.7e-18"
+     },
+     "F2": {
+      "value": "-4.97075721863806e-9",
+      "error": "1.0e-23"
+     },
+     "F": {
+      "value": "-7.1863342e-5",
+      "error": "4.9e-10"
+     }
+    },
+    "averaged": {
+     "F0": {
+      "value": "-2.3911470e-7",
+      "error": "1.9e-12"
+     },
+     "F1": {
+      "value": "-8.2232104989587e-9",
+      "error": "2.3e-20"
+     },
+     "F2": {
+      "value": "-1.94170203853049e-11",
+      "error": "1.0e-25"
+     },
+     "F": {
+      "value": "-2.8071618e-7",
+      "error": "1.9e-12"
+     }
+    }
+   },
+   "qqbar": {
+    "summed": {
+     "F0": {
+      "value": "1.44430206e-5",
+      "error": "1.3e-11"
+     },
+     "F1": {
+      "value": "1.2691608246861e-6",
+      "error": "4.8e-17"
+     },
+     "F2": {
+      "value": "-6.27823501187620e-7",
+      "error": "1.0e-21"
+     },
+     "F": {
+      "value": "5.0932372e-6",
+      "error": "1.3e-11"
+     }
+    },
+    "averaged": {
+     "F0": {
+      "value": "4.01195016e-7",
+      "error": "3.6e-13"
+     },
+     "F1": {
+      "value": "3.525446735239e-8",
+      "error": "1.4e-18"
+     },
+     "F2": {
+      "value": "-1.74395416996561e-8",
+      "error": "1.0e-22"
+     },
+     "F": {
+      "value": "1.41478810e-7",
+      "error": "3.6e-13"
+     }
+    }
+   }
+  },
+  {
+   "point": 3,
+   "old_name": "D03",
+   "sqrt_s_GeV_nominal": 500,
+   "gg": {
+    "summed": {
+     "F0": {
+      "value": "1.379365348e-4",
+      "error": "1.9e-11"
+     },
+     "F1": {
+      "value": "-6.8148388000596e-6",
+      "error": "2.2e-17"
+     },
+     "F2": {
+      "value": "-5.06780410942661e-9",
+      "error": "1.0e-23"
+     },
+     "F": {
+      "value": "1.037356457e-4",
+      "error": "1.9e-11"
+     }
+    },
+    "averaged": {
+     "F0": {
+      "value": "5.388145890e-7",
+      "error": "7.3e-14"
+     },
+     "F1": {
+      "value": "-2.66204640627329e-8",
+      "error": "8.3e-20"
+     },
+     "F2": {
+      "value": "-1.97961098024477e-11",
+      "error": "1.0e-25"
+     },
+     "F": {
+      "value": "4.052173659e-7",
+      "error": "7.3e-14"
+     }
+    }
+   },
+   "qqbar": {
+    "summed": {
+     "F0": {
+      "value": "-1.51926335e-5",
+      "error": "1.3e-11"
+     },
+     "F1": {
+      "value": "5.019764005997e-6",
+      "error": "1.6e-16"
+     },
+     "F2": {
+      "value": "-5.40527981732030e-7",
+      "error": "1.0e-21"
+     },
+     "F": {
+      "value": "-3.6070130e-6",
+      "error": "1.3e-11"
+     }
+    },
+    "averaged": {
+     "F0": {
+      "value": "-4.22017597e-7",
+      "error": "3.5e-13"
+     },
+     "F1": {
+      "value": "1.3943788905548e-7",
+      "error": "4.3e-18"
+     },
+     "F2": {
+      "value": "-1.50146661592230e-8",
+      "error": "1.0e-22"
+     },
+     "F": {
+      "value": "-1.00194806e-7",
+      "error": "3.5e-13"
+     }
+    }
+   }
+  },
+  {
+   "point": 4,
+   "old_name": "D05",
+   "sqrt_s_GeV_nominal": 500,
+   "gg": {
+    "summed": {
+     "F0": {
+      "value": "7.59709471e-5",
+      "error": "4.0e-11"
+     },
+     "F1": {
+      "value": "-4.2704974352772e-6",
+      "error": "3.7e-17"
+     },
+     "F2": {
+      "value": "-4.48403191861265e-9",
+      "error": "1.0e-23"
+     },
+     "F": {
+      "value": "5.45063591e-5",
+      "error": "4.0e-11"
+     }
+    },
+    "averaged": {
+     "F0": {
+      "value": "2.96761512e-7",
+      "error": "1.6e-13"
+     },
+     "F1": {
+      "value": "-1.6681630606551e-8",
+      "error": "1.5e-19"
+     },
+     "F2": {
+      "value": "-1.75157496820807e-11",
+      "error": "1.0e-25"
+     },
+     "F": {
+      "value": "2.12915465e-7",
+      "error": "1.6e-13"
+     }
+    }
+   },
+   "qqbar": {
+    "summed": {
+     "F0": {
+      "value": "-2.6071340e-6",
+      "error": "1.3e-11"
+     },
+     "F1": {
+      "value": "3.607301751632e-6",
+      "error": "8.3e-16"
+     },
+     "F2": {
+      "value": "-5.69484498473202e-7",
+      "error": "1.0e-21"
+     },
+     "F": {
+      "value": "1.1922623e-6",
+      "error": "1.3e-11"
+     }
+    },
+    "averaged": {
+     "F0": {
+      "value": "-7.2420388e-8",
+      "error": "3.6e-13"
+     },
+     "F1": {
+      "value": "1.002028264342e-7",
+      "error": "2.3e-17"
+     },
+     "F2": {
+      "value": "-1.58190138464778e-8",
+      "error": "1.0e-22"
+     },
+     "F": {
+      "value": "3.3118398e-8",
+      "error": "3.6e-13"
+     }
+    }
+   }
+  },
+  {
+   "point": 5,
+   "old_name": "N600",
+   "sqrt_s_GeV_nominal": 600.3288,
+   "gg": {
+    "summed": {
+     "F0": {
+      "value": "-1.35850434e-4",
+      "error": "2.0e-10"
+     },
+     "F1": {
+      "value": "1.19946063277096e-6",
+      "error": "4.2e-18"
+     },
+     "F2": {
+      "value": "-4.02210214049656e-9",
+      "error": "1.0e-23"
+     },
+     "F": {
+      "value": "-1.29953683e-4",
+      "error": "2.0e-10"
+     }
+    },
+    "averaged": {
+     "F0": {
+      "value": "-5.30665758e-7",
+      "error": "7.8e-13"
+     },
+     "F1": {
+      "value": "4.6853930967615e-9",
+      "error": "1.7e-20"
+     },
+     "F2": {
+      "value": "-1.57113364863147e-11",
+      "error": "1.0e-25"
+     },
+     "F": {
+      "value": "-5.07631576e-7",
+      "error": "7.8e-13"
+     }
+    }
+   },
+   "qqbar": {
+    "summed": {
+     "F0": {
+      "value": "9.8546918e-6",
+      "error": "1.3e-11"
+     },
+     "F1": {
+      "value": "-2.785849623905e-7",
+      "error": "2.5e-17"
+     },
+     "F2": {
+      "value": "-2.67849282938709e-7",
+      "error": "1.0e-21"
+     },
+     "F": {
+      "value": "1.7655349e-6",
+      "error": "1.3e-11"
+     }
+    },
+    "averaged": {
+     "F0": {
+      "value": "2.73741439e-7",
+      "error": "3.5e-13"
+     },
+     "F1": {
+      "value": "-7.738471177515e-9",
+      "error": "6.8e-19"
+     },
+     "F2": {
+      "value": "-7.44025785940858e-9",
+      "error": "1.0e-23"
+     },
+     "F": {
+      "value": "4.9042637e-8",
+      "error": "3.5e-13"
+     }
+    }
+   }
+  }
+ ]
+}
