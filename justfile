@@ -28,7 +28,8 @@ _environment:
 dev-install: _environment
     #!/usr/bin/env bash
     set -euo pipefail
-    cargo build --release --locked --manifest-path evaluation/Cargo.toml --bin pp_tth_eval
+    # From inside the folder: cargo takes RustFlow's settings in evaluation/.cargo only there.
+    (cd evaluation && cargo build --release --locked --bin pp_tth_eval)
     (cd evaluation/python && VIRTUAL_ENV="{{ venv }}" "{{ venv }}/bin/maturin" develop --release --locked)
     ln -sfn "$(just _target evaluation)/release/pp_tth_eval" "{{ venv }}/bin/pp_tth"
     echo
@@ -57,7 +58,7 @@ test: test-rust test-python
 
 # The Rust tests of the calculator and of the crates below it
 test-rust:
-    cargo test --release --locked --manifest-path evaluation/Cargo.toml -p pp_tth_evaluation
+    cd evaluation && cargo test --release --locked -p pp_tth_evaluation
     cargo test --release --locked --manifest-path twoloop_data/Cargo.toml
     cargo test --release --locked --manifest-path oneloop_live/Cargo.toml
     cargo test --release --locked --manifest-path quark_nl1/Cargo.toml
