@@ -28,6 +28,8 @@ pub struct Coefficients {
     pub errors: Vec<Vec<f64>>,
     pub seconds_numerators: f64,
     pub seconds_reduction: f64,
+    /// Length of the numbers in doubles of 53 bits, zero if it is not chosen by the event.
+    pub doubles: u32,
 }
 
 /// Gives the coefficients of a chart, good to [`COEFFICIENT_BITS`].
@@ -119,6 +121,7 @@ impl CoefficientSource for Recorded {
             values: out,
             seconds_numerators: numerators,
             seconds_reduction: begin.elapsed().as_secs_f64() - numerators,
+            doubles: 0,
         })
     }
 }

@@ -115,7 +115,7 @@ mod tests {
         let good = report("T2 M1 Identity a", 1, Clear, &[own]);
         let chart = |transports: Vec<TransportReport>| Evaluation {
             chart: String::new(), channel: Channel::Quarks, lines: vec![], guarded: transports.iter().all(|t| t.guarded), transports,
-            seconds_numerators: 0.0, seconds_coefficients: 0.0, seconds_total: 0.0, cpu_seconds: 0.0,
+            seconds_numerators: 0.0, seconds_coefficients: 0.0, doubles: 0, seconds_total: 0.0, cpu_seconds: 0.0,
         };
         assert_eq!(Paths::of(&[chart(vec![good.clone()])]).warning(), None);
         let all = [

@@ -73,7 +73,7 @@ What to quote with the number, so that it can be found again:
 | `channels_at_n_3_with_5_light_flavours` | The bare sum with its poles from `eps^-4` on. Much larger than `value`, so its digits are not those of `value`. |
 | `weak_parts` | Single powers of `N` or `n_h` that are less accurate than asked while the whole channel can be good. For information. |
 | `calculated_again` | Charts that were calculated once more: number of values of eps, digits, error before and after, or why it was refused (the first result stays then). |
-| `sums`, `charts` | The bare sums by part, and every chart with its lines, its transports (start, samples, errors, `saved`) and its time. A line is the contribution of one graph to one power of `N`; its poles do not cancel. |
+| `sums`, `charts` | The bare sums by part, and every chart with its lines, its transports (start, samples, errors, `saved`), its time and `doubles`, the length of the numbers that its coefficients needed: 3 to 5, or 10 and more where the event is close to a zero of the equations. A line is the contribution of one graph to one power of `N`; its poles do not cancel. |
 | `cost` | CPU seconds, also by step, elapsed seconds, largest memory in GiB. |
 | `meaning`, `load_seconds` | The normalisation of the bare lines in words; time to read the data. |
 

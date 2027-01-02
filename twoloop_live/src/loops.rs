@@ -98,6 +98,7 @@ impl Factors {
             guarded: true,
             seconds_numerators: timing.numerators,
             seconds_coefficients: 0.0,
+            doubles: 0,
             seconds_total: begin.elapsed().as_secs_f64(),
             cpu_seconds: thread_seconds() - cpu,
         })
