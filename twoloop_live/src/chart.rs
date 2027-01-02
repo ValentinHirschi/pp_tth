@@ -123,11 +123,13 @@ pub struct Options {
     /// One line on standard error after every job of [`crate::calculator`]: kind, name, CPU
     /// seconds, elapsed seconds, expected and resident GiB of memory, end in seconds.
     pub log: bool,
+    /// A folder for finished transports: a call that is repeated takes what is there.
+    pub save: Option<std::path::PathBuf>,
 }
 
 impl Default for Options {
     fn default() -> Self {
-        Self { integral_digits: 14, threads: 1, start: None, second_start: None, unguarded: false, check: false, accuracy: 1e-6, memory: 32 << 30, log: false }
+        Self { integral_digits: 14, threads: 1, start: None, second_start: None, unguarded: false, check: false, accuracy: 1e-6, memory: 32 << 30, save: None, log: false }
     }
 }
 

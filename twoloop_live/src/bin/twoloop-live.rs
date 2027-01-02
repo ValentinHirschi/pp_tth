@@ -8,14 +8,15 @@
 //! `"charts"` are folders, or, with `"records": "FOLDER"` for the eliminations that are made on
 //! the way, charts of the data folder by channel and name: `"qqbar/NAME"`. `"qqbar"` or
 //! `"gg"` alone is the whole channel: all charts, products of loops, squares of one loop, closed
-//! top and light loops, and the test of the poles, which ends the call if it fails. Parts:
+//! top and light loops, and the test of the poles. Parts:
 //! `"qqbar/*"` for all charts, `"qqbar/no-closed-loops"` for those that have a line without closed
 //! loops. Charts of the channel that are not taken are listed in the answer as `"left_out"`. The data folder is `"data"`, or else the
 //! usual place.
 //!
 //! `"invariants": ["12", "-147/50", ...]` in units of the top mass squared can stand in
 //! place of the momenta. The answer is JSON; a refusal is a line on standard error and exit
-//! code 3.
+//! code 3. If a channel misses the accuracy or the poles are wrong, the answer comes with exit code 4,
+//! and `"not_met"` says what cannot be used.
 use rug::Rational;
 use serde::Deserialize;
 use serde_json::{Value, json};
@@ -33,6 +34,8 @@ struct Request {
     records: Option<String>,
     /// GiB, for the jobs side by side.
     memory: Option<u64>,
+    /// A folder for finished transports: a repeated call takes what is there.
+    save: Option<String>,
     /// Folders of `factor_live`, all of one channel: products and insertions.
     #[serde(default)]
     factors: Vec<String>,
@@ -123,7 +126,7 @@ fn used() -> (f64, f64) {
 /// difference of the whole program.
 fn steps(evaluations: &[twoloop_live::chart::Evaluation], [load, work, factors, known]: [f64; 4]) -> Value {
     let mut seen = std::collections::HashSet::new();
-    let transports = evaluations.iter().flat_map(|e| &e.transports);
+    let transports = evaluations.iter().flat_map(|e| &e.transports).filter(|t| !t.saved);
     // Charts share transports.
     let transports = transports.filter(|t| seen.insert((t.start.clone(), t.cpu_seconds.to_bits())));
     let (count, transports) = transports.fold((0, 0.0), |(n, s), t| (n + 1, s + t.cpu_seconds));
@@ -237,6 +240,7 @@ fn run() -> Result<Value> {
         integral_digits: request.integral_digits.unwrap_or(Options::default().integral_digits),
         memory: request.memory.map_or(Options::default().memory, |m| m << 30),
         log: request.log,
+        save: request.save.as_ref().map(Into::into),
     };
     let begin = std::time::Instant::now();
     let Asked { charts, products, whole, left_out } = asked(&request)?;
@@ -246,28 +250,14 @@ fn run() -> Result<Value> {
     }
     let loaded = used().0;
     let context = RunContext::default();
-    let mut refused = vec![];
-    let mut evaluations = vec![];
-    if request.keep_going {
-        for (chart, found) in charts.iter().zip(calculator::evaluate_each(&charts, &event, &options, &context)?) {
-            match found {
-                Ok(found) => evaluations.push(found),
-                Err(error) => refused.push(json!({"chart": chart.description().name, "why": error.to_string()})),
-            }
-        }
-    } else {
-        evaluations = calculator::evaluate(&charts, &event, &options, &context)?;
-    }
-    let worked = used().0;
+    // The cheap parts first: if one of them is refused, nothing dear is lost.
+    let mut products_done = vec![];
     if !request.factors.is_empty() {
         let factors = Factors::load(&request.factors)?;
-        evaluations.push(factors.evaluate(&event, options.threads, options.accuracy, &context)?);
+        products_done.push(factors.evaluate(&event, options.threads, options.accuracy, &context)?);
     }
     for factors in &products {
-        evaluations.push(factors.evaluate(&event, options.threads, options.accuracy, &context)?);
-    }
-    if !request.keep_going {
-        sum::judge(&evaluations, options.accuracy)?;
+        products_done.push(factors.evaluate(&event, options.threads, options.accuracy, &context)?);
     }
     let multiplied = used().0;
     let mut apart = Vec::new();
@@ -281,7 +271,26 @@ fn run() -> Result<Value> {
             apart.push(json!({"channel": channel, "part": name, "sums": sums, "seconds": begin.elapsed().as_secs_f64()}));
         }
     }
-    let steps = steps(&evaluations, [loaded, worked - loaded, multiplied - worked, used().0 - multiplied]);
+    let known_done = used().0;
+    let mut refused = vec![];
+    let mut evaluations = vec![];
+    if request.keep_going {
+        for (chart, found) in charts.iter().zip(calculator::evaluate_each(&charts, &event, &options, &context)?) {
+            match found {
+                Ok(found) => evaluations.push(found),
+                Err(error) => refused.push(json!({"chart": chart.description().name, "why": error.to_string()})),
+            }
+        }
+    } else {
+        evaluations = calculator::evaluate_open(&charts, &event, &options, &context)?;
+    }
+    evaluations.extend(products_done);
+    // Nothing that was made is thrown away: what is not good is named in the answer, on standard
+    // error and by the exit code.
+    let mut not_met = sum::misses(&evaluations, options.accuracy).iter().map(ToString::to_string).collect::<Vec<_>>();
+    let weak = sum::weak_parts(&evaluations, options.accuracy);
+    let whole_sums = sum::by_channel(&evaluations);
+    let steps = steps(&evaluations, [loaded, used().0 - known_done, multiplied - loaded, known_done - multiplied]);
     let charts = evaluations.iter().map(|e| {
         let lines = e.lines.iter().map(|l| {
             json!({"line": l.name, "series": series(&l.values, &l.errors),
@@ -305,9 +314,8 @@ fn run() -> Result<Value> {
             let good = found.iter().all(|p| p.agrees());
             if let Some(bad) = found.iter().find(|p| !p.agrees())
                 && whole
-                && !request.keep_going
             {
-                return Err(Error::Accuracy(format!("the poles of the sum are not the predicted ones: {bad:?}")));
+                not_met.push(format!("the poles of the sum are not the predicted ones, no number of this channel can be used: {bad:?}"));
             }
             poles.push(json!({"channel": channel, "agree": good, "poles": found}));
             // A sum that lacks a power of N has no remainder; the lines are still good.
@@ -331,6 +339,8 @@ fn run() -> Result<Value> {
     }
     let (cpu, peak) = used();
     Ok(json!({
+        "not_met": not_met, "weak_parts": weak,
+        "channels_at_n_3_with_5_light_flavours": whole_sums.iter().map(|(c, s)| json!({"channel": c, "series": series(&s.values, &s.errors)})).collect::<Vec<_>>(),
         "cost": {"cpu_seconds": cpu, "elapsed_seconds": begin.elapsed().as_secs_f64(), "peak_gib": peak, "threads": options.threads, "cpu_by_step": steps},
         "refused": refused, "left_out": left_out, "poles": poles, "finite_remainders": finite, "invariants": event.invariants.iter().map(|x| x.to_string()).collect::<Vec<_>>(),
         "meaning": "bare Born projections of single graphs, 2 conj(M0) M2 summed over spins and colours, (alpha_s/(4 pi))^2 and couplings taken out, in GeV^-2; poles of a part do not cancel",
@@ -341,7 +351,16 @@ fn run() -> Result<Value> {
 
 fn main() {
     match run() {
-        Ok(answer) => println!("{answer:#}"),
+        Ok(answer) => {
+            println!("{answer:#}");
+            let not_met = answer["not_met"].as_array().map_or(&[][..], |v| v);
+            for miss in not_met {
+                eprintln!("twoloop-live: NOT MET: {miss}");
+            }
+            if !not_met.is_empty() {
+                std::process::exit(4);
+            }
+        }
         Err(error) => {
             eprintln!("twoloop-live: {error}");
             std::process::exit(3);
