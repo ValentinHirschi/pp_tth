@@ -71,7 +71,7 @@ impl Trunk {
 
     /// The parts with these closed loops, from memory or calculated; and where finished parts are kept.
     fn whole(&self, channel: live::Channel, wanted: &BTreeSet<Loops>, event: &Event, r: &Request, monitor: &Monitor) -> Result<(Arc<Whole>, String)> {
-        let Settings { data, save, memory, start, second_start, all_sets, second_set } = r.settings;
+        let Settings { data, save, memory, start, second_start, all_sets, second_set, unguarded, require_guarded } = r.settings;
         if !(*memory > 0.0 && memory.is_finite()) {
             return Err(Error::InvalidInput(format!("the memory must be a positive number of GiB, not {memory}")));
         }
@@ -81,14 +81,15 @@ impl Trunk {
             threads: r.threads,
             start: start.clone(),
             second_start: second_start.then(|| if start.is_some() { grid::NEAREST } else { grid::NEXT_NEAREST }.to_owned()),
-            unguarded: !second_start,
+            unguarded: *unguarded,
+            require_guarded: *require_guarded,
             memory: (memory * (1u64 << 30) as f64) as u64,
             save: Some(save.join("parts")),
             watch: Some(Watching(Arc::new(Watcher(monitor.forecast().clone())))),
             accuracy: r.precision,
             ..Options::default()
         };
-        let key = format!("{channel:?} {all_sets} {second_set:?} {:?} {:e} {} {:?} {:?}", event.invariants, options.accuracy, data.display(), options.start, options.second_start);
+        let key = format!("{channel:?} {all_sets} {second_set:?} {unguarded} {require_guarded} {:?} {:e} {} {:?} {:?}", event.invariants, options.accuracy, data.display(), options.start, options.second_start);
         let last = || self.last.lock().unwrap_or_else(|e| e.into_inner());
         if let Some((_, found)) = last().iter().find(|x| x.0 == key && x.1.loops.is_superset(wanted)) {
             return Ok((found.clone(), save.display().to_string()));
@@ -146,15 +147,15 @@ impl Watch for Watcher {
 }
 
 fn said(x: &Whole, threads: usize, save: &str) -> Report {
-    let (open, ways) = x.untested();
+    let (ways, paths) = (x.ways(), x.paths());
     let ways_saved = x.evaluations.iter().flat_map(|e| &e.transports).filter(|t| t.steps > 0 && t.saved).map(|t| &t.start).collect::<BTreeSet<_>>().len();
     Report {
         start: x.starts().into_iter().map(Into::into).collect(),
-        guarded: open == 0,
-        way: match (open, ways) {
-            (_, 0) => "nothing had to be carried from a stored event".into(),
-            (0, n) => format!("all {n} ways from stored events were tested"),
-            (k, n) => format!("way not guarded: {k} of {n} ways from stored events were not tested for poles close by; such a pole can spoil digits that the stated error does not know of"),
+        guarded: x.evaluations.iter().all(|e| e.guarded),
+        way: match (paths.warning(), ways) {
+            (Some(warning), _) => warning,
+            (None, 0) => "nothing had to be carried from a stored event".into(),
+            (None, _) => "every path from a stored event was checked for singular points".into(),
         },
         not_met: x.not_met.clone(),
         poles_compared: x.poles.len(),

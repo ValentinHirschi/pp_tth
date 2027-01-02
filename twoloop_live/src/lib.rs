@@ -26,6 +26,7 @@ mod needs;
 pub mod numerators;
 mod order;
 pub mod parts;
+pub mod paths;
 pub mod poles;
 pub mod record;
 pub mod replay;

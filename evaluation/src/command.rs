@@ -28,8 +28,9 @@ pp_tth eval [FILE] --channel CHANNEL --term TERM [options]
     --data FOLDER          of the data (default $PP_TTH_DATA_DIR, else ~/.local/share/pp_tth)
     --start NAME           the stored event to start from (default: the nearest for each part)
     --second-start         carry the integrals over a second way too and compare; twice the time
-    --second-set auto      families of graphs whose error is too large for the precision take all their values of eps (default: never)
-    --all-sets             all families take them from the start: about twice the time, and a stated error that is not far too large
+    --second-set never     do not calculate families of graphs again whose error is too large for the precision (default: auto)
+    --all-sets             take all values of eps for all families from the start: about twice the time
+    --require-guarded      refuse a number whose path has not been checked for singular points, in place of a warning
     --csv | --json         instead of a table
     --output FILE          write there instead of standard output
 pp_tth terms [--csv]       the terms, and what is there for which channel and scheme
@@ -136,6 +137,8 @@ fn eval(arguments: &[String]) -> Done {
             "--second-start" if attached.is_none() => settings.second_start = true,
             "--second-set" => settings.second_set = SecondSet::parse(&value()?).map_err(wrong)?,
             "--all-sets" if attached.is_none() => settings.all_sets = true,
+            "--require-guarded" if attached.is_none() => settings.require_guarded = true,
+            "--unguarded" if attached.is_none() => settings.unguarded = true,
             "--output" => output = Some(value()?),
             "--csv" if attached.is_none() => format = Format::Csv,
             "--json" if attached.is_none() => format = Format::Json,

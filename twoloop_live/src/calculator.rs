@@ -26,6 +26,9 @@ pub struct TransportKey {
     pub target: [rug::Rational; 5],
     pub eps: Vec<String>,
     pub digits: u32,
+    /// Digest of what was known of the ways before the start, and the number of the test of the
+    /// last way: a saved result with an older word is not found again.
+    pub guard: String,
     /// Errors of the stored integrals in full ([`Options::check`]).
     pub check: bool,
     /// Number of integrals, for the order of the jobs.
@@ -188,7 +191,7 @@ pub fn repeat(charts: &[Chart], call: &Call, found: &mut [Evaluation], allowed: 
         let spoilers = sum::spoilers(found, allowed);
         for place in &spoilers {
             tried.entry(*place).or_insert_with(|| {
-                let (cut, rest) = sum::cut_and_rest(&found[*place]);
+                let (cut, rest) = sum::cut_and_rest([&found[*place]]);
                 Tried { fuller: None, all_eps: call.fuller.is_none(), more_digits: false, cut, rest }
             });
         }
@@ -236,7 +239,7 @@ pub fn repeat(charts: &[Chart], call: &Call, found: &mut [Evaluation], allowed: 
                     Ok(better) => {
                         let error = sum::largest_error(&better);
                         let state = tried.get_mut(&place).expect("entered above");
-                        (state.cut, state.rest) = sum::cut_and_rest(&better);
+                        (state.cut, state.rest) = sum::cut_and_rest([&better]);
                         // One that is not better leaves the result before, with its stated errors.
                         if error < error_before {
                             *before = better;

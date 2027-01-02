@@ -123,7 +123,7 @@ def test_a_new_point_with_the_graphs_of_one_top_loop(save):
     stored = {-1: -1.3822036356736646e-6, 1: 4.645987047240205e-7}
     term = f"{WHOLE}[nl^0 nh^1]"
     calc = pp_tth.Calculator(threads=THREADS, save=save, all_sets=ALL_SETS)
-    with pytest.warns(pp_tth.PrecisionWarning, match="way not guarded"):
+    with pytest.warns(pp_tth.PrecisionWarning, match="has not been checked for singular points"):
         out = calc.evaluate(invariants=point, channel="qq~", terms=term, scheme="subtracted", normalization="averaged")
     assert out[term][0, -1] == pytest.approx(sum(3.0**n * v for n, v in stored.items()) / 36, rel=1e-4)
     full = calc.evaluate(invariants=point, channel="qq~", terms=term, scheme="subtracted", detailed=True)

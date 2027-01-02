@@ -8,6 +8,7 @@ use crate::error::{Error, Result};
 use crate::finite::Finite;
 use crate::kinematics::Event;
 use crate::known::{Known, KnownSum, known};
+use crate::paths::Paths;
 use crate::poles::{self, Pole};
 use crate::stored::Library;
 use crate::{parts, sum};
@@ -235,7 +236,8 @@ impl Whole {
 
     /// The number for the user: the finite remainder at the scale `m_t`, averaged, of the parts that were asked for.
     pub fn finite(&self, light_flavours: u32) -> Result<Finite> {
-        Ok(Finite::of(self.channel, light_flavours, &self.parts(Form::Subtracted, self.top_mass)?))
+        let cut = poles::cut(self.channel, &self.evaluations)?;
+        Ok(Finite::of(self.channel, light_flavours, &self.parts(Form::Subtracted, self.top_mass)?, &cut))
     }
 
     /// All parts in a form and at a scale in GeV, or why there is no number.
@@ -254,11 +256,9 @@ impl Whole {
         Ok(out)
     }
 
-    /// Ways from stored events that were not tested for poles close by, and all ways.
-    pub fn untested(&self) -> (usize, usize) {
-        let ways = self.ways();
-        let open = self.evaluations.iter().filter(|e| !e.guarded).flat_map(|e| &e.transports).filter(|t| !t.guarded);
-        (open.map(|t| &t.start).collect::<BTreeSet<_>>().len(), ways)
+    /// What is known of the ways on which the integrals came to the event.
+    pub fn paths(&self) -> Paths {
+        Paths::of(&self.evaluations)
     }
 
     /// Different transports of integrals; at a stored event itself there are none.

@@ -146,7 +146,7 @@ impl Evaluation {
     /// What a caller must hear beside the numbers: ways to a point that were not tested.
     pub fn warnings(&self) -> Vec<String> {
         let open = self.reports.iter().enumerate().filter_map(|(i, r)| r.as_ref().filter(|r| !r.guarded).map(|r| (i, r)));
-        open.map(|(i, r)| format!("point {i}: {}; second_start tests them, at twice the time", r.way)).collect()
+        open.map(|(i, r)| format!("point {i}: {}", r.way)).collect()
     }
     /// What a caller without an eye for failures must hear: the first failure, and a coefficient without a correct digit.
     pub fn first_failure(&self) -> Option<Error> {

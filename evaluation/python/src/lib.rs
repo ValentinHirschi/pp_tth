@@ -294,7 +294,7 @@ struct Calculator {
 #[pymethods]
 impl Calculator {
     #[new]
-    #[pyo3(signature = (parameters=None, *, precision=1e-5, threads=1, memory=32.0, save=None, data=None, start=None, second_start=false, second_set="never", all_sets=false, progress=None))]
+    #[pyo3(signature = (parameters=None, *, precision=1e-5, threads=1, memory=32.0, save=None, data=None, start=None, second_start=false, second_set="auto", all_sets=false, require_guarded=false, unguarded=false, progress=None))]
     #[allow(clippy::too_many_arguments)]
     fn new(
         py: Python<'_>,
@@ -308,6 +308,8 @@ impl Calculator {
         second_start: bool,
         second_set: &str,
         all_sets: bool,
+        require_guarded: bool,
+        unguarded: bool,
         progress: Option<Py<PyAny>>,
     ) -> PyResult<Self> {
         let parameters = parameters.map_or_else(Inputs::default, |p| p.get().0.clone());
@@ -318,7 +320,7 @@ impl Calculator {
         }
         let second_set = SecondSet::parse(second_set).map_err(|e| raise(py, e))?;
         let core = Core::new(parameters, precision, threads).map_err(|e| raise(py, e))?;
-        Ok(Self { core: Core { settings: Settings { data, save, memory, start, second_start, all_sets, second_set }, ..core }, progress })
+        Ok(Self { core: Core { settings: Settings { data, save, memory, start, second_start, all_sets, second_set, require_guarded, unguarded }, ..core }, progress })
     }
     #[getter]
     fn parameters(&self) -> Parameters { Parameters(self.core.parameters.clone()) }

@@ -1,14 +1,16 @@
 //! Finished transports and charts in a folder, so that a call that ends early does not lose them.
 use crate::calculator::TransportKey;
-use crate::chart::{Channel, Evaluation, Line, LineName};
-use crate::common::hexadecimal;
+use crate::chart::{Channel, Evaluation, Line, LineName, Points};
+use crate::common::{WORKING_BITS, fraction, hexadecimal};
 use crate::error::{Error, Result};
 use crate::grid;
 use crate::integrals::{Integrals, TransportReport};
+use crate::laurent::Fits;
 use rug::Complex;
 use serde::{Deserialize, Serialize};
 use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
+use std::sync::Arc;
 
 /// A folder of finished transports and charts. A file is used only for exactly the same transport,
 /// with the same equations, start values, end point, values of eps and settings, or the same
@@ -34,6 +36,8 @@ struct ChartFile {
     name: String,
     channel: Channel,
     guarded: bool,
+    /// Values of eps of the points of all lines that have some.
+    eps: Vec<String>,
     lines: Vec<LineFile>,
     transports: Vec<TransportReport>,
 }
@@ -44,6 +48,8 @@ struct LineFile {
     values: Vec<[String; 2]>,
     errors: Vec<f64>,
     cut: Vec<f64>,
+    /// Values and errors at the values of eps.
+    points: Option<(Vec<[String; 2]>, Vec<f64>)>,
     second_start_difference: Option<Vec<f64>>,
 }
 
@@ -97,8 +103,17 @@ impl Saved {
     /// The chart with this key, if it is there and whole. The time of its making is not counted again.
     pub(crate) fn read_chart(&self, key: &str) -> Option<Evaluation> {
         let file: ChartFile = self.take(key)?;
-        let line = |l: LineFile| Some(Line { name: l.name, values: l.values.iter().map(number).collect::<Option<_>>()?, errors: l.errors, cut: l.cut, second_start_difference: l.second_start_difference });
         (file.chart == key).then_some(())?;
+        let numbers = |x: &[[String; 2]]| x.iter().map(number).collect::<Option<Vec<_>>>();
+        let eps = file.eps.iter().map(|e| fraction(e).ok()).collect::<Option<Vec<_>>>()?;
+        let fits = if eps.is_empty() { None } else { Some(Arc::new(Fits::new(eps, WORKING_BITS).ok()?)) };
+        let line = |l: LineFile| {
+            let points = match l.points {
+                None => None,
+                Some((values, errors)) => Some(Points { fits: fits.clone()?, values: numbers(&values)?, errors }),
+            };
+            Some(Line { name: l.name, values: numbers(&l.values)?, errors: l.errors, cut: l.cut, points, second_start_difference: l.second_start_difference })
+        };
         Some(Evaluation {
             chart: file.name,
             channel: file.channel,
@@ -113,9 +128,19 @@ impl Saved {
     }
 
     pub(crate) fn write_chart(&self, key: &str, found: &Evaluation) -> std::io::Result<()> {
-        let line = |l: &Line| LineFile { name: l.name.clone(), values: l.values.iter().map(text).collect(), errors: l.errors.clone(), cut: l.cut.clone(), second_start_difference: l.second_start_difference.clone() };
+        let texts = |x: &[Complex]| x.iter().map(text).collect::<Vec<_>>();
+        let line = |l: &Line| LineFile {
+            name: l.name.clone(),
+            values: texts(&l.values),
+            errors: l.errors.clone(),
+            cut: l.cut.clone(),
+            points: l.points.as_ref().map(|p| (texts(&p.values), p.errors.clone())),
+            second_start_difference: l.second_start_difference.clone(),
+        };
+        // All lines of a chart share their values of eps.
+        let eps = found.lines.iter().find_map(|l| l.points.as_ref()).map_or_else(Vec::new, |p| p.fits.eps.iter().map(ToString::to_string).collect());
         let lines = found.lines.iter().map(line).collect();
-        self.put(key, &ChartFile { chart: key.into(), name: found.chart.clone(), channel: found.channel, guarded: found.guarded, lines, transports: found.transports.clone() })
+        self.put(key, &ChartFile { chart: key.into(), name: found.chart.clone(), channel: found.channel, guarded: found.guarded, eps, lines, transports: found.transports.clone() })
     }
 
     fn take<T: serde::de::DeserializeOwned>(&self, name: &str) -> Option<T> {
@@ -159,6 +184,7 @@ mod tests {
             target: [1, 2, 3, 4, 5].map(Rational::from),
             eps: vec!["1/701".into()],
             digits,
+            guard: String::new(),
             check: false,
             functions: 1,
         };
@@ -174,6 +200,9 @@ mod tests {
             inherited_error: 0.1,
             close_poles: "NotTested".into(),
             error_growth: "NotTested".into(),
+            way: Default::default(),
+            start_ways: vec![],
+            start_guarded: false,
             guarded: false,
             saved: false,
         };
@@ -196,6 +225,7 @@ mod tests {
             values: found.values[0].clone(),
             errors: vec![0.1],
             cut: vec![0.05],
+            points: None,
             second_start_difference: None,
         };
         let chart = Evaluation {

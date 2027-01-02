@@ -50,7 +50,7 @@ fn n600() -> Event {
 }
 
 fn options(start: Option<&str>, second: Option<&str>) -> Options {
-    Options { start: start.map(Into::into), second_start: second.map(Into::into), unguarded: second.is_none(), ..Default::default() }
+    Options { start: start.map(Into::into), second_start: second.map(Into::into), ..Default::default() }
 }
 
 fn modulus(x: &Complex) -> f64 {
@@ -101,7 +101,8 @@ fn two_nodes_agree_at_a_new_event() {
     let context = RunContext::default();
     for chart in charts() {
         let result = chart.evaluate(&new, &options(None, Some(NEXT_NEAREST)), &context).unwrap();
-        assert!(result.guarded);
+        // The stored points of the test data have no word on their own ways.
+        assert!(result.transports.iter().all(|t| t.way.is_good() && t.guarded == t.start_guarded));
         say(&result);
         let farther = chart.evaluate(&new, &options(Some("P500"), None), &context).unwrap();
         say(&farther);
@@ -160,7 +161,8 @@ fn a_line_agrees_with_single_ways_quarks() {
 fn a_line_passes_the_second_start(chart: usize) {
     let (results, ..) = scanned(&charts()[chart..=chart], &scan(), &options(None, Some(NEXT_NEAREST)));
     for result in &results {
-        assert!(result.guarded);
+        // The stored points of the test data have no word on their own ways.
+        assert!(result.transports.iter().all(|t| t.way.is_good() && t.guarded == t.start_guarded));
         say(result);
     }
 }
@@ -196,6 +198,9 @@ fn a_run_leaves_a_node_that_the_next_run_starts_from() {
     let cache = TransportCache::default();
     let first = chart.evaluate_with(&new, &checked(Some(NEXT_NEAREST)), &context, &cache).unwrap();
     let growth = library.keep("E671", &new, &cache, &rule).unwrap();
+    assert!(growth.file.is_none() && growth.untested > 0, "nothing is known of the ways before the starts: {growth:?}");
+    let rule = GrowthRule { untested: true, ..rule };
+    let growth = library.keep("E671", &new, &cache, &rule).unwrap();
     assert_eq!((growth.blocks, growth.near_already), (0, cache.len() / 2), "N600 is at the floor for this small system");
     let rule = GrowthRule { least_gain: 0, ..rule };
     let growth = library.keep("E671", &new, &cache, &rule).unwrap();
@@ -210,6 +215,11 @@ fn a_run_leaves_a_node_that_the_next_run_starts_from() {
     let chart = library.chart(channel, name).unwrap();
     let again = chart.evaluate(&new, &options(None, None), &context).unwrap();
     assert!(again.transports.iter().all(|t| t.samples == 0 && t.start.starts_with("E671 ")), "{:?}", again.transports);
+    // The new point knows its last way, and that nothing is known before it.
+    for report in &again.transports {
+        let words = report.start_ways.iter().map(|w| w.word.to_string()).collect::<Vec<_>>();
+        assert!(!report.guarded && words[0] == "regular by a second way" && words[1..].contains(&"not tested".into()), "{words:?}");
+    }
     println!("the node itself: apart {:.1e}", compare(&first, &again));
     let near = event(["149/10", "-33/10", "-257/50", "-51/10", "-39/10"]);
     let result = chart.evaluate(&near, &options(None, Some(NEXT_NEAREST)), &context).unwrap();

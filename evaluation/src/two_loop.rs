@@ -36,13 +36,17 @@ pub struct Settings {
     pub all_sets: bool,
     /// What happens to families whose error is too large for the precision.
     pub second_set: SecondSet,
+    /// Refuse a number whose path from the stored event has not been checked for singular points. Without it there is a warning.
+    pub require_guarded: bool,
+    /// For tests: give a number also over a path that is known to be bad.
+    pub unguarded: bool,
 }
 
 /// Whether families of graphs take their other values of eps when the error is too large for the precision.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum SecondSet {
-    #[default]
     Never,
+    #[default]
     Auto,
 }
 
@@ -58,7 +62,7 @@ impl SecondSet {
 
 impl Default for Settings {
     fn default() -> Self {
-        Self { data: None, save: None, memory: 32.0, start: None, second_start: false, all_sets: false, second_set: SecondSet::Never }
+        Self { data: None, save: None, memory: 32.0, start: None, second_start: false, all_sets: false, second_set: SecondSet::Auto, require_guarded: false, unguarded: false }
     }
 }
 
@@ -95,9 +99,9 @@ pub struct Coefficient {
 pub struct Report {
     /// Stored events from which the integrals were carried to the point.
     pub start: Vec<String>,
-    /// Every way from there was tested for poles close by, or nothing had to be carried.
+    /// Every path from a stored event, and those to the stored events, was checked for singular points and is good.
     pub guarded: bool,
-    /// The same in words.
+    /// The same in words, with the numbers of systems of equations; the text of the warning.
     pub way: String,
     /// What was asked for and not reached.
     pub not_met: Vec<String>,

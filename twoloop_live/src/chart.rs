@@ -11,10 +11,11 @@ use crate::coefficients::{CoefficientSource, Coefficients, LANES, Recorded};
 use crate::common::{WORKING_BITS, distance, fraction, modulus, parallel, read, thread_seconds};
 use crate::equations::Index;
 use crate::error::{Error, Result};
-use crate::integrals::{Along, Carry, ChartIntegrals, IntegralSource, Integrals, NodeValues, Transport, TransportReport, MISSING};
+use crate::integrals::{guard, Along, Carry, ChartIntegrals, IntegralSource, Integrals, NodeValues, Transport, TransportReport, MISSING};
 use crate::kinematics::{Event, Placement};
-use crate::laurent::{Fit, ORDERS};
+use crate::laurent::{Fits, ORDERS};
 use crate::needs;
+use crate::paths;
 use crate::numerators::Numerator;
 use rug::float::Constant;
 use rug::{Complex, Float, Rational};
@@ -25,14 +26,7 @@ use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::Instant;
-
-/// Highest powers of eps of the fit that is given and of those that test it. The values of
-/// eps come in pairs of both signs, so even and odd orders do not see each other: one order
-/// less or more tests the one kind only, two orders the other one too. Charts with a closed
-/// top loop have 8 values of eps and not 16; there the given fit goes through all points.
-fn highest(count: usize) -> [i32; 3] {
-    if count < 14 { [3, 2, 1] } else { [8, 9, 10] }
-}
+use twoloop_data::verdicts::Word;
 
 /// The two production channels.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
@@ -121,9 +115,11 @@ pub struct Options {
     /// point, and refuse the result if the two disagree. The transport cannot see a pole of its
     /// equations between two of its points, so this is the test that the way was harmless.
     pub second_start: Option<String>,
-    /// Give a result although no test of poles close to the way was made. For tests of the
-    /// program only; [`Evaluation::guarded`] says it.
+    /// Give a result also over a way that is known to be bad (`stopped`). For tests only.
     pub unguarded: bool,
+    /// Refuse a result over ways that were not tested for singular points. Without this the
+    /// result is given, and [`Evaluation::guarded`] and [`Paths`](crate::paths::Paths) say it.
+    pub require_guarded: bool,
     /// Errors of the stored integrals carried in full, one solution for every integral, and not
     /// as an estimate. About a quarter more time; for tests and for new stored points.
     pub check: bool,
@@ -143,8 +139,16 @@ pub struct Options {
 
 impl Default for Options {
     fn default() -> Self {
-        Self { integral_digits: 14, threads: 1, start: None, second_start: None, unguarded: false, check: false, accuracy: 1e-6, memory: 32 << 30, save: None, log: false, watch: None }
+        Self { integral_digits: 14, threads: 1, start: None, second_start: None, unguarded: false, require_guarded: false, check: false, accuracy: 1e-6, memory: 32 << 30, save: None, log: false, watch: None }
     }
+}
+
+/// The values of a line at some eps, in the units of the line, and the fits for these eps.
+#[derive(Debug, Clone)]
+pub struct Points {
+    pub fits: Arc<Fits>,
+    pub values: Vec<Complex>,
+    pub errors: Vec<f64>,
 }
 
 /// A Laurent series from `eps^-4` to `eps^0` with estimated errors.
@@ -161,6 +165,9 @@ pub struct Line {
     pub cut: Vec<f64>,
     /// Largest difference of the results from both start events, by order.
     pub second_start_difference: Option<Vec<f64>>,
+    /// What the series was fitted to. A sum of lines estimates its `cut` from the sum of these,
+    /// see [`crate::sum::sum_by`]. None where nothing was fitted.
+    pub points: Option<Points>,
 }
 
 /// The numbers of a chart at an event.
@@ -170,7 +177,8 @@ pub struct Evaluation {
     pub channel: Channel,
     pub lines: Vec<Line>,
     pub transports: Vec<TransportReport>,
-    /// The way was tested for poles, by RustFlow or by a second start event.
+    /// Every way was tested for singular points and is good: the last one by RustFlow or by a second
+    /// start event, those before it as the files beside the stored points say.
     pub guarded: bool,
     pub seconds_numerators: f64,
     pub seconds_coefficients: f64,
@@ -191,7 +199,7 @@ pub struct Chart {
     eps: Vec<Rational>,
     coefficients: Box<dyn CoefficientSource>,
     integrals: Box<dyn IntegralSource>,
-    fits: [Fit; 3],
+    fits: Arc<Fits>,
     /// Size of the orders in eps that no fit has over those that the tests leave out.
     missing: f64,
 }
@@ -225,6 +233,7 @@ impl FolderIntegrals {
             target: ask.event.placed(self.description.placement),
             eps: self.description.eps.clone(),
             digits: needs::digits(&self.description.name, ask.digits),
+            guard: guard(&[]),
             check: ask.check,
             functions: self.description.masters.len(),
         }
@@ -264,12 +273,7 @@ impl Chart {
     /// of the masters, numerators and values of eps in `description`.
     pub fn from_parts(description: Description, coefficients: Box<dyn CoefficientSource>, integrals: Box<dyn IntegralSource>) -> Result<Self> {
         let eps = description.eps.iter().map(|e| fraction(e)).collect::<Result<Vec<_>>>()?;
-        let highest = highest(eps.len());
-        let fits = [
-            Fit::new(&eps, highest[0], WORKING_BITS)?,
-            Fit::new(&eps, highest[1], WORKING_BITS)?,
-            Fit::new(&eps, highest[2], WORKING_BITS)?,
-        ];
+        let fits = Arc::new(Fits::new(eps.clone(), WORKING_BITS)?);
         if description.lines.iter().flat_map(|l| &l.terms).any(|t| t.0 >= description.numerators.len()) {
             return Err(Error::Data(format!("chart {}: a line asks for a numerator that is not there", description.name)));
         }
@@ -360,8 +364,8 @@ impl Chart {
         let description = serde_json::to_vec(&self.description).map_err(|e| Error::Internal(e.to_string()))?;
         let keys = self.transports(event, options, context, cache)?;
         // With the choices that can turn a number into a refusal.
-        let choice = (&options.second_start, options.unguarded);
-        Ok(Some(format!("chart 2 {} {:?} {} {choice:?} {keys:?}", blake3::hash(&description).to_hex(), event.invariants, event.top_mass)))
+        let choice = (&options.second_start, options.unguarded, options.require_guarded);
+        Ok(Some(format!("chart 3 {} {:?} {} {choice:?} {keys:?}", blake3::hash(&description).to_hex(), event.invariants, event.top_mass)))
     }
 
     /// Makes one transport of [`Chart::transports`] and leaves it in `ask.cache`.
@@ -445,18 +449,6 @@ impl Chart {
             })?
         };
         context.cancellation.check()?;
-        let open = integrals[0].reports.iter().find(|r| !r.guarded);
-        let guarded = open.is_none() || integrals.len() > 1;
-        if let Some(open) = open
-            && !guarded
-            && !options.unguarded
-        {
-            return Err(Error::Accuracy(format!(
-                "chart {}: poles of the equations close to the way were not tested (poles: {}, growth of errors: {}); \
-                 give a second start event",
-                self.description.name, open.close_poles, open.error_growth
-            )));
-        }
         let mut lines = self.lines(event, &coefficients, &integrals[0])?;
         if let Some(second) = integrals.get(1) {
             for (line, other) in lines.iter_mut().zip(self.lines(event, &coefficients, second)?) {
@@ -480,12 +472,36 @@ impl Chart {
                 line.second_start_difference = Some(difference);
             }
         }
+        let mut transports: Vec<_> = integrals.iter().flat_map(|i| i.reports.iter().cloned()).collect();
+        if integrals.len() > 1 {
+            // Two ways to the event gave the same: that is a test of both. It says nothing of the
+            // ways before the stored points, which can be the same for both.
+            for report in &mut transports {
+                if !report.way.is_good() && report.way != Word::Stopped {
+                    report.way = Word::Regular;
+                    report.guarded = report.start_guarded;
+                }
+            }
+        }
+        let guarded = transports.iter().all(|t| t.guarded);
+        for report in &transports {
+            let word = paths::word(report);
+            let text = || format!("chart {}, system {} from {}: the way to this event", self.description.name, paths::system(report), report.start);
+            if word == Word::Stopped && !options.unguarded {
+                return Err(Error::Accuracy(format!(
+                    "{} is stopped: it crosses a threshold, or another way gave other values (the file `.ways.json` beside the stored point has the surface)", text()
+                )));
+            }
+            if options.require_guarded && !report.guarded {
+                return Err(Error::Accuracy(format!("{} is {word}, and the request wants only ways that are tested for singular points", text())));
+            }
+        }
         Ok(Evaluation {
             guarded,
             chart: self.description.name.clone(),
             channel: self.description.channel,
             lines,
-            transports: integrals.iter().flat_map(|i| i.reports.iter().cloned()).collect(),
+            transports,
             seconds_numerators: coefficients.seconds_numerators,
             seconds_coefficients: coefficients.seconds_reduction,
             seconds_total: begin.elapsed().as_secs_f64(),
@@ -535,18 +551,17 @@ impl Chart {
                         values[lane] += Complex::with_val(WORKING_BITS, &integrals.values[master][lane] * &sum);
                     }
                 }
-                let given = self.fits[0].apply(&values);
-                let tests = self.fits[1..].iter().map(|fit| fit.apply(&values)).collect::<Vec<_>>();
-                let carried = self.fits.iter().map(|fit| fit.errors(&errors)).collect::<Vec<_>>();
-                let cut = (0..ORDERS).map(|k| tests.iter().map(|test| distance(&given[k], &test[k])).fold(0.0, f64::max) * self.missing);
-                let cut = cut.collect::<Vec<_>>();
-                let errors = (0..ORDERS).map(|k| carried.iter().map(|e| e[k]).fold(0.0, f64::max) + cut[k]);
+                let given = self.fits.apply(&values);
+                // One line alone is no complete sum, so its statement stays the careful one.
+                let cut = self.fits.differences(&values).iter().map(|d| d * self.missing).collect::<Vec<_>>();
+                let all = self.fits.errors(&errors).iter().zip(&cut).map(|(carried, cut)| carried + cut).collect();
                 Ok(Line {
                     name: line.name.clone(),
-                    errors: errors.collect(),
+                    errors: all,
                     cut,
                     values: given,
                     second_start_difference: None,
+                    points: Some(Points { fits: self.fits.clone(), values, errors }),
                 })
             })
             .collect()

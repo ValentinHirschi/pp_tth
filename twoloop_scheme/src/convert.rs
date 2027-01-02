@@ -7,7 +7,7 @@ use crate::series::*;
 use oneloop_live::amplitude::Way;
 use oneloop_live::kinematics::{Channel, Event};
 use oneloop_live::num::{C, Constants, Q256, Real, Wide};
-use oneloop_live::point::{Number, Point};
+use oneloop_live::point::{Number, Point, decimal};
 use oneloop_live::scalars::{PATH_A, PATH_B};
 use std::collections::BTreeMap;
 
@@ -177,6 +177,15 @@ impl LowerOrders {
     pub fn bare_poles(&self, mu: f64) -> Result<Interference, Error> {
         let parts = self.parts(log(mu, self.top_mass)?);
         Ok(rounded(&poles(&parts)))
+    }
+
+    /// The same at `mu` equal to the top mass in full length: 70 digits, real and imaginary part,
+    /// from `eps^-4` to `eps^-1`. For a sum at finite eps, where the highest pole is larger than
+    /// `eps^0` by many orders. [`Self::second_way`] tells how many of the digits are good.
+    pub fn bare_poles_in_full(&self) -> BTreeMap<Row, [[String; 2]; ORDERS - 1]> {
+        let text = |x: T| decimal(&x.wide(), 70);
+        let row = |v: &[C<T>; ORDERS]| std::array::from_fn(|k| [text(v[k].re), text(v[k].im)]);
+        poles(&self.parts(T::ZERO)).iter().map(|(name, v)| (*name, row(v))).collect()
     }
 
     /// Everything that turns the bare sum into the form `to` at the same scale.
