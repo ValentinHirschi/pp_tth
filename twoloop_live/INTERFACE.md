@@ -79,6 +79,8 @@ RustFlow does not know the zeros of the denominators of a recorded system. `Tran
 - 0, 2 January: `Replayed`, a second `CoefficientSource`. Later `numerators::sums_at`, `Replayed::memory`, `Replayed::with_combinations` and `Replayed::with_sums`.
 - 0, 2 January: errors of the stored integrals are estimated unless `Options::check` asks for the full sum. An event is refused if a top quark and the Higgs boson have a squared mass of 9 m_t² or more (threshold of three top quarks), no longer by its energy; above 693 GeV no transport has been compared yet.
 - 0, 2 January: `Coefficients::relative_errors` is now `Coefficients::errors`, absolute, one for all values of eps: a coefficient that nearly vanishes at one value of eps no longer blows up the error at the others. `twoloop-live` takes `"CHANNEL/*"` for every chart of a folder and lists under `"left_out"` the charts of the channel that a request did not take.
+- 0, 2 January: `TransportReport` and `Evaluation` have `cpu_seconds` (of their thread). The answer of `twoloop-live` has `"cost"`: CPU and elapsed seconds, largest memory, CPU seconds by step (load, transports, charts, products of loops, known parts, and what none of them explains).
+- 0, 2 January: `calculator::evaluate` asks `Options::accuracy` of the sums by part (`sum::judge`), errors added up, and no longer of every line; `Chart::evaluate` and `evaluate_each` still ask it of every line. `twoloop-live` asks again with the products of loops in the sums.
 
 ## Compared so far (2 January 2027)
 - N600, one gluon chart (Md8dda5b17e-FamBeam, 4 lines) and one quark chart (M50201ed2d8-FamBeam, 6 lines): equal to the values of the earlier programs in double precision. Same start event and same method, so this tests the program, not the method.

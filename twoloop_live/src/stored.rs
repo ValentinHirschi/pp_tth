@@ -423,6 +423,7 @@ fn standing(node: &NodeValues) -> Result<Integrals> {
     let report = TransportReport {
         start: node.event.clone(),
         seconds: 0.0,
+        cpu_seconds: 0.0,
         samples: 0,
         cells: 0,
         own_error: 0.0,

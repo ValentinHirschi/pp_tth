@@ -3,7 +3,7 @@
 //! [`IntegralSource`] is the interface. A chart can take its integrals from several systems
 //! of differential equations; one [`Transport`] belongs to one of them.
 use crate::calculator::{TransportCache, TransportKey};
-use crate::common::{WORKING_BITS, fraction, hexadecimal, modulus};
+use crate::common::{WORKING_BITS, fraction, hexadecimal, modulus, thread_seconds};
 use crate::equations::{lanes, point};
 use crate::error::{Error, Result};
 use crate::kinematics::Event;
@@ -33,6 +33,8 @@ pub struct NodeValues {
 pub struct TransportReport {
     pub start: String,
     pub seconds: f64,
+    /// Of the thread that carried; complete if the transport had one thread.
+    pub cpu_seconds: f64,
     pub samples: usize,
     pub cells: usize,
     /// Largest relative error that the transport added, and the one it took over.
@@ -115,7 +117,7 @@ impl Transport {
     /// Errors of the node become part of the errors of the result. What nobody knows about
     /// poles between the points of the transport is written in the report, no more.
     pub fn carry(&self, node: &NodeValues, target: &[Rational; 5], eps: &[Rational], digits: u32, check: bool, threads: usize, context: &RunContext) -> Result<Integrals> {
-        let begin = Instant::now();
+        let (begin, cpu) = (Instant::now(), thread_seconds());
         let stored = node;
         let name = &node.event;
         let (masters, count) = (self.functions.len(), eps.len());
@@ -178,6 +180,7 @@ impl Transport {
         let summary = TransportReport {
             start: name.clone(),
             seconds: 0.0,
+            cpu_seconds: 0.0,
             samples: report.samples,
             cells: report.cells,
             own_error: own,
@@ -193,7 +196,7 @@ impl Transport {
         Ok(Integrals {
             values: (0..masters).map(by_master).collect(),
             errors: (0..masters).map(errors).collect(),
-            report: TransportReport { seconds: begin.elapsed().as_secs_f64(), ..summary },
+            report: TransportReport { seconds: begin.elapsed().as_secs_f64(), cpu_seconds: thread_seconds() - cpu, ..summary },
         })
     }
 }

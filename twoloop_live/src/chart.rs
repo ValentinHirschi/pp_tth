@@ -8,7 +8,7 @@
 //! 4. [`Fit`]: the Laurent series in eps of the sum of products, from 16 values of eps.
 use crate::calculator::{TransportCache, TransportKey};
 use crate::coefficients::{CoefficientSource, Coefficients, LANES, Recorded};
-use crate::common::{WORKING_BITS, distance, fraction, modulus, parallel, read};
+use crate::common::{WORKING_BITS, distance, fraction, modulus, parallel, read, thread_seconds};
 use crate::equations::Index;
 use crate::error::{Error, Result};
 use crate::integrals::{Carry, ChartIntegrals, IntegralSource, Integrals, NodeValues, Transport, TransportReport};
@@ -151,11 +151,14 @@ pub struct Evaluation {
     pub seconds_numerators: f64,
     pub seconds_coefficients: f64,
     pub seconds_total: f64,
+    /// Of the thread that made the chart, with a transport only if no other job carried it;
+    /// complete if the chart had one thread.
+    pub cpu_seconds: f64,
 }
 
-/// The largest error of a line.
+/// The largest error of a line, infinite if one is no number.
 fn worst(line: &Line) -> f64 {
-    line.errors.iter().fold(0.0, |a: f64, b| a.max(*b))
+    line.errors.iter().fold(0.0, |a: f64, b| if b.is_nan() { f64::INFINITY } else { a.max(*b) })
 }
 
 /// A chart with its records in memory.
@@ -352,9 +355,32 @@ impl Chart {
         self.evaluate_with(event, options, context, &TransportCache::default())
     }
 
+    /// Refuses lines with an error above `accuracy` times their largest order.
+    fn judge(&self, found: Evaluation, accuracy: f64) -> Result<Evaluation> {
+        let size = |line: &Line| line.values.iter().map(modulus).fold(0.0, f64::max);
+        let largest = found.lines.iter().map(size).fold(0.0, f64::max);
+        for line in &found.lines {
+            // Graphs that vanish are measured by the largest line and not by rounding.
+            let size = size(line).max(1e-12 * largest);
+            let error = worst(line);
+            if !(error <= accuracy * size) {
+                return Err(Error::Accuracy(format!(
+                    "chart {}, graph {}: error {error:.1e} of a line of size {size:.1e}, asked for {:.0e} of it",
+                    self.description.name, line.name.graph, accuracy
+                )));
+            }
+        }
+        Ok(found)
+    }
+
     /// The same with transports that other charts at this event can use too.
     pub fn evaluate_with(&self, event: &Event, options: &Options, context: &RunContext, cache: &TransportCache) -> Result<Evaluation> {
-        let begin = Instant::now();
+        self.judge(self.evaluate_open(event, options, context, cache)?, options.accuracy)
+    }
+
+    /// The same without the test of the accuracy: for sums, which are tested as a whole.
+    pub(crate) fn evaluate_open(&self, event: &Event, options: &Options, context: &RunContext, cache: &TransportCache) -> Result<Evaluation> {
+        let (begin, cpu) = (Instant::now(), thread_seconds());
         let starts = self.starts(options)?;
         let threads = options.threads.max(1);
         let (coefficients, integrals) = if threads == 1 {
@@ -411,19 +437,6 @@ impl Chart {
                 line.second_start_difference = Some(difference);
             }
         }
-        let size = |line: &Line| line.values.iter().map(modulus).fold(0.0, f64::max);
-        let largest = lines.iter().map(size).fold(0.0, f64::max);
-        for line in &lines {
-            // Graphs that vanish are measured by the largest line and not by rounding.
-            let size = size(line).max(1e-12 * largest);
-            let error = worst(line);
-            if !(error <= options.accuracy * size) {
-                return Err(Error::Accuracy(format!(
-                    "chart {}, graph {}: error {error:.1e} of a line of size {size:.1e}, asked for {:.0e} of it",
-                    self.description.name, line.name.graph, options.accuracy
-                )));
-            }
-        }
         Ok(Evaluation {
             guarded,
             chart: self.description.name.clone(),
@@ -433,6 +446,7 @@ impl Chart {
             seconds_numerators: coefficients.seconds_numerators,
             seconds_coefficients: coefficients.seconds_reduction,
             seconds_total: begin.elapsed().as_secs_f64(),
+            cpu_seconds: thread_seconds() - cpu,
         })
     }
 

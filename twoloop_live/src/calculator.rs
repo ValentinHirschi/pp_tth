@@ -4,6 +4,7 @@ use crate::error::Result;
 use crate::integrals::{Carry, Integrals};
 use crate::kinematics::Event;
 use crate::schedule::{self, Need};
+use crate::sum;
 use rustflow::RunContext;
 use std::collections::{HashMap, HashSet};
 use std::sync::{Arc, Mutex, OnceLock};
@@ -57,9 +58,12 @@ const REDUCTION_SECONDS: f64 = 8e-9;
 ///
 /// Every different transport and every chart is a job of its own. All transports start before
 /// the first chart, both the longest first, so a chart waits at the end for running transports
-/// only. `options.memory` limits what the running jobs are expected to need.
+/// only. The accuracy is asked of the sums ([`sum::judge`]) and not of every line: a small line
+/// can have a larger error of its own size. `options.memory` limits what the running jobs are expected to need.
 pub fn evaluate(charts: &[Chart], event: &Event, options: &Options, context: &RunContext) -> Result<Vec<Evaluation>> {
-    run(charts, event, options, context, true)?.into_iter().collect()
+    let found = run(charts, event, options, context, true)?.into_iter().collect::<Result<Vec<_>>>()?;
+    sum::judge(&found, options.accuracy)?;
+    Ok(found)
 }
 
 /// The same, but a refusal ends one chart only. For tests: a sum needs all charts.
@@ -92,8 +96,12 @@ fn run(charts: &[Chart], event: &Event, options: &Options, context: &RunContext,
     let each = Options { threads: (threads / needs.len().max(1)).max(1), ..options.clone() };
     let found = schedule::run(&needs, threads, options.memory, context, |job| {
         let Some((number, node, key)) = transports.get(job) else {
-            let found = charts[job - transports.len()].evaluate_with(event, &each, context, &cache);
-            return if stop { found.map(|e| Some(Ok(e))) } else { Ok(Some(found)) };
+            let chart = &charts[job - transports.len()];
+            return if stop {
+                chart.evaluate_open(event, &each, context, &cache).map(|e| Some(Ok(e)))
+            } else {
+                Ok(Some(chart.evaluate_with(event, &each, context, &cache)))
+            };
         };
         let ask = Carry { event, node, digits: options.integral_digits, check: options.check, threads: each.threads, context, cache: &cache };
         // The cache keeps a failure for the charts that need this transport.

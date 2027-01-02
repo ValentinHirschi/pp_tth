@@ -6,6 +6,12 @@ use std::path::Path;
 /// Bits of the sums of coefficients and integrals.
 pub(crate) const WORKING_BITS: u32 = 400;
 
+/// CPU seconds of this thread so far; 0 where the system does not tell.
+pub(crate) fn thread_seconds() -> f64 {
+    let text = std::fs::read_to_string("/proc/thread-self/schedstat").unwrap_or_default();
+    text.split(' ').next().and_then(|x| x.parse::<f64>().ok()).unwrap_or(0.0) * 1e-9
+}
+
 /// A file of a chart folder, unpacked if its name ends in `.gz`, after a look at its digest.
 pub(crate) fn read(folder: &Path, name: &str, digest: Option<&String>) -> Result<Vec<u8>> {
     let path = folder.join(name);

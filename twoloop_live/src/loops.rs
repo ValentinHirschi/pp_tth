@@ -2,6 +2,7 @@
 //! one-loop integrals with a bubble inserted (`factor_live`). They give the same lines as the
 //! charts, so the sums of [`crate::sum`] take them without a difference.
 use crate::chart::{Channel, Evaluation, Kind, Line, LineName};
+use crate::common::thread_seconds;
 use crate::error::{Error, Result};
 use crate::kinematics::{Event, higgs_mass_squared};
 use rug::{Complex, Float};
@@ -42,7 +43,7 @@ impl Factors {
     /// refused, as in a chart.
     pub fn evaluate(&self, event: &Event, threads: usize, accuracy: f64, context: &RunContext) -> Result<Evaluation> {
         context.cancellation.check()?;
-        let begin = Instant::now();
+        let (begin, cpu) = (Instant::now(), thread_seconds());
         let point = factor_live::Event {
             invariants: event.invariants.each_ref().map(|x| x.to_string()),
             higgs_mass_squared: higgs_mass_squared().to_string(),
@@ -88,6 +89,7 @@ impl Factors {
             seconds_numerators: timing.numerators,
             seconds_coefficients: 0.0,
             seconds_total: begin.elapsed().as_secs_f64(),
+            cpu_seconds: thread_seconds() - cpu,
         })
     }
 }
