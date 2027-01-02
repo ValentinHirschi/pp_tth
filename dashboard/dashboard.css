@@ -1203,7 +1203,20 @@ header>h1{margin:22px 0 4px}
 .not{color:var(--warm);font-weight:650}
 .cost{display:flex;height:20px;margin:3px 0 9px;border-radius:5px;overflow:hidden}
 .cost span{flex:none;border-right:2px solid var(--paper)}
-header>.first{font-size:17px;line-height:1.4;color:var(--ink);margin-top:8px;max-width:88ch}
+#news{padding-top:14px}
+#news h2{margin:0}
+#news h3{margin-top:18px}
+.first{font-size:17px;line-height:1.4;color:var(--ink);margin-top:8px;max-width:92ch}
+.first strong.not{font-weight:700}
+.fresh{margin-top:10px;max-width:900px}
+.fresh strong{font-weight:680}
+.runs-table tr.at-new{background:var(--back)}
+.runs-table td:nth-child(n+4),.runs-table td:nth-child(2){white-space:nowrap}
+#goal .goal-bars+.about{margin-top:18px}
+#energies{margin-top:18px}
+#energies h3{margin:0}
+.shares{margin:8px 0}
+.versus .yes{color:var(--good);font-weight:650}
 #speed{padding-top:14px}
 .versus{margin-top:8px}
 .versus span{color:var(--sub)}
@@ -1244,11 +1257,29 @@ header>.first{font-size:17px;line-height:1.4;color:var(--ink);margin-top:8px;max
   .today td:before{content:attr(data-head);color:var(--sub);font-size:13px}
   .speed,.speed tbody,.speed tr,.speed th{display:block;min-width:0}
   .speed thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
-  .speed tr{display:grid;grid-template-columns:1fr 1fr;gap:1px 12px;padding:8px 0;border-bottom:1px solid var(--edge)}
+  .speed tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px 12px;padding:8px 0;border-bottom:1px solid var(--edge)}
   .speed :is(th,td){display:block;border:0;padding:0}
   .speed :is(tbody th,.source){grid-column:1/-1;min-width:0}
-  .speed td[data-head]:before{content:attr(data-head) " ";color:var(--sub);font-size:13px}
+  .speed td[data-head]:before{content:attr(data-head);display:block;color:var(--sub);font-size:13px}
   .speed .whole{background:var(--back);padding-inline:10px}
+  .runs-table tr{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.25fr) minmax(0,.6fr);gap:1px 10px}
+  .runs-table tr.at-new{padding-inline:10px}
+  .runs-table :is(th,td:nth-child(3)){grid-column:1/-1}
+  .runs-table td:nth-child(2){grid-column:2/-1;grid-row:1}
+  .runs-table td:nth-child(2):before{content:none}
+  .runs-table td:nth-child(2):after{content:" poles right"}
+  .runs-table td{display:block;white-space:normal!important}
+  .runs-table tbody th{grid-column:1;grid-row:1;min-width:0}
+  .runs-table td:nth-child(n+3):before{content:attr(data-head) " "}
+  .runs-table td:nth-child(n+4):before{display:block}
+  .fresh,.fresh tbody,.fresh tr,.fresh :is(th,td){display:block;min-width:0}
+  .runs-table th small{display:block;white-space:normal}
+  .fresh thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+  .fresh tr{padding:6px 0;border-bottom:1px solid var(--edge)}
+  .fresh :is(th,td){border:0;padding:0}
+  .fresh :is(tbody th,td:nth-child(2)){display:inline-block;margin-right:12px;font-size:17px}
+  .fresh td:nth-child(n+3){display:inline-block;margin-right:10px;font-size:13px}
+  .fresh td:nth-child(n+3):before{content:attr(data-head) " ";color:var(--sub)}
   .today .whole{background:var(--back);padding-inline:10px}
   .today .whole :is(th,td){border:0;padding-left:0}
   .goal-bars{grid-template-columns:minmax(0,1fr)}

@@ -68,14 +68,15 @@ class Progress(unittest.TestCase):
         self.assertEqual((build.ROOT / "index.html").read_text(encoding="utf-8"), self.html)
 
     def test_block_comes_first_and_old_text_is_folded(self):
-        places = [self.html.index(x) for x in ("<h1>", '<p class="first">', '<section id="speed">', '<section id="goal">', 'id="correction"', '<section id="today">', '<section id="five">', 'id="record"', '<section id="progress">', '<section id="results">',
+        places = [self.html.index(x) for x in ("<h1>", '<section id="news">', '<p class="first">', '<section id="speed">', '<section id="goal">', 'id="correction"', '<section id="today">', '<section id="five">', 'id="record"', '<section id="progress">', '<section id="results">',
                                                '<aside>', '<section id="works">', '<section id="underway">')]
         self.assertEqual(places, sorted(places))
-        # One sentence between the heading and the first table.
-        top = self.html.split("<h1>")[1].split('<section id="speed">')[0]
-        self.assertEqual(top.count("<p"), 1)
-        for text in ("at any point", "in seconds", "the COMPLETE two-loop part is not in a release yet"):
-            self.assertIn(text.lower(), top.lower())
+        # The news and its status stand in one paragraph, before the first number.
+        first = self.html.split('<p class="first">')[1].split("</p>")[0]
+        for text in ("874.3 GeV", "All predicted poles come out right", "PRELIMINARY:", "one start point", "path guard has not checked all paths", "no second calculation"):
+            self.assertIn(text, first)
+        self.assertLess(self.html.index("PRELIMINARY"), self.html.index('<table class="five fresh">'))
+        self.assertIn("The COMPLETE two-loop part is not in a release yet", self.front())
         folds = Folds()
         folds.feed(self.html)
         self.assertEqual((folds.depth, folds.opened), (0, 0))
@@ -84,7 +85,7 @@ class Progress(unittest.TestCase):
         # Since 2 January all of the earlier page stands in one closed record.
         for name in ("progress", "results", "details", "finished"):
             self.assertTrue(folds.hidden[name], name)
-        for name in ("speed", "goal", "correction", "today", "five"):
+        for name in ("news", "speed", "goal", "correction", "today", "five"):
             self.assertFalse(folds.hidden[name], name)
 
     def front(self):
@@ -104,30 +105,47 @@ class Progress(unittest.TestCase):
             self.assertIn(build.time_span([r["cpu_s"]["median"] for r in rows]), line)
             self.assertIn(">yes<", line)
         self.assertIn("1.6 s", lines[2])
-        for part in (">no<", "about 37 h", "133,000 s, forecast", "new programs 3.1 h, forecast", "95 min, 40 cores", "only five"):
+        for part in (">no<", "about 37 h", "133,000 s, forecast", "new point 7.5 h, measured; today’s settings 3.1 h, forecast", "95 min, 40 cores", "five published", "one preliminary"):
             self.assertIn(part, lines[8])
         faster = deepcopy(perf)
         row = next(r for r in faster["rows"] if (r["id"], r["channel"], r["setting"], r["call"]) == ("one_loop", "gg", "default", "loaded library"))
         row["cpu_s"] = dict(median=.5, p95=.6, max=.7)
         self.assertIn("0.50 s", self.changed(perf=faster).split('<table class="today">')[1].split("</tr>")[3])
 
-    def test_before_and_now(self):
+    def test_new_point(self):
+        perf = build.read_inputs()[1]
+        point = perf["new_point"]
+        part = self.front().split('<section id="news">')[1].split("</section>")[0]
+        for text in ("−71.33201", "± 0.00052", "3.6% of F", "would not see a wrong path", "not the start point", "2.536216", "± 0.000012", "s12 = 509/20", "24 of 24", "152 of 152", "not covered by the pole test", "one origin at 500 GeV"):
+            self.assertIn(text, part)
+        self.assertEqual(part.split('runs-table')[1].split("<tbody>")[1].count("<tr"), 6)
+        for change, message in ((lambda n: n.update(state="final"), "is preliminary"), (lambda n: n["channels"]["gg"].update(F0="-7.7e-7"), "do not give its sum"),
+                                (lambda n: n["runs"][4].update(cpu_s=20000), "do not give the measured total"), (lambda n: n["runs"][3].update(poles=[23, 24]), "wrong pole")):
+            wrong = deepcopy(perf)
+            change(wrong["new_point"])
+            with self.assertRaisesRegex(ValueError, message):
+                self.changed(perf=wrong)
+        self.assertEqual({k: v for k, v in point["invariants"].items()}, dict(s12="509/20", t13="-15031/1740", t14="-271/29", t23="-172/15", t24="-97683/13340"))
+
+    def test_before_measured_and_forecast(self):
         perf = build.read_inputs()[1]
         whole = perf["today"]["complete"]
         self.assertEqual([p["cpu_s"] for p in whole["parts"]], [53400, 33600, 30200, 15800])
-        self.assertEqual([p["now"]["cpu_s"] for p in whole["parts"]], [20, 2700, 7750, 700])
+        self.assertEqual([p["now"]["cpu_s"] for p in whole["parts"]], [20, 2643, 7750, 700])
         part = self.front().split('<section id="speed">')[1].split("</section>")[0]
         rows = part.split('<table class="speed">')[1].split("<tbody>")[1].split("</tr>")[:-1]
         self.assertEqual(len(rows), 5)
         for p, row in zip(whole["parts"], rows):
-            for text in (f'{p["cpu_s"]:,} s', f'{p["now"]["cpu_s"]:,} s', build.words(p["kind"]), build.words(p["now"]["kind"]), build.words(p["now"]["how"])):
+            for text in (f'{p["cpu_s"]:,} s', f'{p["now"]["cpu_s"]:,} s', build.words(p["kind"]), build.words(p["now"]["kind"]), build.words(p["now"]["how"]),
+                         f'{p["measured_cpu_s"]:,} s' if p["measured_cpu_s"] else "not done"):
                 self.assertIn(text, row)
-        for text in ("133,000 s, 37 h", "about 11,200 s, 3.1 h", '<small class="not">forecast</small>'):
+        for text in ("133,000 s, 37 h", "27,150 s, 7.5 h <small>measured</small>", "about 11,100 s, 3.1 h", '<small class="not">forecast</small>'):
             self.assertIn(text, rows[4])
-        self.assertIn("FORECAST: no complete point has been calculated this way yet", part)
-        self.assertIn("7,453 CPU seconds, 34 minutes on 7 shared cores", part)
+        for text in ("took 18,249 s before", "4,682 CPU s (1.3 h), measured", "22,700 s once", "two sets of ε values"):
+            self.assertIn(text, part)
         for change, message in ((lambda w: w["parts"][0].update(cpu_s=53401), "do not give the total"),
                                 (lambda w: w["parts"][1]["now"].update(cpu_s=2000), "do not give the new total"),
+                                (lambda w: w["parts"][2].update(measured_cpu_s=2000), "do not give the measured total"),
                                 (lambda w: w["now"].update(kind="measured"), "is a forecast")):
             wrong = deepcopy(perf)
             change(wrong["today"]["complete"])
@@ -136,8 +154,11 @@ class Progress(unittest.TestCase):
 
     def test_correction_on_693_GeV(self):
         fix = self.front().split('id="correction"')[1].split("</section>")[0]
-        for text in ("693 GeV is not the limit", "That was wrong.", "520 GeV", "20 small systems", "No whole channel and no poles"):
+        for text in ("693 GeV is not the limit", "That was wrong.", "520 GeV", "invariant mass", "lies below the limit"):
             self.assertIn(text, fix)
+        energies = self.front().split('id="energies"')[1].split("</div>")[0]
+        for text in ("The largest gap for a user today", "are refused", "750 GeV", "<td>69%</td><td>43%</td><td>23%</td><td>9%</td>", "not built into the library yet"):
+            self.assertIn(text, energies)
         self.assertNotIn("groups of integrals with a way around", self.front())
 
     def test_five_results_come_from_the_results_folder(self):
@@ -180,9 +201,9 @@ class Progress(unittest.TestCase):
         goal = build.read_goal()
         part = self.front().split('<section id="goal">')[1]
         self.assertEqual(part.count('role="progressbar"'), len(goal["bars"]))
-        self.assertIn("37 → 3.1 CPU hours", part)
+        self.assertIn("37 → 7.5 → 3.1 CPU hours", part)
         self.assertIn("Cross sections are not a goal", part)
-        for change in (lambda g: g["bars"][0].update(done=4), lambda g: g["unknown"].append("Seventh."), lambda g: g.update(goal="This is proven."),
+        for change in (lambda g: g["bars"][0].update(done=7), lambda g: g["unknown"].append("Seventh."), lambda g: g.update(goal="This is proven."),
                        lambda g: g.update(updated_utc="2099-01-01T00:00:00Z")):
             wrong = deepcopy(goal)
             change(wrong)

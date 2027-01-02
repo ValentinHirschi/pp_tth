@@ -2563,7 +2563,7 @@
   }
  },
  "today": {
-  "updated_utc": "2027-01-02T06:17:00Z",
+  "updated_utc": "2027-01-02T09:41:00Z",
   "rows": [
    {
     "name": "Born and one-loop poles, {qq} and {gg}",
@@ -2708,7 +2708,7 @@
   ],
   "complete": {
    "name": "Complete two-loop finite part, {gg} and {qq} together",
-   "points": "only five, 500 to 600 GeV",
+   "points": "five published, 500 to 600 GeV; one preliminary, 874 GeV",
    "library": false,
    "cpu_s": 133000,
    "cpu_kind": "forecast from measured parts",
@@ -2724,18 +2724,20 @@
      "now": {
       "cpu_s": 20,
       "kind": "forecast",
-      "how": "0.04 s for each path, measured with exact singular surfaces. They are there for 54 of 177 systems of integrals; the large systems are not through yet."
-     }
+      "how": "0.04 s for each path, measured with exact singular surfaces. They are not known for all systems yet."
+     },
+     "measured_cpu_s": 0
     },
     {
      "name": "Coefficients of the integrals",
      "cpu_s": 33600,
      "kind": "measured for the gluons, as elapsed time of 360 jobs",
      "now": {
-      "cpu_s": 2700,
-      "kind": "half of a measurement",
-      "how": "5,454 s measured at 600 GeV for all 437 systems and twice the samples in ε that one point needs. A second point took 5,883 s."
-     }
+      "cpu_s": 2643,
+      "kind": "measured",
+      "how": "At 600 GeV, all 437 systems of integrals (360 for gluons, 77 for quarks), with the 8 values of ε that one point needs."
+     },
+     "measured_cpu_s": 4510
     },
     {
      "name": "Carrying the integrals to the new point",
@@ -2744,8 +2746,9 @@
      "now": {
       "cpu_s": 7750,
       "kind": "nearly all measured",
-      "how": "7,505 s measured for 392 of the 393 gluon paths. The last one was refused at these settings; it and the quark paths are scaled."
-     }
+      "how": "7,505 s measured for 392 of 393 gluon paths; the rest is scaled. Like with like, the same paths and one set of ε values took 18,249 s before."
+     },
+     "measured_cpu_s": 21300
     },
     {
      "name": "Closed loops, products, everything else",
@@ -2755,24 +2758,141 @@
       "cpu_s": 700,
       "kind": "measured in parts",
       "how": "Closed top and light-quark loops and products. Second calculations and tests are left out."
-     }
+     },
+     "measured_cpu_s": 1340
     }
    ],
    "now": {
-    "cpu_s": 11200,
+    "cpu_s": 11100,
     "kind": "forecast",
     "complete_points": 0,
-    "warning": "The new sum is a FORECAST: no complete point has been calculated this way yet.",
-    "how": "One set of samples in ε, one start, no second calculation.",
-    "left_out": "Not all of the gain is speed: second calculations, fits and tests, 6,000 to 8,000 s of the old sum, are not in the new one. The machine was busy; the same step varies by 10 to 50%."
+    "how": "One set of ε values, one start, no second calculation. About 25 minutes on 8 cores if evenly spread.",
+    "left_out": "Not all of the gain is speed. The old run used two sets of ε values, and 6,000 to 8,000 s of it were second calculations, fits and tests; the new numbers have neither. The machine was busy; the same step varies by 10 to 50%."
    },
-   "quark_sum": {
-    "name": "Measured: the first whole {qq} sum with the library, at 600 GeV",
-    "cpu_s": 7453,
-    "elapsed_min": 34,
-    "cores": 7,
-    "kind": "still with the older, slower settings."
-   }
+   "measured": {
+    "cpu_s": 27150,
+    "how": "two calls for each channel, the gluons with older, slower settings"
+   },
+   "at_stored": "At a stored point no integral is carried. The whole gluon channel at the stored point at 874 GeV took 4,682 CPU s (1.3 h), measured: 16 minutes on 13 threads. Filling that point, for gluons and quarks, took 22,700 s once."
   }
+ },
+ "new_point": {
+  "state": "PRELIMINARY",
+  "sqrt_s_GeV": 874.3,
+  "title": "New: a complete two-loop result at a new point",
+  "news": "The library has calculated the complete two-loop part, {gg} and {qq}, at a point that had never been calculated before: 874.3 GeV. All predicted poles come out right in both channels.",
+  "status": "nearly all integrals come from one start point (600 GeV), the path guard has not checked all paths, the gluons took two calls, and no second calculation of the finite part exists here.",
+  "about_values": "The same quantity as in the five results below: averaged over the initial state, scale μ = {mt}, five light quarks, F = F₀ + 5 F₁ + 25 F₂. The stated gluon error is 7 in a million. 60 of the gluon systems have no poles at this point. Added up they make 3.6% of F, and the pole test would not see a wrong path there. Both numbers were calculated straight from 600 GeV and from integrals stored at 874 GeV with more digits. They agree: the quarks to 5 parts in 10¹³, the gluons within the stated errors in all 17,360 lines. That tests the digits, not the start point, because the stored integrals come from 600 GeV too.",
+  "channels": {
+   "gg": {
+    "F": "-7.1332006e-07",
+    "error": "5.2e-12",
+    "F0": "-7.731618e-07",
+    "F1": "1.199225e-08",
+    "F2": "-4.77985e-12"
+   },
+   "qq": {
+    "F": "2.53621644e-08",
+    "error": "1.2e-13",
+    "F0": "1.7083557e-07",
+    "F1": "-1.6287592e-08",
+    "F2": "-2.5614179e-09"
+   }
+  },
+  "invariants": {
+   "s12": "509/20",
+   "t13": "-15031/1740",
+   "t14": "-271/29",
+   "t23": "-172/15",
+   "t24": "-97683/13340"
+  },
+  "runs": [
+   {
+    "energy": "600.3",
+    "channel": "qq",
+    "poles": [
+     24,
+     24
+    ],
+    "compared": "published value, older programs: equal to 7 parts in 10⁸",
+    "cpu_s": 6688,
+    "elapsed_min": 30,
+    "cores": 7,
+    "memory_GiB": "51",
+    "new_point": false
+   },
+   {
+    "energy": "600.3",
+    "channel": "gg",
+    "poles": [
+     152,
+     152
+    ],
+    "compared": "published value, older programs: equal to 8 parts in 10⁸",
+    "cpu_s": 25900,
+    "elapsed_min": 105,
+    "cores": 9,
+    "memory_GiB": "57",
+    "new_point": false
+   },
+   {
+    "energy": "640",
+    "channel": "qq",
+    "poles": [
+     24,
+     24
+    ],
+    "compared": "itself from a second start point: equal to 2 parts in 10¹¹, without closed quark loops",
+    "cpu_s": 3381,
+    "elapsed_min": 13,
+    "cores": 7,
+    "memory_GiB": "15",
+    "new_point": false
+   },
+   {
+    "energy": "874.3",
+    "channel": "qq",
+    "poles": [
+     24,
+     24
+    ],
+    "compared": "no other calculation",
+    "cpu_s": 5340,
+    "elapsed_min": 30,
+    "cores": 7,
+    "memory_GiB": "15",
+    "new_point": true
+   },
+   {
+    "energy": "874.3",
+    "channel": "gg",
+    "poles": [
+     152,
+     152
+    ],
+    "compared": "no other calculation; 8 of its 371 systems agree along a second path to 24 digits",
+    "cpu_s": 21810,
+    "elapsed_min": 75,
+    "cores": 17,
+    "memory_GiB": "38",
+    "new_point": true
+   },
+   {
+    "energy": "874.3",
+    "channel": "gg",
+    "poles": [
+     152,
+     152
+    ],
+    "compared": "the run from 600 GeV, line above: all lines within the stated errors",
+    "cpu_s": 4682,
+    "elapsed_min": 16,
+    "cores": 13,
+    "memory_GiB": "32",
+    "new_point": false,
+    "stored": true
+   }
+  ],
+  "about_runs": "Gluon poles agree to 5 parts in 10⁹ of the largest; at the stored point, in the library’s own test, to 7 parts in 10¹² of each. At 600 and 874 GeV the gluons took two calls, because 27 and 2 of 371 systems were refused at first; the second call at 874 GeV also repeated the 30 with the largest stated errors. The quarks at 874 GeV took two calls too. At the stored point 48 gluon systems were calculated again with 16 in place of 8 values of ε, 1,117 s more; the value above has them. The quark parts with light-quark loops and the squared one-loop part are not covered by the pole test. All start points go back to one origin at 500 GeV."
  }
 }
