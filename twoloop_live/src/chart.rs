@@ -156,6 +156,9 @@ pub struct Line {
     pub values: Vec<Complex>,
     /// Estimates, no bounds.
     pub errors: Vec<f64>,
+    /// The part of `errors` that comes from the end of the series in eps: more values of eps make
+    /// it smaller, more digits do not. Empty where no fit was made.
+    pub cut: Vec<f64>,
     /// Largest difference of the results from both start events, by order.
     pub second_start_difference: Option<Vec<f64>>,
 }
@@ -358,7 +361,7 @@ impl Chart {
         let keys = self.transports(event, options, context, cache)?;
         // With the choices that can turn a number into a refusal.
         let choice = (&options.second_start, options.unguarded);
-        Ok(Some(format!("chart 1 {} {:?} {} {choice:?} {keys:?}", blake3::hash(&description).to_hex(), event.invariants, event.top_mass)))
+        Ok(Some(format!("chart 2 {} {:?} {} {choice:?} {keys:?}", blake3::hash(&description).to_hex(), event.invariants, event.top_mass)))
     }
 
     /// Makes one transport of [`Chart::transports`] and leaves it in `ask.cache`.
@@ -535,14 +538,13 @@ impl Chart {
                 let given = self.fits[0].apply(&values);
                 let tests = self.fits[1..].iter().map(|fit| fit.apply(&values)).collect::<Vec<_>>();
                 let carried = self.fits.iter().map(|fit| fit.errors(&errors)).collect::<Vec<_>>();
-                let errors = (0..ORDERS).map(|k| {
-                    let cut = tests.iter().map(|test| distance(&given[k], &test[k])).fold(0.0, f64::max);
-                    let cut = cut * self.missing;
-                    carried.iter().map(|e| e[k]).fold(0.0, f64::max) + cut
-                });
+                let cut = (0..ORDERS).map(|k| tests.iter().map(|test| distance(&given[k], &test[k])).fold(0.0, f64::max) * self.missing);
+                let cut = cut.collect::<Vec<_>>();
+                let errors = (0..ORDERS).map(|k| carried.iter().map(|e| e[k]).fold(0.0, f64::max) + cut[k]);
                 Ok(Line {
                     name: line.name.clone(),
                     errors: errors.collect(),
+                    cut,
                     values: given,
                     second_start_difference: None,
                 })

@@ -1,7 +1,7 @@
 //! A whole channel at an event in one call, or its parts with chosen closed loops: everything that
 //! belongs to it is calculated, compared with the list of its parts and with the predicted poles,
 //! and given bare, renormalised or as the finite remainder, at any scale.
-use crate::calculator::{self, Watching};
+use crate::calculator::{self, Again, Call, Watching};
 use crate::chart::{Channel, Chart, Evaluation, Options};
 use crate::common::parallel;
 use crate::error::{Error, Result};
@@ -67,6 +67,8 @@ pub struct Whole {
     pub unsound: Vec<String>,
     /// What was asked for and not reached; the numbers are there with their errors.
     pub not_met: Vec<String>,
+    /// Charts that kept the channel from its accuracy and were calculated once more.
+    pub again: Vec<Again>,
     pub cost: Cost,
     lower: LowerOrders,
     top_mass: f64,
@@ -106,8 +108,11 @@ pub fn load(library: &Library, names: &[(String, String)], threads: usize) -> Re
 /// them is refused, nothing dear is lost. `options.accuracy` is that of the finite remainder
 /// ([`Finite::goal`]), which can be much smaller than the bare sum.
 ///
+/// A `library` with one set of eps ([`Library::one_set`]) halves the time. `fuller` is then the one
+/// with all of them, if charts whose end of the series in eps spoils the accuracy may take the others.
+///
 /// Nothing that was made is thrown away: what is not good is named in `unsound` and `not_met`.
-pub fn evaluate(library: &Library, channel: Channel, loops: &BTreeSet<Loops>, event: &Event, options: &Options, context: &RunContext) -> Result<Whole> {
+pub fn evaluate(library: &Library, fuller: Option<&Library>, channel: Channel, loops: &BTreeSet<Loops>, event: &Event, options: &Options, context: &RunContext) -> Result<Whole> {
     let begin = Instant::now();
     let step = |name: &str| {
         if let Some(Watching(watch)) = &options.watch {
@@ -139,7 +144,7 @@ pub fn evaluate(library: &Library, channel: Channel, loops: &BTreeSet<Loops>, ev
     // Only loops that no graph has need no products.
     if loops.iter().any(|l| !elsewhere.iter().any(|e| e.0 == *l)) {
         step("products of one-loop integrals")?;
-        evaluations.push(library.factors(channel)?.evaluate(event, options.threads, 0.1 * options.accuracy.min(Options::default().accuracy), context)?);
+        evaluations.push(library.factors(channel)?.evaluate(event, options.threads, 0.1 * options.accuracy, context)?);
     }
     cost.products = spent();
     let mut others: Vec<(Known, Vec<KnownSum>)> = vec![];
@@ -156,14 +161,16 @@ pub fn evaluate(library: &Library, channel: Channel, loops: &BTreeSet<Loops>, ev
             evaluation.lines.retain(|l| wanted(l.name.light_loops, l.name.heavy_loops));
         }
     };
-    let mut made = calculator::evaluate_once(&charts, event, options, context)?;
+    let mut call = Call::new(event, options, context)?;
+    call.fuller = fuller;
+    let mut made = calculator::evaluate_once(&charts, &call)?;
     let single = made.len();
     made.extend(evaluations);
     keep(&mut made);
     let mut all = Whole::of(channel, event, loops, made, others)?;
     let goal = all.finite(FLAVOURS).ok().map(|f| f.allowed_in_the_sum(options.accuracy));
     let allowed = |_, sum: &sum::Series| goal.unwrap_or(options.accuracy * sum::size(sum));
-    calculator::repeat(&charts, event, options, context, &mut all.evaluations[..single], &allowed)?;
+    all.again = calculator::repeat(&charts, &call, &mut all.evaluations[..single], &allowed)?;
     keep(&mut all.evaluations);
     cost.charts = spent();
     step("poles")?;
@@ -223,7 +230,7 @@ impl Whole {
     pub(crate) fn of(channel: Channel, event: &Event, loops: &BTreeSet<Loops>, evaluations: Vec<Evaluation>, known: Vec<(Known, Vec<KnownSum>)>) -> Result<Self> {
         let lower = poles::lower_orders(channel, event)?;
         let (loops, top_mass) = (loops.clone(), event.top_mass.to_f64());
-        Ok(Self { channel, loops, evaluations, known, poles: vec![], unsound: vec![], not_met: vec![], cost: Cost::default(), lower, top_mass })
+        Ok(Self { channel, loops, evaluations, known, poles: vec![], unsound: vec![], not_met: vec![], again: vec![], cost: Cost::default(), lower, top_mass })
     }
 
     /// The number for the user: the finite remainder at the scale `m_t`, averaged, of the parts that were asked for.

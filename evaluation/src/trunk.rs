@@ -3,7 +3,7 @@ use crate::error::{Error, Result};
 use crate::monitor::{Forecast, Monitor};
 use crate::parameters::nearest;
 use crate::terms::{Channel, Scheme, Term};
-use crate::two_loop::{Coefficient, Report, Request, Settings, State, TwoLoop};
+use crate::two_loop::{Coefficient, Report, Request, SecondSet, Settings, State, TwoLoop};
 use oneloop_live::num::{Real, Wide};
 use rug::Rational;
 use std::collections::BTreeSet;
@@ -71,7 +71,7 @@ impl Trunk {
 
     /// The parts with these closed loops, from memory or calculated; and where finished parts are kept.
     fn whole(&self, channel: live::Channel, wanted: &BTreeSet<Loops>, event: &Event, r: &Request, monitor: &Monitor) -> Result<(Arc<Whole>, String)> {
-        let Settings { data, save, memory, start, second_start, one_set } = r.settings;
+        let Settings { data, save, memory, start, second_start, all_sets, second_set } = r.settings;
         if !(*memory > 0.0 && memory.is_finite()) {
             return Err(Error::InvalidInput(format!("the memory must be a positive number of GiB, not {memory}")));
         }
@@ -85,11 +85,10 @@ impl Trunk {
             memory: (memory * (1u64 << 30) as f64) as u64,
             save: Some(save.join("parts")),
             watch: Some(Watching(Arc::new(Watcher(monitor.forecast().clone())))),
-            // One set cannot reach much, and a repetition with more digits would not change that; the answer is judged by its errors.
-            accuracy: if *one_set { f64::MAX } else { r.precision },
+            accuracy: r.precision,
             ..Options::default()
         };
-        let key = format!("{channel:?} {one_set} {:?} {:e} {} {:?} {:?}", event.invariants, options.accuracy, data.display(), options.start, options.second_start);
+        let key = format!("{channel:?} {all_sets} {second_set:?} {:?} {:e} {} {:?} {:?}", event.invariants, options.accuracy, data.display(), options.start, options.second_start);
         let last = || self.last.lock().unwrap_or_else(|e| e.into_inner());
         if let Some((_, found)) = last().iter().find(|x| x.0 == key && x.1.loops.is_superset(wanted)) {
             return Ok((found.clone(), save.display().to_string()));
@@ -103,14 +102,16 @@ impl Trunk {
             return Err(Error::Licence(format!("no valid licence of Symbolica was found. {}", crate::licence::status().summary)));
         }
         let mut library = Library::open(&data, &save.join("records")).map_err(|e| missing(e.to_string()))?;
-        if *one_set {
+        // For families whose error is too large with one set.
+        let fuller = (!all_sets && *second_set == SecondSet::Auto).then(|| library.clone());
+        if !all_sets {
             library.one_set(false).map_err(refused)?;
         }
         if !library.names().any(|n| n.0 == name) {
             return Err(missing("the data of this channel are not installed".into()));
         }
         let context = RunContext { cancellation: CancellationToken::from_flag(monitor.flag().clone()), ..RunContext::default() };
-        let found = whole::evaluate(&library, channel, wanted, event, &options, &context).map_err(|e| match e {
+        let found = whole::evaluate(&library, fuller.as_ref(), channel, wanted, event, &options, &context).map_err(|e| match e {
             live::Error::Data(why) => missing(why),
             e => refused(e),
         })?;
@@ -164,6 +165,7 @@ fn said(x: &Whole, threads: usize, save: &str) -> Report {
         ways,
         ways_saved,
         charts: x.evaluations.iter().filter(|e| !e.chart.ends_with("-factors")).count(),
+        repeated: x.again.iter().map(|a| a.chart.clone()).collect::<BTreeSet<_>>().into_iter().collect(),
         save: save.into(),
     }
 }

@@ -1,5 +1,5 @@
 //! `pp_tth eval`, `pp_tth terms` and `pp_tth data`. The program is in `bin/pp_tth_eval.rs`.
-use super::{Availability, Calculator, Channel, Error, Evaluation, Monitor, Normalization, Number, Parameters, Points, Request, Report, Result, Scheme, Settings, Term, availability, exact, shortest, terms::{ALL, long}};
+use super::{Availability, Calculator, Channel, Error, Evaluation, Monitor, Normalization, Number, Parameters, Points, Request, Report, Result, Scheme, SecondSet, Settings, Term, availability, exact, shortest, terms::{ALL, long}};
 use crate::two_loop::Field;
 use oneloop_live::json::Json;
 use std::fmt::Write as _;
@@ -28,7 +28,8 @@ pp_tth eval [FILE] --channel CHANNEL --term TERM [options]
     --data FOLDER          of the data (default $PP_TTH_DATA_DIR, else ~/.local/share/pp_tth)
     --start NAME           the stored event to start from (default: the nearest for each part)
     --second-start         carry the integrals over a second way too and compare; twice the time
-    --one-set              8 values of eps in place of 16: half the time, and a stated error far above the true one
+    --second-set auto      families of graphs whose error is too large for the precision take all their values of eps (default: never)
+    --all-sets             all families take them from the start: about twice the time, and a stated error that is not far too large
     --csv | --json         instead of a table
     --output FILE          write there instead of standard output
 pp_tth terms [--csv]       the terms, and what is there for which channel and scheme
@@ -133,7 +134,8 @@ fn eval(arguments: &[String]) -> Done {
             "--data" => settings.data = Some(value()?.into()),
             "--start" => settings.start = Some(value()?),
             "--second-start" if attached.is_none() => settings.second_start = true,
-            "--one-set" if attached.is_none() => settings.one_set = true,
+            "--second-set" => settings.second_set = SecondSet::parse(&value()?).map_err(wrong)?,
+            "--all-sets" if attached.is_none() => settings.all_sets = true,
             "--output" => output = Some(value()?),
             "--csv" if attached.is_none() => format = Format::Csv,
             "--json" if attached.is_none() => format = Format::Json,
@@ -289,6 +291,7 @@ fn report(r: &Report) -> String {
     let mut out = format!("  complete two-loop part: {} charts, start {}; {}\n", r.charts, if r.start.is_empty() { "none".into() } else { r.start.join(", ") }, r.way);
     let _ = writeln!(out, "    {} poles agree with those predicted from one loop", r.poles_compared);
     let _ = writeln!(out, "    {:.0} CPU s, {} on {} threads, {:.1} GiB; {} of {} ways were saved already, all parts are in {}", r.cpu_seconds, duration(r.elapsed_seconds), r.threads, r.peak_gib, r.ways_saved, r.ways, r.save);
+    if !r.repeated.is_empty() { let _ = writeln!(out, "    calculated once more for their errors: {}", r.repeated.join(", ")); }
     for m in &r.not_met { let _ = writeln!(out, "    not met: {m}"); }
     out
 }

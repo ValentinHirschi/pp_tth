@@ -200,6 +200,7 @@ class Evaluation(_Result):
             f"{r['poles_compared']} poles agree with those predicted from one loop",
             f"{r['cpu_seconds']:.0f} CPU s, {r['elapsed_seconds']:.0f} s on {r['threads']} threads, {r['peak_gib']:.1f} GiB; "
             f"{r['ways_saved']} of {r['ways']} ways were saved already, all parts are in {r['save']}",
+            *([f"calculated once more for their errors: {', '.join(r['repeated'])}"] if r["repeated"] else []),
             *(f"not met: {m}" for m in r["not_met"]),
         ]
 

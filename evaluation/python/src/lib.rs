@@ -6,7 +6,7 @@
 //! for signals, so that Ctrl-C and the interrupt button of a notebook stop the work, and feeds the progress display.
 use evaluation::{
     Availability, Calculator as Core, Channel, Error, Evaluation, Monitor, Normalization, Number, Parameters as Inputs, Points, Rational,
-    Request, Scheme, Settings, Snapshot, Term, exact, nearest, shortest, terms::{ALL, long}, two_loop::Field,
+    Request, Scheme, SecondSet, Settings, Snapshot, Term, exact, nearest, shortest, terms::{ALL, long}, two_loop::Field,
 };
 use pyo3::create_exception;
 use pyo3::exceptions::{PyException, PyKeyboardInterrupt, PyRuntimeError, PyTypeError, PyUserWarning, PyValueError};
@@ -294,7 +294,7 @@ struct Calculator {
 #[pymethods]
 impl Calculator {
     #[new]
-    #[pyo3(signature = (parameters=None, *, precision=1e-5, threads=1, memory=32.0, save=None, data=None, start=None, second_start=false, one_set=false, progress=None))]
+    #[pyo3(signature = (parameters=None, *, precision=1e-5, threads=1, memory=32.0, save=None, data=None, start=None, second_start=false, second_set="never", all_sets=false, progress=None))]
     #[allow(clippy::too_many_arguments)]
     fn new(
         py: Python<'_>,
@@ -306,7 +306,8 @@ impl Calculator {
         data: Option<PathBuf>,
         start: Option<String>,
         second_start: bool,
-        one_set: bool,
+        second_set: &str,
+        all_sets: bool,
         progress: Option<Py<PyAny>>,
     ) -> PyResult<Self> {
         let parameters = parameters.map_or_else(Inputs::default, |p| p.get().0.clone());
@@ -315,8 +316,9 @@ impl Calculator {
             let x = x.bind(py);
             if !(x.is_none() || x.is_callable() || x.is_instance_of::<PyBool>()) { Report::of(py, Some(x), String::new())?; }
         }
+        let second_set = SecondSet::parse(second_set).map_err(|e| raise(py, e))?;
         let core = Core::new(parameters, precision, threads).map_err(|e| raise(py, e))?;
-        Ok(Self { core: Core { settings: Settings { data, save, memory, start, second_start, one_set }, ..core }, progress })
+        Ok(Self { core: Core { settings: Settings { data, save, memory, start, second_start, all_sets, second_set }, ..core }, progress })
     }
     #[getter]
     fn parameters(&self) -> Parameters { Parameters(self.core.parameters.clone()) }

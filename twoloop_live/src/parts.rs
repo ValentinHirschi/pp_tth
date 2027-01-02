@@ -85,7 +85,7 @@ mod tests {
         for (graph, heavy_loops, light_loops, born, power_of_n) in expected(channel) {
             let (graph, chart) = graph.split_once(':').map_or((graph.clone(), String::new()), |(g, c)| (g.into(), c.into()));
             let name = LineName { graph, kind: Kind::TwoLoopTree, power_of_n, heavy_loops, light_loops, born_order: (born != "-").then_some(born) };
-            charts.entry(chart).or_default().push(Line { name, values: vec![], errors: vec![], second_start_difference: None });
+            charts.entry(chart).or_default().push(Line { name, values: vec![], errors: vec![], cut: vec![], second_start_difference: None });
         }
         let one = |(chart, lines)| Evaluation {
             chart,

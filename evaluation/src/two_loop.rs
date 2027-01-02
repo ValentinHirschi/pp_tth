@@ -31,14 +31,34 @@ pub struct Settings {
     pub start: Option<String>,
     /// Carry the integrals over a second way too, from the next nearest stored event, and compare. Twice the time.
     pub second_start: bool,
-    /// Eight values of eps for each graph in place of two times eight: half the time. Nothing is repeated to reach the precision, and
-    /// the stated error is much larger than the true one.
-    pub one_set: bool,
+    /// All values of eps that the data have, for every family of graphs: about twice the time. Without it each has one set of eight; the
+    /// true error is then still small, but the stated one is about a thousand times larger.
+    pub all_sets: bool,
+    /// What happens to families whose error is too large for the precision.
+    pub second_set: SecondSet,
+}
+
+/// Whether families of graphs take their other values of eps when the error is too large for the precision.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum SecondSet {
+    #[default]
+    Never,
+    Auto,
+}
+
+impl SecondSet {
+    pub fn parse(word: &str) -> Result<Self> {
+        match word {
+            "never" => Ok(Self::Never),
+            "auto" => Ok(Self::Auto),
+            _ => Err(super::error::Error::InvalidInput(format!("second_set: \"never\" or \"auto\" expected, not {word:?}"))),
+        }
+    }
 }
 
 impl Default for Settings {
     fn default() -> Self {
-        Self { data: None, save: None, memory: 32.0, start: None, second_start: false, one_set: false }
+        Self { data: None, save: None, memory: 32.0, start: None, second_start: false, all_sets: false, second_set: SecondSet::Never }
     }
 }
 
@@ -93,6 +113,8 @@ pub struct Report {
     pub ways: usize,
     pub ways_saved: usize,
     pub charts: usize,
+    /// Families that were calculated once more, because their error was too large.
+    pub repeated: Vec<String>,
     /// Where the finished parts are.
     pub save: String,
 }
@@ -118,6 +140,7 @@ impl Report {
             ("peak_gib", Field::Number(self.peak_gib)),
             ("threads", Field::Number(self.threads as f64)),
             ("charts", Field::Number(self.charts as f64)),
+            ("repeated", Field::List(self.repeated.clone())),
             ("ways", Field::Number(self.ways as f64)),
             ("ways_saved", Field::Number(self.ways_saved as f64)),
             ("save", Field::Text(self.save.clone())),

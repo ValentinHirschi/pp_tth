@@ -43,6 +43,7 @@ struct LineFile {
     name: LineName,
     values: Vec<[String; 2]>,
     errors: Vec<f64>,
+    cut: Vec<f64>,
     second_start_difference: Option<Vec<f64>>,
 }
 
@@ -96,7 +97,7 @@ impl Saved {
     /// The chart with this key, if it is there and whole. The time of its making is not counted again.
     pub(crate) fn read_chart(&self, key: &str) -> Option<Evaluation> {
         let file: ChartFile = self.take(key)?;
-        let line = |l: LineFile| Some(Line { name: l.name, values: l.values.iter().map(number).collect::<Option<_>>()?, errors: l.errors, second_start_difference: l.second_start_difference });
+        let line = |l: LineFile| Some(Line { name: l.name, values: l.values.iter().map(number).collect::<Option<_>>()?, errors: l.errors, cut: l.cut, second_start_difference: l.second_start_difference });
         (file.chart == key).then_some(())?;
         Some(Evaluation {
             chart: file.name,
@@ -112,7 +113,7 @@ impl Saved {
     }
 
     pub(crate) fn write_chart(&self, key: &str, found: &Evaluation) -> std::io::Result<()> {
-        let line = |l: &Line| LineFile { name: l.name.clone(), values: l.values.iter().map(text).collect(), errors: l.errors.clone(), second_start_difference: l.second_start_difference.clone() };
+        let line = |l: &Line| LineFile { name: l.name.clone(), values: l.values.iter().map(text).collect(), errors: l.errors.clone(), cut: l.cut.clone(), second_start_difference: l.second_start_difference.clone() };
         let lines = found.lines.iter().map(line).collect();
         self.put(key, &ChartFile { chart: key.into(), name: found.chart.clone(), channel: found.channel, guarded: found.guarded, lines, transports: found.transports.clone() })
     }
@@ -194,6 +195,7 @@ mod tests {
             name: LineName { graph: "D1".into(), kind: crate::chart::Kind::TwoLoopTree, power_of_n: -2, heavy_loops: 0, light_loops: 1, born_order: None },
             values: found.values[0].clone(),
             errors: vec![0.1],
+            cut: vec![0.05],
             second_start_difference: None,
         };
         let chart = Evaluation {

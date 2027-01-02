@@ -29,7 +29,9 @@ class Calculator(_core.Calculator):
     ``data``: folder of the data, by default ``$PP_TTH_DATA_DIR`` or ``~/.local/share/pp_tth``; ``pp_tth.data("fetch")`` fills it.
     ``start``: name of the stored event from which the integrals are carried to the point; by default the nearest for each part.
     ``second_start``: carry them over a second way too and compare; twice the time. Without it a call warns "way not guarded".
-    ``one_set``: 8 values of eps in place of 16: half the time, and a stated error far above the true one.
+    ``all_sets``: all values of eps that the data have, for every family of graphs, in place of one set of eight: about twice the time.
+    With one set the true error is still small (5e-6 in the tests), but the stated one is about a thousand times larger.
+    ``second_set="auto"``: only families whose error is too large for ``precision`` take all values; ``"never"`` by default.
     """
 
     @overload

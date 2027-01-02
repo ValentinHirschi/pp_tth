@@ -18,9 +18,10 @@
 | `data`, `records` | The data of `pp_tth data fetch`, and a folder in which the program may keep what it prepares. |
 | `save` | A folder for finished transports. The same call after a break takes what is there. Worth it: they are most of the time. |
 | `threads`, `memory` | Threads, and GiB for the jobs that run side by side; a wish by estimate, no hard limit. |
-| `accuracy` | For a whole channel: error over size of `value` in `results`, 1e-5 if left out. Charts that spoil it are calculated once more with more digits. Near a zero of `value` its own size is no measure; then a tenth of `accuracy` of the largest of `F0`, `n_l F1`, `n_l^2 F2` is enough. For parts: of the largest order of their sum, 1e-6 if left out. |
+| `accuracy` | For a whole channel: error over size of `value` in `results`, 1e-5 if left out. Every chart starts with eight values of eps; charts that spoil the accuracy are calculated once more, with all values of eps or with more digits, whichever part of their error is the larger one. Near a zero of `value` its own size is no measure; then a tenth of `accuracy` of the largest of `F0`, `n_l F1`, `n_l^2 F2` is enough. For parts: of the largest order of their sum, 1e-6 if left out. |
 | `unguarded` | `true` is needed at every event that is not stored, until the test for poles close to the way is in the library. With `second_start` a second way takes its place, at about twice the time. |
 | `start`, `second_start` | Name of the stored event to start from. Left out: the nearest. |
+| `all_sets` | `true`: all values of eps for every chart from the start. Smaller errors, about twice the time. |
 | `log`, `plan` | A line for every finished job; only a list of the jobs. |
 
 The remaining words are for tests and stand in `src/bin/twoloop-live.rs`. An unknown word is refused.
@@ -61,6 +62,7 @@ For each whole channel: `channel`, `light_flavours`, `value`, `error`, `by_light
 | `renormalised_parts` | Those parts, and the square of one loop: `one_loop_squared` has `born` (`sum abs(M0)^2`) and `hard` (after subtraction). Summed, not averaged. |
 | `channels_at_n_3_with_5_light_flavours` | The bare sum with its poles from `eps^-4` on. Much larger than `value`, so its digits are not those of `value`. |
 | `weak_parts` | Single powers of `N` or `n_h` that are less accurate than asked while the whole channel can be good. For information. |
+| `calculated_again` | Charts that were calculated once more: number of values of eps, digits, error before and after, or why it was refused (the first result stays then). |
 | `sums`, `charts` | The bare sums by part, and every chart with its lines, its transports (start, samples, errors, `saved`) and its time. A line is the contribution of one graph to one power of `N`; its poles do not cancel. |
 | `cost` | CPU seconds, also by step, elapsed seconds, largest memory in GiB. |
 | `meaning`, `load_seconds` | The normalisation of the bare lines in words; time to read the data. |

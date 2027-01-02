@@ -24,7 +24,7 @@ pub use oneloop_live::point::Number;
 use oneloop_live::point::{Point, certified};
 use oneloop_live::{api::Refusal, stop};
 use parameters::fraction;
-pub use two_loop::{Report, Settings};
+pub use two_loop::{Report, SecondSet, Settings};
 pub use rug::Rational;
 use std::collections::BTreeMap;
 use std::panic::{AssertUnwindSafe, catch_unwind};
