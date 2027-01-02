@@ -1,0 +1,57 @@
+{
+ "schema": "pp-tth-goal-v1",
+ "updated_utc": "2027-01-02T02:28:00Z",
+ "goal": "The complete two-loop matrix elements at any point, with one call: one workflow for all contributions from the Born up, as fast as possible, and a grid of stored points, as in pp_hj for Higgs plus jet. Cross sections are not a goal. Work on this began on 2 January.",
+ "bars": [
+  {
+   "name": "One call in the library",
+   "done": 0,
+   "total": 2,
+   "unit": "channels complete",
+   "note": "{gg} and {qq}, all two-loop parts behind one workflow. A design is written."
+  },
+  {
+   "name": "Speed",
+   "done": 0,
+   "total": 3,
+   "unit": "large steps made faster",
+   "note": "Path search, coefficients, carrying the integrals: 117,200 of 133,000 CPU seconds."
+  },
+  {
+   "name": "Above 693 GeV",
+   "done": 0,
+   "total": 181,
+   "unit": "groups of integrals with a way around the three-top threshold",
+   "note": "147 of 360 for {gg} and 34 of 88 for {qq} need one. Below 693 GeV none does."
+  },
+  {
+   "name": "Grid of stored points",
+   "done": 0,
+   "total": 5,
+   "unit": "calculated points stored as grid points",
+   "note": "How many points the grid needs is not known."
+  },
+  {
+   "name": "Start values as a download",
+   "done": 0,
+   "total": 1,
+   "unit": "package",
+   "note": "They exist, but only on our machines."
+  },
+  {
+   "name": "Documentation",
+   "done": 0,
+   "total": 1,
+   "unit": "guide for the complete call",
+   "note": "The parts that are in the library have one."
+  }
+ ],
+ "unknown": [
+  "The five results are provisional: no independent method has calculated their finite parts again in full, and most integrals were calculated once.",
+  "All five start from one set of start values at 500 GeV; a mistake there would be in all of them.",
+  "The errors are estimates, not strict bounds.",
+  "Of three blind tests of the {gg} diagrams with one light-quark loop, the first FAILED, the second was INCOMPLETE and the third, at point 1, agreed.",
+  "At one point of arXiv:2402.03301 two quark numbers differ from the printed ones by 3.6 and 3.1 quoted errors; we take those errors as too small, but have not shown it.",
+  "A sixth point, at 693 GeV, is calculated and held back as a blind test."
+ ]
+}

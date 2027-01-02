@@ -955,7 +955,7 @@ class Report(unittest.TestCase):
                 self.assertEqual(url, build.REPO + "/commit/" + self.data["release"]["commit"])
             elif url not in (build.REPO, build.REPO + "#full-virtual-at-any-event",
                              build.REPO + "/blob/main/oneloop_live/README.md#a-chosen-number-of-correct-digits",
-                             build.REPO + "#all-gluon-poles-in-one-call", build.ARCHIVE, "data:,"):
+                             build.REPO + "#all-gluon-poles-in-one-call", build.ARCHIVE, build.RESULTS, "data:,"):
                 self.assertIn(url, ("dashboard.css", "dashboard.js"))
                 self.assertTrue((build.ROOT / url).is_file())
         for font in ("inter", "ibm-plex-mono"):
@@ -1042,7 +1042,8 @@ class Report(unittest.TestCase):
         before, call = page.split('<div id="call" class="calls">')
         self.assertIn('href="#call"', before)
         # The call sits in the fold "What works today" and in no other.
-        self.assertEqual(before.count("<details"), before.count("</details>") + 1)
+        # That fold stands in the closed record.
+        self.assertEqual(before.count("<details"), before.count("</details>") + 2)
         self.assertIn('id="works"', before.rsplit('<details class="older">', 1)[1])
         limits = before.split('class="limits"')[1].split("</p>")[0]
         for phrase in ("Default 15–16 digits", "Momentum rounding", build.scientific("1.7e-15")):
@@ -1219,7 +1220,8 @@ class Report(unittest.TestCase):
         label = self.as_of.strftime("%d %b %Y · %H:%M UTC")
         self.assertIn(f'Text of <time datetime="{self.data["as_of"]}">{label}</time>', page)
         updated = build.updated(build.read_progress(), build.read_left())
-        self.assertIn(f'Updated <time id="as-of" datetime="{updated}">', page)
+        self.assertIn(f'Updated <time datetime="{updated}">', page.split('id="record"')[1])
+        self.assertIn(f'Updated <time id="as-of" datetime="{self.perf["today"]["updated_utc"]}">', page.split('id="record"')[0])
         self.assertIn("40 events at the default 7-digit target and 10 with 16 digits requested", page)
         self.assertIn("The largest estimate over all 40", page)
         self.assertNotIn("Quark test events", page)

@@ -2561,5 +2561,140 @@
    "how": "random events, sqrt(s) logarithmically uniform between 1.05 and 12 times the threshold 2 m_t + m_H; digits=16 at 10 of them spread over the energies",
    "seed": 9930017
   }
+ },
+ "today": {
+  "updated_utc": "2027-01-02T02:28:00Z",
+  "rows": [
+   {
+    "name": "Born and one-loop poles, {qq} and {gg}",
+    "points": "any",
+    "library": true,
+    "rows": [
+     {
+      "id": "born_poles",
+      "channel": "qqbar",
+      "setting": "default",
+      "call": "loaded library"
+     },
+     {
+      "id": "born_poles",
+      "channel": "gg",
+      "setting": "default",
+      "call": "loaded library"
+     }
+    ]
+   },
+   {
+    "name": "Complete one loop, {qq}",
+    "points": "any",
+    "library": true,
+    "rows": [
+     {
+      "id": "one_loop",
+      "channel": "qqbar",
+      "setting": "default",
+      "call": "loaded library"
+     }
+    ]
+   },
+   {
+    "name": "Complete one loop, {gg}",
+    "points": "any",
+    "library": true,
+    "rows": [
+     {
+      "id": "one_loop",
+      "channel": "gg",
+      "setting": "default",
+      "call": "loaded library"
+     }
+    ]
+   },
+   {
+    "name": "Two loops, {gg}: all four poles",
+    "points": "any",
+    "library": true,
+    "rows": [
+     {
+      "id": "two_loop_poles",
+      "channel": "gg",
+      "setting": "normal",
+      "call": "loaded library"
+     }
+    ]
+   },
+   {
+    "name": "Two loops, part with two light-quark loops ({n2})",
+    "points": "any",
+    "library": true,
+    "rows": [
+     {
+      "id": "two_light",
+      "channel": "both",
+      "setting": "default",
+      "call": "loaded library"
+     }
+    ]
+   },
+   {
+    "name": "Two loops, {qq}: finite part with one light-quark loop ({nl})",
+    "points": "any, fixed masses",
+    "library": true,
+    "rows": [
+     {
+      "id": "quark_nl1",
+      "channel": "qqbar",
+      "setting": "default",
+      "call": "loaded library"
+     }
+    ]
+   },
+   {
+    "name": "The same with 16 digits",
+    "points": "any, fixed masses",
+    "library": true,
+    "rows": [
+     {
+      "id": "quark_nl1",
+      "channel": "qqbar",
+      "setting": "digits=16",
+      "call": "loaded library"
+     }
+    ]
+   }
+  ],
+  "complete": {
+   "name": "Complete two-loop finite part, {gg} and {qq} together",
+   "points": "only five, 500 to 600 GeV",
+   "library": false,
+   "cpu_s": 133000,
+   "cpu_kind": "forecast from measured parts",
+   "elapsed_min": 95,
+   "elapsed_kind": "measured once, at 600 GeV, with work by hand",
+   "cores": 40,
+   "date": "2027-01-01",
+   "parts": [
+    {
+     "name": "Search for a safe path to the new point",
+     "cpu_s": 53400,
+     "kind": "measured"
+    },
+    {
+     "name": "Coefficients of the integrals",
+     "cpu_s": 33600,
+     "kind": "measured"
+    },
+    {
+     "name": "Carrying the integrals to the new point",
+     "cpu_s": 30200,
+     "kind": "measured"
+    },
+    {
+     "name": "Everything else",
+     "cpu_s": 15800,
+     "kind": "partly forecast"
+    }
+   ]
+  }
  }
 }
