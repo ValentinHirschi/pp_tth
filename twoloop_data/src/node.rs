@@ -218,6 +218,8 @@ pub struct Node {
     path: PathBuf,
     file: File,
     start: u64,
+    /// BLAKE3 of the head, which holds the digests of all blocks.
+    digest: String,
     /// Version 2 only.
     once: Option<Once>,
 }
@@ -255,7 +257,17 @@ impl Node {
         if !fits {
             return Err(damaged("the head does not fit the file"));
         }
-        Ok(Self { head, path: path.to_owned(), file, start, once })
+        Ok(Self { head, path: path.to_owned(), file, start, digest: blake3::hash(&text).to_hex().to_string(), once })
+    }
+
+    /// One digest for the whole content.
+    pub fn digest(&self) -> String {
+        self.digest.clone()
+    }
+
+    /// Version 2: every different integral once.
+    pub(crate) fn is_once(&self) -> bool {
+        self.once.is_some()
     }
 
     /// The block of a system at a placement and set of eps, if the node has it.

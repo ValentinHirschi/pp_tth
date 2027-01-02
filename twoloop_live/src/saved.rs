@@ -94,6 +94,7 @@ mod tests {
             target: [1, 2, 3, 4, 5].map(Rational::from),
             eps: vec!["1/701".into()],
             digits,
+            guard: String::new(),
             check: false,
             functions: 1,
         };
@@ -109,6 +110,9 @@ mod tests {
             inherited_error: 0.1,
             close_poles: "NotTested".into(),
             error_growth: "NotTested".into(),
+            way: Default::default(),
+            start_ways: vec![],
+            start_guarded: false,
             guarded: false,
             saved: false,
         };

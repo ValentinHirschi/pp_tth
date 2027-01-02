@@ -24,6 +24,9 @@ const WORK: &str = ".work";
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Release {
     pub format: String,
+    /// Name of the release, for the answers of the programs. Empty: none yet.
+    #[serde(default)]
+    pub version: String,
     /// Folder of the files, `http(s)://`, ends with `/`. Empty: not published yet.
     pub url: String,
     pub parts: Vec<Part>,
@@ -96,20 +99,40 @@ impl Index {
         Ok(index)
     }
 
-    /// The indexes of a folder, by name.
-    fn installed(directory: &Path) -> Result<Vec<(Self, String)>> {
+    /// The indexes of a folder by the name of the part, each with its SHA-256, or what is wrong
+    /// with it. Beside `PART.json` lies `PART.sha256`, so that a changed index is seen too.
+    pub(crate) fn all(directory: &Path) -> Result<Vec<(String, Result<(Self, String)>)>> {
         let folder = directory.join("index");
         let Ok(list) = std::fs::read_dir(&folder) else { return Ok(vec![]) };
-        let mut out = vec![];
+        let mut names = BTreeSet::new();
         for item in list {
             let path = item.map_err(at(&folder))?.path();
-            if path.extension().is_some_and(|e| e == "json") {
-                let bytes = std::fs::read(&path).map_err(at(&path))?;
-                out.push((Self::from_bytes(&bytes)?, hex(&Sha256::digest(&bytes))));
+            if let (Some(name), Some("json" | "sha256")) = (path.file_stem().and_then(|n| n.to_str()), path.extension().and_then(|e| e.to_str()))
+                && is_name(name)
+            {
+                names.insert(name.to_owned());
             }
         }
-        out.sort_by(|a, b| a.0.part.cmp(&b.0.part));
-        Ok(out)
+        let read = |name: &str| {
+            let (path, beside) = (folder.join(format!("{name}.json")), folder.join(format!("{name}.sha256")));
+            let bytes = std::fs::read(&path).map_err(at(&path))?;
+            let own = hex(&Sha256::digest(&bytes));
+            let stored = std::fs::read_to_string(&beside).map_err(at(&beside))?;
+            if stored != line_of(&own, name) {
+                return Err(data(format!("{}: changed or damaged, its SHA-256 is not that of {name}.sha256", path.display())));
+            }
+            let index = Self::from_bytes(&bytes)?;
+            if index.part != name {
+                return Err(data(format!("{}: is the index of the part {}", path.display(), index.part)));
+            }
+            Ok((index, own))
+        };
+        Ok(names.into_iter().map(|name| (name.clone(), read(&name))).collect())
+    }
+
+    /// The good ones of [`Index::all`].
+    fn installed(directory: &Path) -> Result<Vec<(Self, String)>> {
+        Ok(Self::all(directory)?.into_iter().filter_map(|(_, i)| i.ok()).collect())
     }
 }
 
@@ -121,7 +144,12 @@ fn is_name(text: &str) -> bool {
     !text.is_empty() && !text.starts_with('.') && text.bytes().all(|c| c.is_ascii_alphanumeric() || b"-_.".contains(&c))
 }
 
-fn hex(bytes: &[u8]) -> String {
+/// Content of `index/PART.sha256`, as `sha256sum` writes it.
+fn line_of(sha256: &str, part: &str) -> String {
+    format!("{sha256}  {part}.json\n")
+}
+
+pub(crate) fn hex(bytes: &[u8]) -> String {
     bytes.iter().map(|b| format!("{b:02x}")).collect()
 }
 
@@ -334,7 +362,11 @@ fn staged(directory: &Path, archive: &Path, staging: &Path, part: Option<&Part>,
         return Err(wrong(format!("{name} is not in the index")));
     }
     // Files that belong to another part stay as they are.
-    let others = Index::installed(directory)?;
+    // An installation heals the index of its part. While that of another one is damaged, no file
+    // is taken away: it could belong there.
+    let all = Index::all(directory)?;
+    let unknown = all.iter().any(|(name, other)| *name != index.part && other.is_err());
+    let others: Vec<(Index, String)> = all.into_iter().filter_map(|(_, i)| i.ok()).collect();
     for (other, _) in others.iter().filter(|(o, _)| o.part != index.part) {
         for f in &other.files {
             if index.files.iter().any(|g| g.path == f.path && g.sha256 != f.sha256) {
@@ -354,13 +386,14 @@ fn staged(directory: &Path, archive: &Path, staging: &Path, part: Option<&Part>,
         std::fs::rename(staging.join(&f.path), &target).map_err(at(&target))?;
     }
     let bytes = std::fs::read(staging.join(&index_name)).map_err(at(&place))?;
+    write_whole(&place.with_extension("sha256"), line_of(&index_sha256, &index.part).as_bytes())?;
     write_whole(&place, &bytes)?;
     // What an older form of this part had and no part has now. An index of integrals stays: the
     // user's own nodes can name it.
     let kept: BTreeSet<&str> = others.iter().filter(|(o, _)| o.part != index.part).flat_map(|(o, _)| &o.files).chain(&index.files).map(|f| f.path.as_str()).collect();
     for f in others.iter().filter(|(o, _)| o.part == index.part).flat_map(|(o, _)| &o.files) {
         let old = directory.join(&f.path);
-        if !kept.contains(f.path.as_str()) && !f.path.starts_with("slots/") && old.exists() {
+        if !kept.contains(f.path.as_str()) && !f.path.starts_with("slots/") && !unknown && old.exists() {
             std::fs::remove_file(&old).map_err(at(&old))?;
         }
     }
@@ -376,7 +409,8 @@ fn missing(directory: &Path, index: &Index) -> Option<String> {
 #[derive(Debug, Clone, Serialize)]
 pub struct PartStatus {
     pub part: String,
-    /// `official`, `other` (not the one this version knows), `incomplete` or `absent`.
+    /// `official`, `other` (not the one this version knows), `incomplete`, `damaged` (its index)
+    /// or `absent`.
     pub state: &'static str,
     pub files: usize,
     pub bytes: u64,
@@ -394,9 +428,16 @@ pub struct Status {
 
 /// What lies in the folder. Sizes are checked, digests are not: see [`verify`].
 pub fn status(directory: &Path, release: &Release) -> Result<Status> {
-    let here = Index::installed(directory)?;
+    let here = Index::all(directory)?;
     let mut parts = vec![];
-    for (index, sha256) in &here {
+    for (name, index) in &here {
+        let (index, sha256) = match index {
+            Ok(index) => index,
+            Err(e) => {
+                parts.push(PartStatus { part: name.clone(), state: "damaged", files: 0, bytes: 0, about: String::new(), problem: Some(e.to_string()) });
+                continue;
+            }
+        };
         let known = release.parts.iter().find(|p| p.name == index.part);
         let problem = missing(directory, index).map(|f| format!("{f} is missing or has another size"));
         let state = match (&problem, known) {
@@ -413,7 +454,7 @@ pub fn status(directory: &Path, release: &Release) -> Result<Status> {
             problem,
         });
     }
-    for p in release.parts.iter().filter(|p| here.iter().all(|(i, _)| i.part != p.name)) {
+    for p in release.parts.iter().filter(|p| here.iter().all(|(name, _)| *name != p.name)) {
         parts.push(PartStatus { part: p.name.clone(), state: "absent", files: 0, bytes: p.bytes, about: p.about.clone(), problem: None });
     }
     Ok(Status { directory: directory.to_owned(), parts, nodes: nodes(directory).iter().map(|p| p.strip_prefix(directory).unwrap_or(p).display().to_string()).collect() })
@@ -441,7 +482,14 @@ pub fn nodes(directory: &Path) -> Vec<PathBuf> {
 pub fn verify(directory: &Path, deep: bool) -> Result<(usize, Vec<String>)> {
     let mut problems = vec![];
     let mut count = 0;
-    for (index, _) in Index::installed(directory)? {
+    for (_, index) in Index::all(directory)? {
+        let index = match index {
+            Ok((index, _)) => index,
+            Err(e) => {
+                problems.push(e.to_string());
+                continue;
+            }
+        };
         for f in &index.files {
             count += 1;
             let path = directory.join(&f.path);

@@ -38,3 +38,23 @@ fn what_is_no_event_and_what_is_no_word() {
     assert_eq!(code, Some(3), "{error}");
     assert!(error.contains("nothing was asked for"), "{error}");
 }
+
+/// Needs a folder that is no installation: refused, and with the switch it is read as it is.
+#[test]
+fn a_folder_without_an_index() {
+    let folder = std::env::temp_dir().join(format!("twoloop-live-no-index-{}", std::process::id()));
+    std::fs::create_dir_all(folder.join("charts")).unwrap();
+    let data = format!("{N600}, \"data\": {folder:?}, \"records\": {folder:?}");
+    refused(&data, "no installed data");
+    let (code, _, error) = ask(&format!("{{\"charts\": [\"qqbar\"], {data}, \"own_data\": true}}"));
+    std::fs::remove_dir_all(&folder).unwrap();
+    assert_eq!(code, Some(3), "{error}");
+    assert!(!error.contains("no installed data"), "{error}");
+}
+
+#[test]
+fn the_program_names_its_commit() {
+    let program = twoloop_live::version::program();
+    assert_eq!(program.name, "twoloop_live");
+    assert!(program.commit.is_none_or(|c| c.len() == 40 && c.bytes().all(|b| b.is_ascii_hexdigit())), "{program:?}");
+}

@@ -11,7 +11,7 @@ use twoloop_data::system::System;
 use twoloop_data::{Result, place, same};
 
 fn run(folder: &Path, nodes: &[String]) -> Result<()> {
-    let charts = Charts::open(folder)?;
+    let charts = Charts::open(&twoloop_data::compared::Data::own(folder))?;
     let ways: Vec<Way> = charts.charts.iter().flat_map(|c| c.ways.clone()).collect();
     let nodes = nodes.iter().map(|n| Node::open(n.as_ref())).collect::<Result<Vec<_>>>()?;
     let mut systems = HashMap::new();

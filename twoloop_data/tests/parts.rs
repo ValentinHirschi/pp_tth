@@ -113,7 +113,7 @@ fn part(work: &Folder, name: &str, seed: u64) -> Part {
 }
 
 fn release(parts: &[&Part]) -> Release {
-    Release { format: RELEASE_FORMAT.into(), url: String::new(), parts: parts.iter().map(|p| (*p).clone()).collect() }
+    Release { format: RELEASE_FORMAT.into(), version: "test".into(), url: String::new(), parts: parts.iter().map(|p| (*p).clone()).collect() }
 }
 
 fn quiet(_: String) {}
@@ -153,7 +153,8 @@ fn a_cut_download_goes_on() {
     let done = install::fetch(&data, &r, &[&p], Some(&server.url), &quiet).unwrap();
     assert_eq!((done[0].action, done[0].official, done[0].files), ("installed", true, 2));
     assert_eq!(*server.seen.lock().unwrap(), [None, Some(100_000), Some(150_000)]);
-    assert_eq!(files(&data).len(), 3);
+    // Two files of the part, its index and the digest of the index.
+    assert_eq!(files(&data).len(), 4);
     assert_eq!(install::verify(&data, true).unwrap(), (2, vec![]));
     assert_eq!(zstd::decode_all(&std::fs::read(data.join("systems/one.system.zst")).unwrap()[..]).unwrap(), noise(1, 300_000));
     // Nothing is downloaded twice.
@@ -206,7 +207,7 @@ fn a_new_form_of_a_part_replaces_the_old_one() {
     install::fetch(&data, &both, &both.select(Some("gg")), Some(&server.url), &quiet).unwrap();
     assert!(both.select(Some("qqbar")).is_empty());
     let there = files(&data);
-    let wanted = ["index/one.json", "index/two.json", "nodes/grown/mine.node", "numerators/gg/one/5.bin.zst", "numerators/gg/two/6.bin.zst", "systems/one.system.zst", "systems/two.system.zst"];
+    let wanted = ["index/one.json", "index/one.sha256", "index/two.json", "index/two.sha256", "nodes/grown/mine.node", "numerators/gg/one/5.bin.zst", "numerators/gg/two/6.bin.zst", "systems/one.system.zst", "systems/two.system.zst"];
     assert_eq!(there, wanted);
     let status = install::status(&data, &both).unwrap();
     assert!(status.parts.iter().all(|p| p.state == "official"));
@@ -281,4 +282,29 @@ fn packing_is_repeatable() {
     let (a, b) = (Folder::new("repeat-a"), Folder::new("repeat-b"));
     let (p, q) = (part(&a, "one", 8), part(&b, "one", 8));
     assert_eq!((p.sha256, p.index_sha256), (q.sha256, q.index_sha256));
+}
+
+/// The list in the program: each channel has all its parts, and without an address the program
+/// says so and downloads nothing.
+#[test]
+fn the_list_of_the_release() {
+    let release = Release::known().unwrap();
+    for channel in ["gg", "qqbar"] {
+        let names: Vec<&str> = release.select(Some(channel)).iter().map(|p| p.name.as_str()).collect();
+        for kind in ["", "-coefficients", "-reductions", "-factors"] {
+            assert!(names.contains(&format!("{channel}{kind}").as_str()), "{channel}{kind} is missing: {names:?}");
+        }
+        assert!(names.contains(&"node-T2"), "{names:?}");
+    }
+    let mut names: Vec<(&str, &str)> = release.parts.iter().map(|p| (p.name.as_str(), p.file.as_str())).collect();
+    names.sort();
+    names.dedup_by(|a, b| a.0 == b.0 || a.1 == b.1);
+    assert_eq!(names.len(), release.parts.len());
+    assert!(!release.version.is_empty());
+    if release.url.is_empty() {
+        let work = Folder::new("list");
+        let error = install::fetch(&work.join("data"), &release, &release.select(Some("gg")), None, &quiet).unwrap_err();
+        assert!(error.to_string().contains("is not published yet"), "{error}");
+        assert_eq!(files(&work.join("data")), Vec::<String>::new());
+    }
 }

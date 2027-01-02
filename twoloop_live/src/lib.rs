@@ -26,6 +26,7 @@ mod needs;
 pub mod numerators;
 mod order;
 pub mod parts;
+pub mod paths;
 pub mod poles;
 pub mod record;
 pub mod replay;
@@ -37,6 +38,7 @@ pub mod schedule;
 pub mod stored;
 pub mod sum;
 pub mod traces;
+pub mod version;
 mod wide;
 
 pub use chart::{Channel, Chart, Evaluation, Line, LineName, Options};
