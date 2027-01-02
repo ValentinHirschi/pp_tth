@@ -137,7 +137,7 @@ impl Library {
             }
             results.sort_by(|a, b| worst(&a.3).total_cmp(&worst(&b.3)));
             let (_, source, _, best) = &results[0];
-            let second = results[1..].iter().find(|(_, node, ..)| node.head.name != source.head.name);
+            let second = results[1..].iter().find(|(_, node, _, other)| node.head.invariants != source.head.invariants && (best.report.steps < 2 || other.report.steps < 2));
             // Agreement tests the last ways only; each start must be good by itself.
             let agreed = second.is_some_and(|(.., other)| agree(best, other));
             let good = best.report.guarded || (agreed && best.report.start_guarded && second.is_some_and(|s| s.3.report.start_guarded));

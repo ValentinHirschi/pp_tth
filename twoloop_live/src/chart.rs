@@ -11,6 +11,7 @@ use crate::coefficients::{CoefficientSource, Coefficients, LANES, Recorded};
 use crate::common::{WORKING_BITS, distance, fraction, modulus, parallel, read, thread_seconds};
 use crate::equations::Index;
 use crate::error::{Error, Result};
+use crate::grid::{self, NEAREST, NEXT_NEAREST};
 use crate::integrals::{guard, Along, Carry, ChartIntegrals, IntegralSource, Integrals, NodeValues, Transport, TransportReport, MISSING};
 use crate::kinematics::{Event, Placement};
 use crate::laurent::{Fits, ORDERS};
@@ -255,6 +256,11 @@ impl FolderIntegrals {
     }
 }
 
+/// [`Carry::beside`] for start number `i`.
+pub(crate) fn beside(starts: &[String], i: usize) -> Option<&str> {
+    (i > 0).then(|| starts[0].as_str())
+}
+
 impl IntegralSource for FolderIntegrals {
     fn nodes(&self) -> Vec<String> {
         self.description.nodes.clone()
@@ -343,10 +349,14 @@ impl Chart {
             Some(name) => name.clone(),
             None => self.nodes().into_iter().next().ok_or_else(|| Error::Data(format!("chart {}: no node", self.description.name)))?,
         };
-        if options.second_start.as_ref() == Some(&first) {
-            return Err(Error::Unsupported("the second start event is the first one".into()));
+        let mut second = options.second_start.clone();
+        if second.as_ref() == Some(&first) {
+            if !grid::is_choice(&first) {
+                return Err(Error::Unsupported("the second start event is the first one".into()));
+            }
+            second = Some(if first == NEAREST { NEXT_NEAREST } else { NEAREST }.into());
         }
-        Ok(std::iter::once(first).chain(options.second_start.clone()).collect())
+        Ok(std::iter::once(first).chain(second).collect())
     }
 
     /// The transports that [`Chart::evaluate_with`] will take from the cache, each with the
@@ -354,8 +364,9 @@ impl Chart {
     /// different key once with [`Chart::carry`] and evaluate with the same cache then.
     pub fn transports(&self, event: &Event, options: &Options, context: &RunContext, cache: &TransportCache) -> Result<Vec<(String, TransportKey)>> {
         let mut all = vec![];
-        for node in self.starts(options)? {
-            let keys = self.integrals.transports(&Carry { event, node: &node, digits: options.integral_digits, check: options.check, threads: 1, context, cache })?;
+        let starts = self.starts(options)?;
+        for (i, node) in starts.iter().enumerate() {
+            let keys = self.integrals.transports(&Carry { event, node, beside: beside(&starts, i), digits: options.integral_digits, check: options.check, threads: 1, context, cache })?;
             all.extend(keys.into_iter().map(|key| (node.clone(), key)));
         }
         Ok(all)
@@ -371,7 +382,9 @@ impl Chart {
         let keys = self.transports(event, options, context, cache)?;
         // With the choices that can turn a number into a refusal.
         let choice = (&options.second_start, options.unguarded, options.require_guarded);
-        Ok(Some(format!("chart 4 {} {:?} {} {choice:?} {keys:?}", blake3::hash(&description).to_hex(), event.invariants, event.top_mass)))
+        // Version 4 could take one transport for two that agree.
+        let version = if options.second_start.is_some() { 5 } else { 4 };
+        Ok(Some(format!("chart {version} {} {:?} {} {choice:?} {keys:?}", blake3::hash(&description).to_hex(), event.invariants, event.top_mass)))
     }
 
     /// Makes one transport of [`Chart::transports`] and leaves it in `ask.cache`.
@@ -439,7 +452,7 @@ impl Chart {
         let threads = options.threads.max(1);
         let (coefficients, mut integrals) = if threads == 1 {
             let coefficients = self.coefficients.at(event, &self.eps, 1, context)?;
-            let carried = starts.iter().map(|s| self.carried(&Carry { event, node: s, digits: options.integral_digits, check: options.check, threads: 1, context, cache }));
+            let carried = starts.iter().enumerate().map(|(i, node)| self.carried(&Carry { event, node, beside: beside(&starts, i), digits: options.integral_digits, check: options.check, threads: 1, context, cache }));
             (coefficients, carried.collect::<Result<Vec<_>>>()?)
         } else {
             // Side by side: the coefficients need at most one thread for every group of lanes.
@@ -449,7 +462,7 @@ impl Chart {
                 let coefficients = scope.spawn(|| self.coefficients.at(event, &self.eps, groups, context));
                 let at_once = (threads - groups).min(starts.len()).max(1);
                 let carried = parallel(at_once, starts.len(), |i| {
-                    self.carried(&Carry { event, node: &starts[i], digits: options.integral_digits, check: options.check, threads: each, context, cache })
+                    self.carried(&Carry { event, node: &starts[i], beside: beside(&starts, i), digits: options.integral_digits, check: options.check, threads: each, context, cache })
                 });
                 let coefficients = coefficients.join().expect("no panic")?;
                 Ok::<_, Error>((coefficients, carried.into_iter().collect::<Result<Vec<_>>>()?))
@@ -496,6 +509,10 @@ impl Chart {
             for (one, other) in first.iter_mut().zip(second) {
                 TransportReport::agree(one, other);
                 (one.difference, other.difference) = (difference, difference);
+            }
+            // The difference of a result to itself says nothing.
+            if transports[..integrals[0].reports.len()].iter().zip(&transports[integrals[0].reports.len()..]).all(|(a, b)| a.node() == b.node()) {
+                lines.iter_mut().for_each(|l| l.second_start_difference = None);
             }
         }
         let guarded = transports.iter().all(|t| t.guarded);

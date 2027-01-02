@@ -62,6 +62,9 @@ pub enum TwoStarts {
     Agree,
     /// The stored values rest on two different own flows, so the agreement tests all ways of both.
     AgreeFromTwoOrigins,
+    /// The second way does not test the first: it starts at the same stored event, because no other can
+    /// serve, or both end with the same piece across neighbours of the event. All words stay as they were.
+    NotApart,
 }
 
 /// What a transport reports.
@@ -109,6 +112,11 @@ pub struct TransportReport {
 }
 
 impl TransportReport {
+    /// Name of the stored event.
+    pub(crate) fn node(&self) -> Option<&str> {
+        self.start.split_whitespace().next()
+    }
+
     /// The own flow on which the start values rest, and whether they came from another one and were
     /// only compared with it.
     fn origin(&self) -> Option<(&str, bool)> {
@@ -124,6 +132,11 @@ impl TransportReport {
     pub(crate) fn agree(one: &mut Self, other: &mut Self) {
         let usable = |r: &Self| !r.outside && r.way != Word::Stopped && worst(&r.start_ways) != Word::Stopped;
         if !usable(one) || !usable(other) {
+            return;
+        }
+        // The same numbers under two names, and a piece of the way that both share, test nothing.
+        if one.node() == other.node() || one.steps > 1 && other.steps > 1 {
+            (one.two_starts, other.two_starts) = (Some(TwoStarts::NotApart), Some(TwoStarts::NotApart));
             return;
         }
         // Values that were compared with an own flow rest on that one and on the one they came from.
@@ -198,6 +211,9 @@ pub struct Carry<'a> {
     /// Name of the stored event to start from, or [`NEAREST`](crate::grid::NEAREST) or
     /// [`NEXT_NEAREST`](crate::grid::NEXT_NEAREST).
     pub node: &'a str,
+    /// For a second way: the start of the first one. If `node` means the same stored event, the next
+    /// best one is taken, and the same one only if no other can serve.
+    pub beside: Option<&'a str>,
     /// Relative digits of the transport.
     pub digits: u32,
     /// See [`crate::chart::Options::check`].
@@ -214,6 +230,7 @@ pub struct Along<'a> {
     pub chord: &'a Chord,
     /// As in [`Carry`], with what follows.
     pub node: &'a str,
+    pub beside: Option<&'a str>,
     pub digits: u32,
     pub check: bool,
     pub threads: usize,
@@ -224,8 +241,8 @@ pub struct Along<'a> {
 impl Along<'_> {
     /// What the chart will ask for at an event of the chord.
     pub fn ask(&self, place: usize) -> Carry<'_> {
-        let Self { events, chord, node, digits, check, threads, context, cache } = *self;
-        Carry { event: &events[chord.places[place].0], node, digits, check, threads, context, cache }
+        let Self { events, chord, node, beside, digits, check, threads, context, cache } = *self;
+        Carry { event: &events[chord.places[place].0], node, beside, digits, check, threads, context, cache }
     }
 }
 
@@ -532,7 +549,7 @@ mod tests {
     fn a_result_carries_all_ways_before_it() {
         let link = |from: Option<&str>, to: &str, word| Link { from: from.map(String::from), to: to.into(), word };
         let report = |way: Word, before: Vec<Link>| TransportReport {
-            start: "T2".into(),
+            start: before.first().map_or("unknown", |link| &link.to).into(),
             seconds: 0.0,
             cpu_seconds: 0.0,
             samples: 1,
@@ -589,7 +606,16 @@ mod tests {
         // Nothing is said of a way over a threshold, nor of values that are known to be wrong.
         let outside = TransportReport { outside: true, ..report(Word::NotTested, vec![new.clone()]) };
         assert_eq!(pair(outside, from(chain("T2", &old))), (None, Word::NotTested, false));
-        assert_eq!(pair(from(vec![new]), from(vec![link(Some("P500"), "T2", Word::Stopped), old])), (None, Word::Converged, false));
+        assert_eq!(pair(from(vec![new.clone()]), from(vec![link(Some("P500"), "T2", Word::Stopped), old.clone()])), (None, Word::Converged, false));
+        // The same start under two names, and two ways that share their last piece.
+        for first in [&old, &new] {
+            for way in [Word::Converged, Word::Crossed, Word::NotTested] {
+                let one = report(way, vec![first.clone()]);
+                assert_eq!(pair(one.clone(), TransportReport { saved: true, ..one }), (Some(TwoStarts::NotApart), way, false));
+                let line = |before| TransportReport { steps: 2, ..report(way, before) };
+                assert_eq!(pair(line(vec![first.clone()]), line(chain("T2", &old))), (Some(TwoStarts::NotApart), way, false));
+            }
+        }
     }
 
     #[test]

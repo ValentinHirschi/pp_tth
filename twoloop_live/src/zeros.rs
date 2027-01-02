@@ -16,7 +16,7 @@
 //! the event. Through an even set no polynomial sees `1/x` and `|x|` with the same test.)
 //! A line that crosses a threshold is refused before that, by its transport.
 use crate::calculator::{Call, TransportCache};
-use crate::chart::{Chart, Evaluation, Line, Options, Points};
+use crate::chart::{Chart, Evaluation, Line, Options, Points, beside};
 use crate::common::{WORKING_BITS, distance, modulus, parallel};
 use crate::error::{DIGITS, Error, Result};
 use crate::integrals::Along;
@@ -176,15 +176,16 @@ impl<'a> Through<'a> {
         let chord = Chord { places: chord };
         let mut lines = vec![];
         for chart in charts {
-            lines.extend(chart.starts(options)?.into_iter().map(|node| (*chart, node)));
+            let starts = chart.starts(options)?;
+            lines.extend((0..starts.len()).map(|i| (*chart, starts[i].clone(), beside(&starts, i).map(String::from))));
         }
         let threads = options.threads.max(1);
         let at_once = threads.min(lines.len()).max(1);
         let carried = parallel(at_once, lines.len(), |i| {
             context.cancellation.check()?;
-            let (chart, node) = &lines[i];
+            let (chart, node, first) = &lines[i];
             let (events, cache) = (&through.events, &through.cache);
-            chart.along(&Along { events, chord: &chord, node, digits: options.integral_digits, check: options.check, threads: threads / at_once, context, cache })
+            chart.along(&Along { events, chord: &chord, node, beside: first.as_deref(), digits: options.integral_digits, check: options.check, threads: threads / at_once, context, cache })
         });
         // Another failure is in the cache and comes back from the charts that need it.
         if carried.iter().any(|x| matches!(x, Err(Error::Interrupted))) { Err(Error::Interrupted) } else { Ok(through) }

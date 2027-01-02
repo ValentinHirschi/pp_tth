@@ -22,6 +22,9 @@ pub struct Paths {
     /// Of these, systems for which two start events gave the same values; their origin is the same or not
     /// known, so this is no proof either.
     pub two_starts_agree: usize,
+    /// A second start was asked for, and some transport of these systems has no second way that tests it,
+    /// see [`TwoStarts::NotApart`]. They keep the word that they have with one start.
+    pub no_second_way: usize,
     /// Largest relative difference of an integral between two starts that was above three times its
     /// errors; it was small enough and is part of the stated errors.
     pub largest_difference: Option<f64>,
@@ -72,14 +75,18 @@ impl Paths {
         let mut words: BTreeMap<&str, Word> = BTreeMap::new();
         let mut pieces: BTreeMap<_, BTreeSet<&str>> = BTreeMap::new();
         let mut alone: BTreeSet<&str> = BTreeSet::new();
+        let mut not_apart: BTreeSet<&str> = BTreeSet::new();
         let mut largest_difference: Option<f64> = None;
         for report in reports {
             let system = system(report);
             largest_difference = report.difference.map(|x| x.max(largest_difference.unwrap_or(0.0))).or(largest_difference);
             let worst = words.entry(system).or_insert(Word::OwnFlow);
             *worst = word(report).max(*worst);
-            if report.two_starts.is_none() {
+            if matches!(report.two_starts, None | Some(TwoStarts::NotApart)) {
                 alone.insert(system);
+            }
+            if report.two_starts == Some(TwoStarts::NotApart) {
+                not_apart.insert(system);
             }
             for (from, to, word) in links(report).filter(|l| !l.2.is_good() && !self::word(report).is_good()) {
                 pieces.entry((from, to, word)).or_default().insert(system);
@@ -98,6 +105,7 @@ impl Paths {
             regular_by_second_way: count(Word::Regular),
             converged: count(Word::Converged),
             two_starts_agree: words.iter().filter(|(system, word)| **word == Word::Converged && !alone.contains(*system)).count(),
+            no_second_way: not_apart.len(),
             largest_difference,
             not_tested: count(Word::NotTested),
             crossed: count(Word::Crossed),
@@ -117,17 +125,29 @@ impl Paths {
         ];
         let parts = parts.iter().filter(|p| p.0 > 0).map(|(n, text)| format!("{n} of {all} systems {text}"));
         let parts = parts.collect::<Vec<_>>().join(", ");
-        let agree = if self.two_starts_agree > 0 { format!(" (for {} of them two starts of one origin agree)", self.two_starts_agree) } else { String::new() };
+        let mut agree = if self.two_starts_agree > 0 { format!(" (for {} of them two starts of one origin agree)", self.two_starts_agree) } else { String::new() };
+        if self.no_second_way > 0 {
+            agree += &format!(" ({})", self.no_second());
+        }
         format!(
             "the request wants only ways that are known to be regular (`require_guarded`), and {parts}{agree}; what would confirm them is \
              `second_start`: a second stored point whose values rest on another own flow than those of the first, at the price of the transports once more"
         )
     }
 
-    /// A plain line for an answer over ways that converged and are not proven; `None` without such ways.
+    fn no_second(&self) -> String {
+        format!(
+            "for {} of {} systems the second start gave no second way that tests the first: no other stored point can serve, or both ways end with the same \
+             piece close to the event; they count as with one start",
+            self.no_second_way, self.systems
+        )
+    }
+
+    /// A plain line for an answer over ways that converged and are not proven, or for which a second
+    /// start was asked and not found; `None` without such ways.
     pub fn check(&self) -> Option<String> {
         if self.converged == 0 {
-            return None;
+            return (self.no_second_way > 0).then(|| format!("path check: {}", self.no_second()));
         }
         let mut text = format!(
             "path check: {} of {} systems clear or confirmed, {} crossed a singular surface of the equations, or were not searched for one, and converged, \
@@ -139,6 +159,9 @@ impl Paths {
         }
         if let Some(x) = self.largest_difference {
             text += &format!("; integrals from two start events differed by up to {x:.1e} of their size, which is part of the errors");
+        }
+        if self.no_second_way > 0 {
+            text += &format!("; {}", self.no_second());
         }
         Some(text)
     }
@@ -215,5 +238,24 @@ mod tests {
         assert!(one.refusal().contains("for 1 of them two starts of one origin agree"), "{}", one.refusal());
         let two = pair(&[(None, "N600", Regular)]);
         assert!((two.regular_by_second_way, two.converged) == (1, 0) && two.pieces.is_empty());
+        assert_eq!((one.no_second_way, two.no_second_way), (0, 0));
+    }
+
+    /// A named start that is also the nearest one was once taken for a second way that agrees.
+    #[test]
+    fn a_second_name_for_the_same_start_does_not_test_the_way() {
+        for origin in [Word::OwnFlow, Word::Regular] {
+            for way in [Word::Converged, Word::Crossed, Word::NotTested] {
+                let mut first = report("N600 M1 Identity a", 1, way, &[(None, "N600", origin)]);
+                // The exchange of momenta does not make it another event.
+                let mut other = TransportReport { saved: true, start: "N600 M1 Tops a".into(), ..first.clone() };
+                TransportReport::agree(&mut first, &mut other);
+                assert!([&first, &other].iter().all(|r| !r.guarded && word(r) == way));
+                let paths = Paths::of_reports(&[first, other]);
+                assert_eq!((paths.regular_by_second_way, paths.two_starts_agree, paths.no_second_way), (0, 0, 1));
+                assert_eq!(paths.warning().is_some(), way != Word::Converged);
+                assert!(paths.check().unwrap().contains("no second way") && paths.refusal().contains("no second way"));
+            }
+        }
     }
 }

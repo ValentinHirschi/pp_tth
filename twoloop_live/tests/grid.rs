@@ -31,7 +31,10 @@ fn charts() -> Vec<Chart> {
 
 /// The data folder again, with links to its files, so that new nodes go elsewhere.
 fn copy_of_data() -> PathBuf {
-    let (data, copy) = (folder("PP_TTH_DATA_DIR").canonicalize().unwrap(), std::env::temp_dir().join(format!("pp_tth-grow-{}", std::process::id())));
+    // Tests that run at the same time each have their own.
+    static COUNT: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
+    let number = COUNT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    let (data, copy) = (folder("PP_TTH_DATA_DIR").canonicalize().unwrap(), std::env::temp_dir().join(format!("pp_tth-grow-{}-{number}", std::process::id())));
     std::fs::create_dir_all(copy.join("nodes")).unwrap();
     let link = |from: PathBuf, to: PathBuf| std::os::unix::fs::symlink(from.canonicalize().unwrap(), to).unwrap();
     for entry in std::fs::read_dir(&data).unwrap().map(|e| e.unwrap()).filter(|e| e.file_name() != "nodes") {
@@ -302,6 +305,86 @@ fn a_strict_request_wants_two_starts_of_different_origin() {
     std::fs::remove_dir_all(&data).unwrap();
 }
 
+/// The finished charts of a folder as the version before wrote them: one transport counted as two starts
+/// that agree. Gives their number.
+fn as_before(folder: &Path) -> usize {
+    use std::io::{Read, Write};
+    let mut count = 0;
+    for file in std::fs::read_dir(folder).unwrap().map(|f| f.unwrap().path()) {
+        let mut text = String::new();
+        flate2::read::GzDecoder::new(std::fs::File::open(&file).unwrap()).read_to_string(&mut text).unwrap();
+        let mut chart: serde_json::Value = serde_json::from_str(&text[64..]).unwrap();
+        let Some(key) = chart["chart"].as_str().filter(|key| key.starts_with("chart 5 ")) else { continue };
+        let key = key.replacen("chart 5 ", "chart 4 ", 1);
+        let strict = key.replacen("\"), false, false)", "\"), false, true)", 1);
+        assert_ne!(key, strict);
+        for key in [key, strict] {
+            (chart["chart"], chart["guarded"]) = (key.clone().into(), true.into());
+            let text = serde_json::to_vec(&chart).unwrap();
+            let name = format!("{}.gz", &blake3::hash(key.as_bytes()).to_hex()[..40]);
+            let mut out = flate2::write::GzEncoder::new(std::fs::File::create(folder.join(name)).unwrap(), flate2::Compression::fast());
+            out.write_all(blake3::hash(&text).to_hex().as_bytes()).unwrap();
+            out.write_all(&text).unwrap();
+            out.finish().unwrap();
+        }
+        std::fs::remove_file(file).unwrap();
+        count += 1;
+    }
+    count
+}
+
+/// A named start that is also the nearest one: the second start is another stored point, or the word stays.
+#[test]
+#[ignore = "needs data"]
+fn a_second_start_is_another_stored_point_or_none() {
+    use twoloop_live::calculator::{Call, evaluate_once};
+    let (data, context) = (copy_of_data(), RunContext::default());
+    words(&data, "N600", true);
+    words(&data, "T2", false);
+    let new = event(["137/10", "-31/10", "-43/10", "-21/5", "-33/10"]);
+    let save = data.join("save");
+    let call = |library: &Library, options: Options| {
+        let chart = [library.chart(CHARTS[1].0, CHARTS[1].1).unwrap()];
+        evaluate_once(&chart, &Call::new(&new, &options, &context).unwrap()).map(|mut found| found.remove(0))
+    };
+    let library = library(&data);
+    let nodes = |found: &Evaluation| found.transports.iter().map(|t| t.start.split(' ').next().unwrap().to_owned()).collect::<std::collections::BTreeSet<_>>();
+    let nearest = nodes(&call(&library, options(None, None)).unwrap());
+    assert_eq!(nearest.len(), 1, "one stored point is the nearest for all blocks, or this tests nothing");
+    let first = nearest.first().unwrap().clone();
+    let other = if first == "N600" { "T2" } else { "N600" };
+    let once = call(&library, options(Some(&first), None)).unwrap();
+    let asked = |second: &str, strict| Options { require_guarded: strict, save: Some(save.clone()), ..options(Some(&first), Some(second)) };
+    let both = ["N600", "T2"].map(String::from).into();
+    // Both stored points are used, whatever the second one is called.
+    for second in [NEAREST, NEXT_NEAREST, other] {
+        let found = call(&library, asked(second, true)).unwrap();
+        assert!(found.guarded && nodes(&found) == both, "{second}: {:?}", found.transports);
+        assert!(found.lines.iter().all(|l| l.second_start_difference.is_some()));
+        assert_eq!(Paths::of([&found]).no_second_way, 0);
+    }
+    // No other stored point: the same number as with one start, and no better word.
+    std::fs::remove_file(data.join("nodes").join(format!("{other}.node"))).unwrap();
+    std::fs::remove_file(verdicts::path(&data.join("nodes").join(format!("{other}.node")))).unwrap();
+    std::fs::remove_dir_all(&save).unwrap();
+    let library = self::library(&data);
+    for round in ["cold", "with charts of the version before"] {
+        for second in [NEAREST, NEXT_NEAREST] {
+            let found = call(&library, asked(second, false)).unwrap();
+            let paths = Paths::of([&found]);
+            println!("{round}: {}", paths.check().unwrap());
+            assert!(!found.guarded && paths.converged == paths.systems && paths.no_second_way == paths.systems);
+            assert!(found.lines.iter().zip(&once.lines).all(|(a, b)| a.values == b.values && a.second_start_difference.is_none()));
+            let error = call(&library, asked(second, true)).map(|_| ()).unwrap_err().to_string();
+            assert!(error.contains("no second way"), "{error}");
+        }
+        if round == "cold" {
+            assert_eq!(as_before(&save), 2);
+        }
+    }
+    std::fs::remove_dir_all(&data).unwrap();
+}
+
 #[test]
 #[ignore = "needs data"]
 fn a_line_that_cannot_be_carried_leaves_its_events_alone() {
@@ -313,8 +396,11 @@ fn a_line_that_cannot_be_carried_leaves_its_events_alone() {
         Ok(found) => assert_eq!(found.saved_samples, 0),
         Err(error) => println!("{error}"),
     }
+    // Each way runs a little past its event then, and is read there.
     for event in &events {
-        let error = charts[0].evaluate_with(event, &options, &context, &cache).unwrap_err();
-        println!("{error}");
+        let found = charts[0].evaluate_with(event, &options, &context, &cache).unwrap();
+        let other = charts[0].evaluate(event, &self::options(Some(NEXT_NEAREST), None), &context).unwrap();
+        println!("apart {:.1e}", compare(&found, &other));
+        assert!(found.transports.iter().zip(&other.transports).all(|(a, b)| a.start != b.start && a.steps == 1), "{:?}", found.transports);
     }
 }

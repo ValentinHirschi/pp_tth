@@ -87,6 +87,15 @@ impl Starts {
         let found = if name == NEXT_NEAREST { twoloop_grid::second(&starts, walls) } else { starts.first() };
         found.cloned().ok_or_else(|| Error::Data(format!("no {name} stored event with the integrals of {system} on this side of its thresholds")))
     }
+
+    /// The best start for a second way if the first one comes from the node `first`, whose block
+    /// stands at `from`; `None` if no other stored event can serve.
+    pub fn beside(&self, first: &str, from: &[Rational; 5], limits: &Limits, eps: &[String], target: &[Rational; 5], digits: u32) -> Option<Start> {
+        let Limits { system, functions, mh2_over_mt2, walls } = limits;
+        let [from, target] = [from, target].map(|x| x.each_ref().map(Rational::to_f64));
+        let starts = self.grid.starts(&Wanted { system, functions, eps, mh2_over_mt2 }, walls, &target, &goal(digits));
+        twoloop_grid::beside(&starts, first, &from, walls).cloned()
+    }
 }
 
 /// Whether a name means a choice and not a stored event.

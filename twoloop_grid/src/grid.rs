@@ -219,8 +219,13 @@ const ALIKE: f64 = 2.0;
 /// The best start for a second way that tests the first one, `starts[0]`: from another node, and
 /// not from one that stands almost at the same point, for then both ways pass the same poles.
 pub fn second<'a>(starts: &'a [Start], walls: &Walls) -> Option<&'a Start> {
-    let (first, others) = starts.split_first()?;
-    others.iter().find(|s| s.node != first.node && walls.rate(&first.from, &s.from).is_none_or(|rate| rate < ALIKE))
+    let first = starts.first()?;
+    beside(starts, &first.node, &first.from, walls)
+}
+
+/// The same for a first way from the node `first`, whose block stands at `from` as the system sees it.
+pub fn beside<'a>(starts: &'a [Start], first: &str, from: &[f64; 5], walls: &Walls) -> Option<&'a Start> {
+    starts.iter().find(|s| s.node != first && walls.rate(from, &s.from).is_none_or(|rate| rate < ALIKE))
 }
 
 /// The integrals that are needed.

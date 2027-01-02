@@ -15,7 +15,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let (context, cache) = (RunContext::default(), TransportCache::default());
     for name in names.split(',') {
         let chart = library.chart(channel, name)?;
-        let ask = Carry { event: &event, node: start, digits: digits.parse()?, check: true, threads: threads.parse()?, context: &context, cache: &cache };
+        let ask = Carry { event: &event, node: start, beside: None, digits: digits.parse()?, check: true, threads: threads.parse()?, context: &context, cache: &cache };
         let text = match chart.carried(&ask) {
             Err(e) => serde_json::json!({"chart": name, "refused": e.to_string()}),
             Ok(found) => {

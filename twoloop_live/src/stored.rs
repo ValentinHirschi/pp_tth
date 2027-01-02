@@ -480,6 +480,35 @@ impl StoredIntegrals {
         sets.flat_map(|(set, list)| list.iter().flatten().map(move |(way, _)| (set, *way))).collect()
     }
 
+    /// The stored point and the exchange of momenta that a name means for a way.
+    fn start(&self, name: &str, way: &charts::Way, eps: &[String], target: &[Rational; 5], digits: u32) -> Result<(String, charts::Placement)> {
+        if !grid::is_choice(name) {
+            return Ok((name.to_owned(), way.placement));
+        }
+        let start = self.shared.starts.choose(name, &*self.shared.limits(&way.system)?, eps, target, digits)?;
+        Ok((start.node, start.placement))
+    }
+
+    /// The same for a second way beside one from `first`: from another stored event, or from the same
+    /// one if no other can serve.
+    fn second(&self, name: &str, first: &str, way: &charts::Way, eps: &[String], target: &[Rational; 5], digits: u32) -> Result<(String, charts::Placement)> {
+        let place = |(name, placement): &(String, charts::Placement)| -> Result<[Rational; 5]> {
+            let [a, b, c, d, e] = placement.order().map(|i| fraction(&self.shared.node(name)?.head.invariants[i]));
+            Ok([a?, b?, c?, d?, e?])
+        };
+        let first = self.start(first, way, eps, target, digits)?;
+        let from = place(&first)?;
+        if !grid::is_choice(name) {
+            let second = self.start(name, way, eps, target, digits)?;
+            // One event can be stored under two names.
+            if second.0 != first.0 && place(&second)? != from {
+                return Ok(second);
+            }
+        }
+        let other = self.shared.starts.beside(&first.0, &from, &*self.shared.limits(&way.system)?, eps, target, digits);
+        Ok(other.map_or(first, |s| (s.node, s.placement)))
+    }
+
     /// Where the integrals of a way stand in the node, and the key of their transport. If the
     /// node is a choice, the integrals may stand there with another exchange of momenta.
     fn key(&self, set: usize, way: usize, ask: &Carry) -> Result<(&Node, &Entry, TransportKey)> {
@@ -487,12 +516,9 @@ impl StoredIntegrals {
         let eps = &self.shared.eps[set];
         let target = ask.event.placed(way.placement.into());
         let digits = needs::digits(&way.system, ask.digits);
-        let (name, placement) = if grid::is_choice(ask.node) {
-            let limits = self.shared.limits(&way.system)?;
-            let start = self.shared.starts.choose(ask.node, &limits, eps, &target, digits)?;
-            (start.node, start.placement)
-        } else {
-            (ask.node.to_owned(), way.placement)
+        let (name, placement) = match ask.beside {
+            None => self.start(ask.node, way, eps, &target, digits)?,
+            Some(first) => self.second(ask.node, first, way, eps, &target, digits)?,
         };
         let node = self.shared.node(&name)?;
         let Some(entry) = node.find(&way.system, placement, set) else {
