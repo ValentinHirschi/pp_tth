@@ -68,7 +68,7 @@ What to quote with the number, so that it can be found again:
 | word | meaning |
 |---|---|
 | `invariants` | The event as the program used it. |
-| `finite_remainders` | The finite remainder by powers of `N`, `n_l`, `n_h` and, for gluons, the colour order of the Born amplitude; `at_three_colours` sums them. Summed over spins and colours, **not averaged**, and without the parts from other crates (`n_l^2`; `n_l` of the quarks). |
+| `finite_remainders` | The finite remainder by powers of `N`, `n_l`, `n_h` and, for gluons, the colour order of the Born amplitude; `at_three_colours` sums them. Summed over spins and colours, **not averaged**, and without the parts from other crates (`n_l^2`; `n_l` of the quarks). In the rows of the quarks the colour sum of the Born amplitude, `(N^2-1)/4`, stands as the number 2: for `N` other than 3 multiply them by `(N^2-1)/8`. `value` at `N = 3` is not touched. |
 | `renormalised_parts` | Those parts, and the square of one loop: `one_loop_squared` has `born` (`sum abs(M0)^2`) and `hard` (after subtraction). Summed, not averaged. |
 | `channels_at_n_3_with_5_light_flavours` | The bare sum with its poles from `eps^-4` on. Much larger than `value`, so its digits are not those of `value`. |
 | `weak_parts` | Single powers of `N` or `n_h` that are less accurate than asked while the whole channel can be good. For information. |
