@@ -567,9 +567,19 @@ fn write_batch<T: Serialize>(
 
 fn main() -> std::process::ExitCode {
     if let Some(arg) = std::env::args_os().nth(1) {
+        if arg == "data" {
+            return match twoloop_data::cli::run(std::env::args().skip(2)) {
+                Ok(good) => std::process::ExitCode::from(!good as u8),
+                Err(error) => {
+                    eprintln!("{error}");
+                    std::process::ExitCode::from(2)
+                }
+            };
+        }
         if arg == "--help" || arg == "-h" {
             println!(concat!(
                 "pp_tth reads a JSON batch on stdin and writes one result per point as a JSON array.\n",
+                "pp_tth data fetch|status|verify|install FILE looks after the stored data of the two-loop amplitudes; see pp_tth data --help.\n",
                 "Supply top_mass, higgs_mass, mu_squared, n_light and points. Each point lists (E,px,py,pz) ",
                 "for the two incoming beams, top, antitop and Higgs in GeV.\n",
                 "Choose channel qqbar or gg and contribution light_quark, born_and_poles, full_virtual, two_loop_light_poles or full_gluon_poles. ",

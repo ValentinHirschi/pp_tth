@@ -8,8 +8,9 @@ pub fn higgs_mass_squared() -> Rational {
     Rational::from((2343056035488559i64, 4503599627370496i64))
 }
 
-/// Largest `sqrt(s)/m_t`: 693 GeV at `m_t = 173.3 GeV`. Nothing was tested above.
-const HIGHEST_ENERGY: f64 = 693.0 / 173.3;
+/// Threshold of three top quarks in the squared mass of a top quark and the Higgs boson. A
+/// transport from the stored points, which are below, would have to go around it.
+const THREE_TOPS: u32 = 9;
 
 /// How far momenta given as doubles may miss momentum conservation and the mass shells,
 /// relative to the energy.
@@ -147,11 +148,16 @@ impl Event {
         if top <= 0 || antitop <= 0 || angle <= 0 {
             return bad("no real momenta have these invariants, or the event lies in a plane");
         }
-        if energy >= HIGHEST_ENERGY {
-            return Err(Error::Unsupported(format!(
-                "sqrt(s) = {:.2} m_t; the transport was tested only below {HIGHEST_ENERGY:.3} m_t (693 GeV at m_t = 173.3 GeV)",
-                energy
-            )));
+        // (t + H)^2 and (tbar + H)^2; the recoiling quark has 2 (p1 + p2).p = b + d or a + c.
+        for (name, recoil) in [("top quark", Rational::from(&b + &d)), ("antitop quark", Rational::from(&a + &c))] {
+            let pair = Rational::from(&s + 1u32) - recoil;
+            if pair >= THREE_TOPS {
+                return Err(Error::Unsupported(format!(
+                    "the {name} and the Higgs boson have a squared mass of {:.2} m_t^2; from {THREE_TOPS} m_t^2 on, the \
+                     threshold of three top quarks, there is no tested way to the event",
+                    pair.to_f64()
+                )));
+            }
         }
         Ok(())
     }
@@ -162,4 +168,78 @@ fn short(x: Rational) -> Rational {
     let scale = Integer::from(1) << 56u32;
     let (number, _) = (x * &scale).round().into_numer_denom();
     Rational::from((number, scale))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// 640 GeV, `m_t = 173.3`, `m_H = 125`.
+    const MOMENTA: [[f64; 4]; 5] = [
+        [320.0, 0.0, 0.0, 320.0],
+        [320.0, 0.0, 0.0, -320.0],
+        [253.83812712294042, -95.48061935423833, -41.10143774452227, 153.60673137706655],
+        [176.70205016313068, 34.27739579490229, -2.328469480267188, -3.219145733361799],
+        [209.45982271392887, 61.20322355933603, 43.42990722478946, -150.38758564370474],
+    ];
+
+    fn event(momenta: &[[f64; 4]; 5]) -> Result<Event> {
+        Event::from_momenta(momenta, 173.3, 125.0)
+    }
+
+    #[test]
+    fn momenta_give_invariants_in_units_of_the_top_mass() {
+        let found = event(&MOMENTA).unwrap();
+        let energy = (640.0f64 / 173.3).powi(2);
+        assert!((found.invariants[0].to_f64() - energy).abs() < 1e-12);
+        // (p1 - t)^2 = m_t^2 - 2 p1.t
+        let [p, t] = [MOMENTA[0], MOMENTA[2]];
+        let product = p[0] * t[0] - p[1] * t[1] - p[2] * t[2] - p[3] * t[3];
+        assert!((found.invariants[1].to_f64() - (1.0 - 2.0 * product / 173.3f64.powi(2))).abs() < 1e-12);
+    }
+
+    #[test]
+    fn exchanged_momenta_are_exchanged_invariants() {
+        let plain = event(&MOMENTA).unwrap();
+        let [a, b, t, u, h] = MOMENTA;
+        let same = |x: &[Rational; 5], y: &[Rational; 5]| {
+            x.iter().zip(y).all(|(x, y)| Rational::from(x - y).to_f64().abs() < 1e-12)
+        };
+        for (placement, momenta) in [
+            (Placement::Beams, [b, a, t, u, h]),
+            (Placement::Tops, [a, b, u, t, h]),
+            (Placement::BeamsAndTops, [b, a, u, t, h]),
+        ] {
+            assert!(same(&plain.placed(placement), &event(&momenta).unwrap().invariants), "{placement:?}");
+        }
+    }
+
+    #[test]
+    fn events_outside_of_the_tested_range_are_refused() {
+        let mut wrong = MOMENTA;
+        wrong[4][1] += 1.0;
+        assert!(matches!(event(&wrong), Err(Error::Kinematics(_))));
+        let numbers = |x: [&str; 5]| Event::new(x.map(|x| x.parse().unwrap()), Rational::from(1));
+        assert!(numbers(["12", "-147/50", "-19/5", "-399/100", "-73/25"]).is_ok());
+        assert!(matches!(numbers(["7", "-1", "-1", "-1", "-1"]), Err(Error::Kinematics(_))));
+        assert!(matches!(numbers(["12", "-147/50", "19/5", "-399/100", "-73/25"]), Err(Error::Kinematics(_))));
+        // 1000 GeV: squared masses 5.29 and 8.36 m_t^2, then 12.2 and 18.5.
+        let below = [
+            [500.0, 0.0, 0.0, 500.0],
+            [500.0, 0.0, 0.0, -500.0],
+            [389.4401057484057, 202.50313249309744, 176.1025011627251, -222.73548522865588],
+            [435.5189491747861, -130.3569539991891, -261.99653980896005, 272.0454792171617],
+            [175.0409450768084, -72.14617849390832, 85.89403864623495, -49.309993988505795],
+        ];
+        assert!(event(&below).is_ok());
+        let above = [
+            [500.0, 0.0, 0.0, 500.0],
+            [500.0, 0.0, 0.0, -500.0],
+            [237.11918955258085, 131.09195298316874, 93.08799058157415, -18.497186991978197],
+            [332.37978767593273, 170.35570965063536, 135.05722387844096, 182.15902866225218],
+            [430.5010227714865, -301.4476626338041, -228.14521446001513, -163.66184167027401],
+        ];
+        assert!(matches!(event(&above), Err(Error::Unsupported(_))));
+        assert!(Event::from_momenta(&MOMENTA, 173.3, 120.0).is_err());
+    }
 }

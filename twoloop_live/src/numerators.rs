@@ -5,7 +5,8 @@
 use crate::equations::Index;
 use crate::error::{Error, Result};
 use crate::kinematics::{Event, higgs_mass_squared};
-use rug::Rational;
+use rug::integer::Order;
+use rug::{Float, Integer, Rational};
 use serde::Deserialize;
 use std::collections::{BTreeMap, HashMap};
 
@@ -254,7 +255,7 @@ impl Externals {
 
 /// The eleven products of a loop momentum with itself, the other one and the external
 /// momenta: `k.k, k.l, l.l, k.p, l.p`.
-const UNKNOWNS: [(usize, usize); 11] = [
+pub(crate) const UNKNOWNS: [(usize, usize); 11] = [
     (0, 0), (0, 1), (1, 1), (0, 2), (0, 3), (0, 4), (0, 5), (1, 2), (1, 3), (1, 4), (1, 5),
 ];
 
@@ -338,4 +339,228 @@ fn transverse(products: &[[Rational; 4]; 4], lines: &[(i64, [i64; 6])]) -> Resul
         constant(&b),
         constant(&c),
     ])
+}
+
+
+// ---------------------------------------------------------------------------------------------
+// Sums of numerators, formed before the reduction.
+
+/// Bits of the numbers in a sum.
+const SUM_BITS: u32 = 400;
+/// A fixed-point number with sign in 64-bit places, smallest first.
+const PLACES: usize = 7;
+/// Below the largest term of a word by this factor: a number that is exactly zero.
+const ZERO_BITS: i32 = 320;
+type Fixed = [u64; PLACES];
+
+/// `sum += x c`
+#[inline(always)]
+fn add_times(sum: &mut Fixed, x: &Fixed, c: i32) {
+    let factor = c.unsigned_abs() as u128;
+    let mut carry = 0u128;
+    if c >= 0 {
+        let mut over = false;
+        for (s, x) in sum.iter_mut().zip(x) {
+            carry += *x as u128 * factor;
+            let (a, o1) = s.overflowing_add(carry as u64);
+            let (a, o2) = a.overflowing_add(over as u64);
+            (*s, over) = (a, o1 | o2);
+            carry >>= 64;
+        }
+    } else {
+        let mut under = false;
+        for (s, x) in sum.iter_mut().zip(x) {
+            carry += *x as u128 * factor;
+            let (a, o1) = s.overflowing_sub(carry as u64);
+            let (a, o2) = a.overflowing_sub(under as u64);
+            (*s, under) = (a, o1 | o2);
+            carry >>= 64;
+        }
+    }
+}
+
+fn to_fixed(x: &Rational, shift: i32) -> Fixed {
+    let scaled = Float::with_val(64 * PLACES as u32, x) << shift;
+    let whole = scaled.to_integer().expect("finite");
+    let mut out = [0; PLACES];
+    Integer::from(whole.abs_ref()).write_digits(&mut out, Order::Lsf);
+    if whole < 0 { negated(out) } else { out }
+}
+fn negated(mut x: Fixed) -> Fixed {
+    let mut carry = true;
+    for d in &mut x {
+        (*d, carry) = (!*d).overflowing_add(carry as u64);
+    }
+    x
+}
+fn from_fixed(x: &Fixed, shift: i32) -> Float {
+    let negative = x[PLACES - 1] >> 63 == 1;
+    let size = if negative { negated(*x) } else { *x };
+    let value = Float::with_val(SUM_BITS, Integer::from_digits(&size, Order::Lsf)) >> shift;
+    if negative { -value } else { value }
+}
+
+impl Numerator {
+    /// The sums over the terms of every head, in the order of the heads.
+    fn head_sums(&self, external: &Externals) -> Result<Vec<Float>> {
+        let trees = self.trees.iter().map(|t| Ok(external.tree(t)? * &self.scale));
+        let trees = trees.collect::<Result<Vec<Rational>>>()?;
+        let monomials = self.monomials.iter().map(|(powers, place)| {
+            let mut x = Rational::from(&trees[*place as usize >> 3] * &external.born[*place as usize & 7]);
+            for i in 0..6 {
+                let n = (powers >> (3 * i)) & 7;
+                if n > 0 {
+                    x *= &external.powers[i as usize][n as usize];
+                }
+            }
+            x
+        });
+        let monomials = monomials.collect::<Vec<_>>();
+        // 2^62 times the largest monomial must fit: coefficients below 2^31 and fewer than 2^31
+        // terms.
+        let largest = monomials.iter().filter(|x| **x != 0).map(|x| {
+            Float::with_val(53, x).get_exp().expect("not zero")
+        });
+        let shift = 64 * PLACES as i32 - 1 - 62 - largest.max().unwrap_or(0) - 1;
+        let monomials = monomials.iter().map(|x| to_fixed(x, shift)).collect::<Vec<_>>();
+        Ok((0..self.heads.len())
+            .map(|head| {
+                let mut sum = [0; PLACES];
+                for term in self.start[head] as usize..self.start[head + 1] as usize {
+                    add_times(&mut sum, &monomials[self.columns[term] as usize], self.coefficients[term]);
+                }
+                from_fixed(&sum, shift)
+            })
+            .collect())
+    }
+}
+
+/// `sums[i]` lists numerators and their factors. The result is the same as that of
+/// [`Numerator::at`] for every numerator, multiplied and added, but rounded to about 380 bits
+/// of the largest term, and many times faster. All numerators belong to one chart.
+pub fn sums_at(numerators: &[Numerator], sums: &[Vec<(usize, Rational)>], event: &Event) -> Result<Vec<Vec<Request>>> {
+    let Some(first) = numerators.first() else {
+        return Ok(vec![vec![]; sums.len()]);
+    };
+    if numerators.iter().any(|n| n.lines != first.lines) {
+        return Err(Error::Data("numerators of different charts in one sum".into()));
+    }
+    let external = Externals::new(event, &first.lines)?;
+    let heads = numerators.iter().map(|n| n.head_sums(&external)).collect::<Result<Vec<_>>>()?;
+    let zero = || [0; 3].map(|_| Float::new(SUM_BITS));
+    let mut forms: HashMap<u8, Vec<(u64, Float)>> = HashMap::new();
+    let mut out = vec![];
+    for sum in sums {
+        let mut inner: HashMap<(u8, u64), [Float; 3]> = HashMap::new();
+        // Exponent of the largest term, before anything cancels.
+        let mut largest: HashMap<u8, i32> = HashMap::new();
+        for (number, factor) in sum {
+            let numerator = &numerators[*number];
+            for (value, &(index, transverse, dimension)) in heads[*number].iter().zip(&numerator.heads) {
+                if value.is_zero() {
+                    continue;
+                }
+                let value = Float::with_val(SUM_BITS, value * factor);
+                let power = value.get_exp().unwrap_or(i32::MIN);
+                largest.entry(transverse).and_modify(|e| *e = power.max(*e)).or_insert(power);
+                let entry = inner.entry((transverse, index)).or_insert_with(zero);
+                for (x, f) in entry.iter_mut().zip(DIMENSION[dimension as usize]) {
+                    if f != 0 {
+                        *x += Float::with_val(SUM_BITS, &value * f);
+                    }
+                }
+            }
+        }
+        let mut words: HashMap<u64, [Float; 3]> = HashMap::new();
+        for ((transverse, index), values) in &inner {
+            let form = forms.entry(*transverse).or_insert_with(|| {
+                let left = &external.transverse[*transverse as usize & 15];
+                let right = &external.transverse[*transverse as usize >> 4];
+                times(left, right).into_iter().map(|(k, x)| (k, Float::with_val(SUM_BITS, x))).collect()
+            });
+            for (lines, x) in form.iter() {
+                let entry = words.entry(index - lines).or_insert_with(zero);
+                for (sum, value) in entry.iter_mut().zip(values) {
+                    if !value.is_zero() {
+                        *sum += Float::with_val(SUM_BITS, value * x);
+                    }
+                }
+            }
+        }
+        let index = |key: u64| std::array::from_fn(|i| ((key >> (4 * i)) & 15) as i8 - BIAS);
+        let exact = |x: Float| x.to_rational().expect("finite");
+        // What is exactly zero in rational numbers is a rounding error here; such an integral
+        // need not be in any equation.
+        let size = largest.iter().filter_map(|(transverse, power)| {
+            let form = forms.get(transverse)?.iter().filter_map(|x| x.1.get_exp()).max()?;
+            Some(power.saturating_add(form))
+        });
+        let size = size.max().unwrap_or(0);
+        let real = |x: &Float| x.get_exp().is_some_and(|e| e > size - ZERO_BITS);
+        words.retain(|_, v| v.iter().any(real));
+        let mut word: Vec<Request> = words.into_iter().map(|(k, v)| (index(k), v.map(exact))).collect();
+        word.sort_unstable_by_key(|x| x.0);
+        out.push(word);
+    }
+    Ok(out)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A made-up numerator in the stored form, with the lines of a real chart.
+    fn numerator(seed: i32) -> Numerator {
+        let lines = "[0,[0,1,0,0,0,0]],[0,[1,-1,0,0,0,0]],[0,[1,0,0,0,0,0]],[1,[0,1,-1,0,0,1]],\
+            [1,[0,1,0,0,-1,0]],[1,[0,1,0,0,0,1]],[1,[0,1,0,1,-1,0]],[1,[1,-1,0,0,0,-1]],\
+            [0,[1,0,0,-1,0,0]],[0,[1,0,-1,0,0,0]],[0,[1,0,0,0,-1,0]]";
+        let (heads, monomials) = (40u32, 9u32);
+        let header = format!(
+            "{{\"cols\":{monomials},\"heads\":{heads},\"lines\":[{lines}],\"scale\":\"-3/16\",\"terms\":{},\"trees\":[[0,[]]]}}\n",
+            3 * heads
+        );
+        let mut bytes = header.into_bytes();
+        for h in 0..heads {
+            // Powers 1 or 2 of all lines, so that two factors can be taken out.
+            let index = (0..11).fold(0u64, |x, i| x | (9 + ((h as u64 * 7 + i) % 3)) << (4 * i));
+            bytes.extend(index.to_le_bytes());
+            bytes.extend([(h % 11) as u8 | ((h * 5 % 11) as u8) << 4, (h % 3) as u8]);
+        }
+        (0..=heads).for_each(|h| bytes.extend((3 * h).to_le_bytes()));
+        for m in 0..monomials {
+            bytes.extend((0..6).fold(0u32, |x, i| x | ((m + i) % 4) << (3 * i)).to_le_bytes());
+            bytes.push((m % 8) as u8);
+        }
+        (0..3 * heads).for_each(|t| bytes.extend(((t * 5 % monomials) as u16).to_le_bytes()));
+        (0..3 * heads as i32).for_each(|t| bytes.extend(((t * 7919 + seed) * (1 - t % 2 * 2)).to_le_bytes()));
+        Numerator::from_bytes(&bytes).expect("a good form")
+    }
+
+    #[test]
+    fn rounded_sums_are_the_exact_ones() {
+        let point = ["12", "-147/50", "-19/5", "-399/100", "-73/25"].map(|x| x.parse().expect("a fraction"));
+        let event = Event::new(point, Rational::from(1)).expect("physical");
+        let all = [numerator(1), numerator(-20_000)];
+        let factors = [Rational::from((-2, 3)), Rational::from(5)];
+        let mut exact: BTreeMap<Index, [Rational; 3]> = BTreeMap::new();
+        for (numerator, factor) in all.iter().zip(&factors) {
+            for (index, values) in numerator.at(&event).expect("no pole") {
+                for (sum, x) in exact.entry(index).or_default().iter_mut().zip(&values) {
+                    *sum += Rational::from(x * factor);
+                }
+            }
+        }
+        exact.retain(|_, v| v.iter().any(|x| *x != 0));
+        let sum = factors.iter().cloned().enumerate().collect::<Vec<_>>();
+        let nothing = vec![(0, Rational::from(1)), (0, Rational::from(-1))];
+        let found = sums_at(&all, &[sum, nothing], &event).expect("no pole");
+        assert_eq!(found[0].len(), exact.len());
+        assert!(found[1].is_empty());
+        let size = exact.values().flatten().map(|x| x.to_f64().abs()).fold(0.0, f64::max);
+        for (index, values) in &found[0] {
+            for (x, y) in values.iter().zip(&exact[index]) {
+                assert!(Rational::from(x - y).to_f64().abs() < 1e-100 * size);
+            }
+        }
+    }
 }

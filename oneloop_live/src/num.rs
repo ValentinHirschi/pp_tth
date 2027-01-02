@@ -18,6 +18,8 @@ pub trait Real:
     fn int(v: i64) -> Self { Self::from_f64(v as f64) }
     fn ratio(a: i64, b: i64) -> Self { Self::int(a) / Self::int(b) }
     fn one() -> Self { Self::from_f64(1.0) }
+    /// Mass of an inner line in units of the top mass. Numbers with a derivative with respect to it say so here.
+    fn line_mass(m: u8) -> Self { Self::int(m as i64) }
     fn is_zero(self) -> bool { self == Self::ZERO }
     fn abs(self) -> Self { if self.to_f64() < 0.0 { -self } else { self } }
     fn recip(self) -> Self { Self::one() / self }
@@ -305,11 +307,24 @@ pub fn exp_e<T: Real>(l: C<T>, n: usize) -> Vec<C<T>> {
     r
 }
 
-/// Coefficients of exp(gamma e) Gamma(1+e), up to six terms.
+/// zeta(7) from the alternating series with the weights of Borwein.
+fn zeta7<T: Real>() -> T { zeta_borwein(7) }
+fn zeta_borwein<T: Real>(s: u32) -> T {
+    let n = (T::BITS as i64 * 2) / 5 + 8;
+    // d_k = n sum_{i<=k} (n+i-1)! 4^i / ((n-i)! (2i)!)
+    let mut t = T::ratio(1, n);
+    let mut d = vec![t];
+    for i in 1..=n { t = t * T::int(4 * (n + i - 1) * (n - i + 1)) / T::int(2 * i * (2 * i - 1)); let l = *d.last().unwrap(); d.push(l + t); }
+    let dn = d[n as usize];
+    let mut r = T::ZERO;
+    for k in 0..n { let mut p = T::one(); for _ in 0..s { p = p * T::int(k + 1); } let v = (dn - d[k as usize]) / p; r = if k % 2 == 0 { r + v } else { r - v }; }
+    r / dn / (T::one() - T::int(2).mul_pow2(-(s as i32)))
+}
+/// Coefficients of exp(gamma e) Gamma(1+e), up to nine terms.
 pub fn gamma_series<T: Real>(n: usize) -> Vec<C<T>> { gamma_series_with(n, &Constants::literal()) }
 pub fn gamma_series_with<T: Real>(n: usize, c: &Constants<T>) -> Vec<C<T>> {
     let pi2 = c.pi * c.pi;
-    let z = [T::ZERO, T::ZERO, pi2 / T::int(6), c.zeta3, pi2 * pi2 / T::int(90), c.zeta5];
+    let z = [T::ZERO, T::ZERO, pi2 / T::int(6), c.zeta3, pi2 * pi2 / T::int(90), c.zeta5, pi2 * pi2 * pi2 / T::int(945), if n > 7 { zeta7::<T>() } else { T::ZERO }, pi2 * pi2 * pi2 * pi2 / T::int(9450)];
     // log = sum_k (-1)^k zeta(k) e^k / k
     let mut r = vec![T::one()];
     for m in 1..n {

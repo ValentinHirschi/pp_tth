@@ -22,7 +22,7 @@ type Monomial = [u16; 6];
 type Poly = BTreeMap<Monomial, Rational>;
 
 /// Number of propagators; the others are scalar products that occur in numerators.
-const PROPAGATORS: usize = 8;
+pub(crate) const PROPAGATORS: usize = 8;
 
 /// A family of integrals and the equations chosen for one chart.
 pub struct Family {

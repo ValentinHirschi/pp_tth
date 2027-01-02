@@ -58,7 +58,7 @@ impl<'a, T: Real> Externals<'a, T> {
     /// Quark propagator on a column: (p-slash + m) / (p^2 - m^2) for the momentum of a set of legs.
     pub fn propagate(&self, s: u8, mass: u8, x: &Spinor<T>) -> Spinor<T> {
         let y = Slash::new(&to_c(&self.ev.sum[s as usize])).act(x);
-        let m = T::int(mass as i64);
+        let m = T::line_mass(mass);
         let d = (self.ev.square[s as usize] - m * m).recip();
         std::array::from_fn(|i| (y[i] + x[i].scale(m)).scale(d))
     }
@@ -142,7 +142,7 @@ fn quark_line<T: Real>(x: &SpinorPoly<T>, r: &[T; 4], mass: u8, minus: bool) -> 
     let sl = Slash::new(&to_c(&if minus { r.map(|v| -v) } else { *r }));
     for (i, v) in x.iter().enumerate() {
         let mut y = sl.act(v);
-        if mass == 1 { y = add4(&y, v); }
+        if mass == 1 { let m = T::line_mass(1); y = add4(&y, &std::array::from_fn(|i| v[i].scale(m))); }
         out[i] = add4(&out[i], &y);
         for nu in 0..5 {
             let g = gamma(nu, v);

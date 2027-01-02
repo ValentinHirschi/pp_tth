@@ -1,0 +1,29 @@
+[package]
+name = "twoloop_data"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.96"
+description = "Data of the two-loop amplitudes for top-pair plus Higgs production: format, download and checks"
+publish = false
+
+# A package of its own, like twoloop_live: it needs neither RustFlow nor Symbolica.
+[workspace]
+
+[dependencies]
+blake3 = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+sha2 = "0.10.9"
+tar = { version = "0.4", default-features = false }
+zstd = "0.13"
+
+[[bin]]
+name = "twoloop-data"
+path = "src/bin/twoloop-data.rs"
+
+[[bin]]
+name = "make-node"
+path = "src/bin/make-node.rs"
+
+[profile.release]
+debug = false

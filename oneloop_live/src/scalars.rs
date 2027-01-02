@@ -93,14 +93,14 @@ pub struct Scalars<T, const L: usize> {
     pub smallest_gram: f64,
     pub smallest_xs: f64,
     pub steps: usize,
-    geometry: Vec<Geometry<T>>,
-    range: (f64, f64),
+    pub geometry: Vec<Geometry<T>>,
+    pub range: (f64, f64),
 }
 
 fn geometry<T: Real>(n: &Node, inv: &[T; 32]) -> Result<Geometry<T>, String> {
     let k = n.lines.len();
-    if k == 1 { return Ok(Geometry { xs: -T::int(n.lines[0].0 as i64), g: vec![], pair: false }); }
-    let mass = |i: usize| T::int(n.lines[i].0 as i64);
+    if k == 1 { return Ok(Geometry { xs: { let m = T::line_mass(n.lines[0].0); -(m * m) }, g: vec![], pair: false }); }
+    let mass = |i: usize| { let m = T::line_mass(n.lines[i].0); m * m };
     let between = |i: usize, j: usize| (i..j).fold(0, |s, l| s | n.lines[l].1);
     if k == 2 && n.lines[0].0 == n.lines[1].0 && inv[n.lines[0].1 as usize].is_zero() {
         return Ok(Geometry { xs: T::ZERO, g: vec![], pair: true });
