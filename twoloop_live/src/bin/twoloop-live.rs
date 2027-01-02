@@ -56,6 +56,9 @@ struct Request {
     #[serde(default)]
     poles: bool,
     accuracy: Option<f64>,
+    /// For tests: a refusal ends one chart only, and the sums lack it.
+    #[serde(default)]
+    keep_going: bool,
 }
 
 fn top_mass() -> f64 {
@@ -136,7 +139,18 @@ fn run() -> Result<Value> {
     let charts = charts(&request)?;
     let load = begin.elapsed().as_secs_f64();
     let context = RunContext::default();
-    let mut evaluations = calculator::evaluate(&charts, &event, &options, &context)?;
+    let mut refused = vec![];
+    let mut evaluations = vec![];
+    if request.keep_going {
+        for (chart, found) in charts.iter().zip(calculator::evaluate_each(&charts, &event, &options, &context)?) {
+            match found {
+                Ok(found) => evaluations.push(found),
+                Err(error) => refused.push(json!({"chart": chart.description().name, "why": error.to_string()})),
+            }
+        }
+    } else {
+        evaluations = calculator::evaluate(&charts, &event, &options, &context)?;
+    }
     if !request.factors.is_empty() {
         let factors = Factors::load(&request.factors)?;
         evaluations.push(factors.evaluate(&event, options.threads, options.accuracy, &context)?);
@@ -176,7 +190,7 @@ fn run() -> Result<Value> {
         }
     }
     Ok(json!({
-        "poles": poles, "invariants": event.invariants.iter().map(|x| x.to_string()).collect::<Vec<_>>(),
+        "refused": refused, "poles": poles, "invariants": event.invariants.iter().map(|x| x.to_string()).collect::<Vec<_>>(),
         "meaning": "bare Born projections of single graphs, 2 conj(M0) M2 summed over spins and colours, (alpha_s/(4 pi))^2 and couplings taken out, in GeV^-2; poles of a part do not cancel",
         "load_seconds": load, "charts": charts, "sums": sums.collect::<Vec<_>>(),
         "renormalised_parts": apart,

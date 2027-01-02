@@ -50,7 +50,7 @@ impl TransportCache {
 /// CPU seconds and bytes of a transport of `functions` integrals for eight values of eps, and
 /// CPU seconds of a reduction for a byte of its memory. Rough: they only set the order of the jobs.
 const TRANSPORT_SECONDS: f64 = 8e-4;
-const TRANSPORT_BYTES: u64 = 60_000;
+const TRANSPORT_BYTES: u64 = 4_000;
 const REDUCTION_SECONDS: f64 = 8e-9;
 
 /// All charts at an event, in the order of `charts`. The first refusal ends the call.
@@ -59,6 +59,15 @@ const REDUCTION_SECONDS: f64 = 8e-9;
 /// the first chart, both the longest first, so a chart waits at the end for running transports
 /// only. `options.memory` limits what the running jobs are expected to need.
 pub fn evaluate(charts: &[Chart], event: &Event, options: &Options, context: &RunContext) -> Result<Vec<Evaluation>> {
+    run(charts, event, options, context, true)?.into_iter().collect()
+}
+
+/// The same, but a refusal ends one chart only. For tests: a sum needs all charts.
+pub fn evaluate_each(charts: &[Chart], event: &Event, options: &Options, context: &RunContext) -> Result<Vec<Result<Evaluation>>> {
+    run(charts, event, options, context, false)
+}
+
+fn run(charts: &[Chart], event: &Event, options: &Options, context: &RunContext, stop: bool) -> Result<Vec<Result<Evaluation>>> {
     let cache = TransportCache::default();
     let threads = options.threads.max(1);
     let mut transports = vec![];
@@ -83,11 +92,15 @@ pub fn evaluate(charts: &[Chart], event: &Event, options: &Options, context: &Ru
     let each = Options { threads: (threads / needs.len().max(1)).max(1), ..options.clone() };
     let found = schedule::run(&needs, threads, options.memory, context, |job| {
         let Some((number, node, key)) = transports.get(job) else {
-            return charts[job - transports.len()].evaluate_with(event, &each, context, &cache).map(Some);
+            let found = charts[job - transports.len()].evaluate_with(event, &each, context, &cache);
+            return if stop { found.map(|e| Some(Ok(e))) } else { Ok(Some(found)) };
         };
         let ask = Carry { event, node, digits: options.integral_digits, threads: each.threads, context, cache: &cache };
-        charts[*number].carry(key, &ask)?;
-        Ok(None)
+        // The cache keeps a failure for the charts that need this transport.
+        match charts[*number].carry(key, &ask) {
+            Err(error) if stop => Err(error),
+            _ => Ok(None),
+        }
     });
     Ok(found?.into_iter().flatten().collect())
 }

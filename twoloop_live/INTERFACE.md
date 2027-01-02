@@ -90,4 +90,5 @@ RustFlow does not know the zeros of the denominators of a recorded system. `Tran
 - The six light-loop charts of the gluons that have a transport of their own, from T2 to N600 with a second start: 2.2e-16 from their values with stored integrals. The other five take their integrals from several systems and need the loader of the stored data.
 - `Replayed` against `Recorded` for the eleven light-loop charts and the 23 quark charts with a top loop, N600 and D05: 4.5e-15 or better.
 - A point where `t14 + t24 = -s12/2` exactly: some charts are refused, because the equations have a pole there. The others agree with a point 1e-11 away.
+- From the data folder (node T2, replayed coefficients, all transports and charts as jobs): one gluon and one quark chart at N600, all 50 numbers equal to the stored ones within the errors. Both together 69 CPU s.
 - Not compared: every other chart with a transport, and no sum of a whole part without a closed loop.
