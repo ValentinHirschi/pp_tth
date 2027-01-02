@@ -121,7 +121,7 @@ def test_a_new_point_with_the_graphs_of_one_top_loop(save):
     point = ["509/20", "-15031/1740", "-271/29", "-172/15", "-97683/13340"]
     stored = {-1: -1.3822036356736646e-6, 1: 4.645987047240205e-7}
     term = f"{WHOLE}[nl^0 nh^1]"
-    calc = pp_tth.Calculator(threads=THREADS, save=save)
+    calc = pp_tth.Calculator(threads=THREADS, save=save, one_set=ONE_SET)
     with pytest.warns(pp_tth.PrecisionWarning, match="way not guarded"):
         out = calc.evaluate(invariants=point, channel="qq~", terms=term, scheme="subtracted", normalization="averaged")
     assert out[term][0, -1] == pytest.approx(sum(3.0**n * v for n, v in stored.items()) / 36, rel=1e-4)
