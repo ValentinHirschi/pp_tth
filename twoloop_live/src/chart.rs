@@ -315,8 +315,11 @@ impl Chart {
                 line.second_start_difference = Some(difference);
             }
         }
+        let size = |line: &Line| line.values.iter().map(modulus).fold(0.0, f64::max);
+        let largest = lines.iter().map(size).fold(0.0, f64::max);
         for line in &lines {
-            let size = line.values.iter().map(modulus).fold(0.0, f64::max);
+            // Graphs that vanish are measured by the largest line and not by rounding.
+            let size = size(line).max(1e-12 * largest);
             let error = worst(line);
             if !(error <= options.accuracy * size) {
                 return Err(Error::Accuracy(format!(
