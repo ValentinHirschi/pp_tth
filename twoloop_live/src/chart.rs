@@ -26,9 +26,12 @@ use std::sync::Arc;
 use std::time::Instant;
 
 /// Highest powers of eps of the fit that is given and of those that test it. The values of
-/// eps come in pairs of both signs, so even and odd orders do not see each other: 9 tests the
-/// odd ones only, 10 the even ones too.
-const HIGHEST: [i32; 3] = [8, 9, 10];
+/// eps come in pairs of both signs, so even and odd orders do not see each other: one order
+/// less or more tests the one kind only, two orders the other one too. Charts with a closed
+/// top loop have 8 values of eps and not 16; there the given fit goes through all points.
+fn highest(count: usize) -> [i32; 3] {
+    if count < 14 { [3, 2, 1] } else { [8, 9, 10] }
+}
 
 /// The two production channels.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
@@ -152,6 +155,8 @@ pub struct Chart {
     coefficients: Box<dyn CoefficientSource>,
     transport: Transport,
     fits: [Fit; 3],
+    /// Size of the orders in eps that no fit has over those that the tests leave out.
+    missing: f64,
 }
 
 impl Chart {
@@ -175,10 +180,16 @@ impl Chart {
         let numerators = description.numerators.iter().map(|n| Numerator::from_bytes(&file(n)?));
         let numerators = numerators.collect::<Result<Vec<_>>>()?;
         let eps = description.eps.iter().map(|e| fraction(e)).collect::<Result<Vec<_>>>()?;
+        let highest = highest(eps.len());
+        // With 8 values the given fit has no order to spare, so its tests leave out two orders
+        // that it has. The first missing ones are smaller by eps^2; 10^4 allows for growing
+        // coefficients. Products of one-loop integrals known to 30 digits show 10 and less.
+        let largest = eps.iter().map(|e| e.to_f64().abs()).fold(0.0, f64::max);
+        let missing = if eps.len() < 14 { (1e4 * largest * largest).min(1.0) } else { 1.0 };
         let fits = [
-            Fit::new(&eps, HIGHEST[0], WORKING_BITS)?,
-            Fit::new(&eps, HIGHEST[1], WORKING_BITS)?,
-            Fit::new(&eps, HIGHEST[2], WORKING_BITS)?,
+            Fit::new(&eps, highest[0], WORKING_BITS)?,
+            Fit::new(&eps, highest[1], WORKING_BITS)?,
+            Fit::new(&eps, highest[2], WORKING_BITS)?,
         ];
         let sizes = description.transport_functions.len() == description.masters.len()
             && description.lines.iter().flat_map(|l| &l.terms).all(|t| t.0 < numerators.len());
@@ -193,7 +204,7 @@ impl Chart {
             masters: description.masters.clone(),
         };
         let transport = Transport { record: transport, functions: description.transport_functions.clone() };
-        Ok(Self { description, folder, eps, coefficients: Box::new(recorded), transport, fits })
+        Ok(Self { description, folder, eps, coefficients: Box::new(recorded), transport, fits, missing })
     }
 
     /// Takes another source of the coefficients, a compiled one for example.
@@ -355,6 +366,7 @@ impl Chart {
                 let carried = self.fits.iter().map(|fit| fit.errors(&errors)).collect::<Vec<_>>();
                 let errors = (0..ORDERS).map(|k| {
                     let cut = tests.iter().map(|test| distance(&given[k], &test[k])).fold(0.0, f64::max);
+                    let cut = cut * self.missing;
                     carried.iter().map(|e| e[k]).fold(0.0, f64::max) + cut
                 });
                 Ok(Line {

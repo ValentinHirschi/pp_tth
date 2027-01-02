@@ -12,6 +12,9 @@ Every contribution goes the same way: **event → charts → coefficients → in
 | Laurent series | `Fit::new(eps, highest, bits)`, `eps^-4 … eps^0` from 16 values of eps | `laurent.rs` |
 | all charts of an event | `calculator::evaluate(&charts, …)`, `TransportCache`: charts with the same equations, node, placement, eps and digits share one transport, across both channels | `calculator.rs` |
 | line, sum | `Line`, `LineName`, `sum::sum_by(evaluations, key) -> Series`, `sum::by_part` (channel, interference or square, n_h, n_l, power of N) | `chart.rs`, `sum.rs` |
+| products and insertions | `loops::Factors::load(&folders)`, `.evaluate(&event, threads, accuracy, &context) -> Evaluation`: the same lines as a chart, no node, no transport; crate `factor_live` | `loops.rs` |
+| parts of other crates | `known::known(part, channel, &event, n_light, digits)`: squared one loop, `n_l^2` of both channels, light loop of the quarks; **renormalised** sums, not bare lines | `known.rs` |
+| numerators of quark graphs with closed fermion loops, once | programs `twoloop-graphs`, `twoloop-factor-graphs` | `graphs.rs`, `traces.rs`, `colour.rs` |
 | errors | `Error::{Kinematics, Unsupported, Accuracy, Data, Interrupted, Internal}` | `error.rs` |
 | preparation, once per chart | `record::make(settings, folder)`, program `twoloop-record` | `record.rs`, `equations.rs` |
 
@@ -30,9 +33,18 @@ Every contribution goes the same way: **event → charts → coefficients → in
 ## A chart folder
 `chart.json` (names, masters, eps, lines, digests), `transport.record.gz`, `reduction.record.gz`, `numerator-*.bin.gz`, `node-EVENT.json.gz`. Every file but `chart.json` is compared with its BLAKE3 digest when it is read. A node of the grid is one event name that all charts have.
 
+## Closed loops
+- Quarks, one closed top loop: 23 charts (T01 to T14 with exchanges) and the package `factors-qq-top`. The charts P01 to P05 hold the same products as that package: take one of the two, never both.
+- Gluons, one light loop: a light quark has the same propagator as a gluon, so these graphs are further numerators of gluon charts; the rest is the package `factors-gg-light`.
+- The equations of the coefficients are written in the momenta of the chart: for a chart with `placement` other than `identity` the columns of `lines` **and** the vectors of the operators in `rows` are exchanged. Unexchanged ones give wrong numbers without an error.
+- Graph numbers of different lists overlap. A line is named by graph, `heavy_loops` and `light_loops` together.
+- Charts with 8 values of eps are accepted; their fit error is calibrated with products known to 30 digits.
+- `twoloop-node` compares the coefficients of a chart with stored integrals, without a transport.
+
 ## Poles close to the way
 RustFlow does not know the zeros of the denominators of a recorded system. `TransportReport::close_poles` says `NotTested`. Without a test the call **refuses**. The test that exists here is `Options::second_start`: the same point from another node; the call refuses if the two results differ by more than three times their errors. `TransportReport::guarded` becomes true as soon as RustFlow itself tests poles *and* growth of errors; then no second node is needed. `Options::unguarded` is for tests of the program only.
 
 ## Changes
 - 0: first version.
 - 0, same day, after a review: fit tested with orders 9 and 10 (values of eps in pairs: 9 tests odd orders only); `LineName` has `kind`, `heavy_loops`, `light_loops`; sums keep them apart; refusal without a guard; `Coefficients::relative_errors`, rounding counted before terms cancel; `Options::accuracy`.
+- 0, same day: products and insertions (`loops.rs`), parts of other crates (`known.rs`), generators for quark graphs with closed loops, 8 values of eps.

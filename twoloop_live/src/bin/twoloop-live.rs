@@ -11,12 +11,17 @@
 use rug::Rational;
 use serde::Deserialize;
 use serde_json::{Value, json};
+use twoloop_live::loops::Factors;
 use twoloop_live::{Chart, Error, Event, Options, Result, RunContext, calculator, sum};
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Request {
+    #[serde(default)]
     charts: Vec<String>,
+    /// Folders of `factor_live`, all of one channel: products and insertions.
+    #[serde(default)]
+    factors: Vec<String>,
     momenta: Option<[[f64; 4]; 5]>,
     invariants: Option<[String; 5]>,
     #[serde(default = "top_mass")]
@@ -80,7 +85,12 @@ fn run() -> Result<Value> {
     let begin = std::time::Instant::now();
     let charts = request.charts.iter().map(Chart::load).collect::<Result<Vec<_>>>()?;
     let load = begin.elapsed().as_secs_f64();
-    let evaluations = calculator::evaluate(&charts, &event, &options, &RunContext::default())?;
+    let context = RunContext::default();
+    let mut evaluations = calculator::evaluate(&charts, &event, &options, &context)?;
+    if !request.factors.is_empty() {
+        let factors = Factors::load(&request.factors)?;
+        evaluations.push(factors.evaluate(&event, options.threads, options.accuracy, &context)?);
+    }
     let charts = evaluations.iter().map(|e| {
         let lines = e.lines.iter().map(|l| {
             json!({"line": l.name, "series": series(&l.values, &l.errors),
