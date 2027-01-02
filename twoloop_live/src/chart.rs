@@ -11,7 +11,7 @@ use crate::coefficients::{CoefficientSource, Coefficients, LANES, Recorded};
 use crate::common::{WORKING_BITS, distance, fraction, modulus, parallel, read, thread_seconds};
 use crate::equations::Index;
 use crate::error::{Error, Result};
-use crate::integrals::{Along, Carry, ChartIntegrals, IntegralSource, Integrals, NodeValues, Transport, TransportReport};
+use crate::integrals::{Along, Carry, ChartIntegrals, IntegralSource, Integrals, NodeValues, Transport, TransportReport, MISSING};
 use crate::kinematics::{Event, Placement};
 use crate::laurent::{Fit, ORDERS};
 use crate::numerators::Numerator;
@@ -490,6 +490,11 @@ impl Chart {
                             }
                         }
                         let size = modulus(&integrals.values[master][lane]);
+                        // An integral that the data do not have stands at a coefficient that
+                        // vanishes. If this one does so within its error, only noise is left of it.
+                        if integrals.errors[master][lane] == MISSING && sum.to_f64().abs() <= rounding {
+                            continue;
+                        }
                         errors[lane] += sum.to_f64().abs() * integrals.errors[master][lane] + rounding * size;
                         values[lane] += Complex::with_val(WORKING_BITS, &integrals.values[master][lane] * &sum);
                     }
