@@ -32,10 +32,20 @@ impl Factors {
     /// One or more folders of a channel. Graphs of all folders share their integrals, so one
     /// call with all of them is cheaper than one call for each.
     pub fn load<P: AsRef<Path>>(folders: &[P]) -> Result<Self> {
-        let mut packages = folders.iter().map(factor_live::Package::load);
-        let first = packages.next().ok_or_else(|| Error::Data("no folder of factor graphs".into()))?;
-        let package = packages.try_fold(first.map_err(Error::Data)?, |sum, next| sum.join(next?));
-        let package = package.map_err(Error::Data)?;
+        Self::join(folders.iter().map(|f| factor_live::Package::load(f).map_err(Error::Data)))
+    }
+
+    /// The same from folders of the data folder.
+    pub(crate) fn of_data(data: &twoloop_data::compared::Data, folders: &[&str]) -> Result<Self> {
+        Self::join(folders.iter().map(|f| {
+            let (index, tables) = (data.read(&format!("{f}/index.json"))?, data.read(&format!("{f}/tables.gz"))?);
+            factor_live::Package::from_files(&index, &tables).map_err(|e| Error::Data(format!("{f}: {e}")))
+        }))
+    }
+
+    fn join(mut packages: impl Iterator<Item = Result<factor_live::Package>>) -> Result<Self> {
+        let first = packages.next().ok_or_else(|| Error::Data("no folder of factor graphs".into()))??;
+        let package = packages.try_fold(first, |sum, next| sum.join(next?).map_err(Error::Data))?;
         Ok(Self { package, second_calculation: false })
     }
 

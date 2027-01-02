@@ -16,6 +16,7 @@
 | `top_mass`, `higgs_mass` | 173.3 and 125 GeV if left out. Nothing else is possible now; other values are refused. |
 | `light_flavours` | 5 if left out. |
 | `data`, `records` | The data of `pp_tth data fetch`, and a folder in which the program may keep what it prepares. |
+| `own_data` | `true`: the data folder holds files of your own. They are not compared with the index of the installation, and the answer says so. Left out: every file is compared before its use, and a changed, missing or unknown one is refused by name. |
 | `save` | A folder for finished transports. The same call after a break takes what is there. Worth it: they are most of the time. |
 | `threads`, `memory` | Threads, and GiB for the jobs that run side by side; a wish by estimate, no hard limit. |
 | `accuracy` | For a whole channel: error over size of `value` in `results`, 1e-5 if left out. Charts that spoil it are calculated once more with more digits. Near a zero of `value` its own size is no measure; then a tenth of `accuracy` of the largest of `F0`, `n_l F1`, `n_l^2 F2` is enough. For parts: of the largest order of their sum, 1e-6 if left out. |
@@ -30,7 +31,7 @@ The remaining words are for tests and stand in `src/bin/twoloop-live.rs`. An unk
 |---|---|
 | 0 | The answer stands on standard output, and nothing that was asked for is missed. |
 | 4 | There is an answer, but read `not_met` first: what it names cannot be used as it is. The same words stand on standard error. |
-| 3 | No answer. Standard error says why: no such event, a region without data, damaged data. |
+| 3 | No answer. Standard error says why: no such event, a region without data, damaged or changed data. |
 
 ## The answer
 Look at these five, in this order:
@@ -52,6 +53,12 @@ For each whole channel: `channel`, `light_flavours`, `value`, `error`, `by_light
 - **without the square of one loop**, which is the other part of the same order, and without real radiation and parton densities. `value` is not a cross section.
 
 `error` is an estimate and absolute: errors of all lines added without regard to signs. It is often far too large, seldom too small.
+
+### `version`
+What to quote with the number, so that it can be found again:
+- `program`: `name`, `version`, `commit` (`null` if it was built without git) and `changed` (`true`: built from sources that differ from the commit);
+- `data`: `compared` and a `statement` in words (`false`: "data not compared with the index"); `release`, the name of the release if all installed parts belong to it, else `null`; `sha256`, one digest for all data together; `parts`, each with the digest of its index and `official` (`true`: this program knows the part). With `own_data` only the first two say something;
+- `stored_points`: name and BLAKE3 digest of every stored event that the calculation started from.
 
 ### The rest, for a closer look
 | word | meaning |

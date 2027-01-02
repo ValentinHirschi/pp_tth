@@ -14,7 +14,8 @@
 //! usual place.
 //!
 //! `"invariants": ["12", "-147/50", ...]` in units of the top mass squared can stand in
-//! place of the momenta. What each word of the answer means stands in `FORMAT-ANSWER.md`. The answer is JSON; a refusal is a line on standard error and exit
+//! place of the momenta. Every file of the data folder is compared with the index of the
+//! installation before its use; `"own_data": true` is for folders with own files. What each word of the answer means stands in `FORMAT-ANSWER.md`. The answer is JSON; a refusal is a line on standard error and exit
 //! code 3. If a channel misses the accuracy or the poles are wrong, the answer comes with exit code 4,
 //! and `"not_met"` says what cannot be used.
 use rug::Rational;
@@ -23,7 +24,8 @@ use serde_json::{Value, json};
 use twoloop_live::known::{Known, known};
 use twoloop_live::loops::Factors;
 use twoloop_live::stored::Library;
-use twoloop_live::{Channel, Chart, Error, Event, Options, Result, RunContext, calculator, finite, parts, poles, sum};
+use twoloop_data::compared::Version;
+use twoloop_live::{Channel, Chart, Error, Event, Options, Result, RunContext, calculator, finite, parts, poles, sum, version};
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -32,6 +34,10 @@ struct Request {
     charts: Vec<String>,
     data: Option<String>,
     records: Option<String>,
+    /// The data folder holds files of the user: they are not compared with the index of the
+    /// installation, and the answer says so.
+    #[serde(default)]
+    own_data: bool,
     /// GiB, for the jobs side by side.
     memory: Option<u64>,
     /// A folder for finished transports: a repeated call takes what is there.
@@ -145,6 +151,22 @@ struct Asked {
     whole: Vec<Channel>,
     /// Charts of the same channels that were not asked for.
     left_out: Vec<String>,
+    /// `None`: no data folder was used.
+    data: Option<Version>,
+    /// Names and digests of the stored points.
+    nodes: Vec<(String, String)>,
+}
+
+/// What the answer says about the data.
+fn about_data(asked: Option<Version>, request: &Request) -> Value {
+    let Some(mut version) = asked else {
+        return json!({"compared": false, "statement": "data not compared with the index: folders of the request, no data folder"});
+    };
+    if version.compared && !request.factors.is_empty() {
+        version.compared = false;
+        version.statement = "data not compared with the index: \"factors\" are folders of the request";
+    }
+    json!(version)
 }
 
 fn asked(request: &Request) -> Result<Asked> {
@@ -155,7 +177,7 @@ fn asked(request: &Request) -> Result<Asked> {
         return Ok(Asked { charts: request.charts.iter().map(Chart::load).collect::<Result<_>>()?, ..Default::default() });
     };
     let place = twoloop_data::place::directory(request.data.as_ref().map(|d| d.as_ref()))?;
-    let mut library = Library::open(&place, records.as_ref())?;
+    let mut library = if request.own_data { Library::open_own(&place, records.as_ref())? } else { Library::open(&place, records.as_ref())? };
     if let Some(set) = request.one_set {
         library.one_set(set == OneSet::Larger)?;
     }
@@ -211,6 +233,8 @@ fn asked(request: &Request) -> Result<Asked> {
     });
     let charts = made.into_iter().map(|c| c.into_inner().unwrap_or_else(|| Err(Error::Internal("a chart was not read".into())))).collect::<Result<_>>()?;
     Ok(Asked {
+        data: Some(library.version().clone()),
+        nodes: library.node_digests().map(|(name, digest)| (name.to_owned(), digest)).collect(),
         left_out: left_out.map(|(channel, name)| format!("{channel}/{name}")).collect(),
         charts,
         products: whole.iter().map(|c| library.factors(*c)).collect::<Result<_>>()?,
@@ -248,10 +272,12 @@ fn run() -> Result<Value> {
         save: request.save.as_ref().map(Into::into),
     };
     let begin = std::time::Instant::now();
-    let Asked { charts, products, whole, left_out } = asked(&request)?;
+    let Asked { charts, products, whole, left_out, data, nodes } = asked(&request)?;
+    let data = about_data(data, &request);
     let load = begin.elapsed().as_secs_f64();
     if request.plan {
-        return Ok(json!({"load_seconds": load, "jobs": calculator::plan(&charts, &event, &options)?}));
+        let version = json!({"program": version::program(), "data": data});
+        return Ok(json!({"version": version, "load_seconds": load, "jobs": calculator::plan(&charts, &event, &options)?}));
     }
     // A stored point or an integral that is missing is found here and not after the other work.
     calculator::plan(&charts, &event, &options)?;
@@ -398,7 +424,10 @@ fn run() -> Result<Value> {
         n => format!("UNGUARDED: {n} of {} charts came over ways that were not tested for poles close by", evaluations.len()),
     };
     let (cpu, peak) = used();
+    let starts = evaluations.iter().flat_map(|e| &e.transports).map(|t| t.start.as_str()).collect::<std::collections::BTreeSet<_>>();
+    let starts = starts.into_iter().map(|s| json!({"name": s, "blake3": nodes.iter().find(|n| n.0 == s).map(|n| &n.1)})).collect::<Vec<_>>();
     Ok(json!({
+        "version": {"program": version::program(), "data": data, "stored_points": starts},
         "guarded": unguarded == 0, "way": way,
         "results": results,
         "not_met": not_met, "weak_parts": weak,
@@ -417,6 +446,10 @@ fn main() {
             println!("{answer:#}");
             if answer["guarded"] == json!(false) {
                 eprintln!("twoloop-live: {}", answer["way"].as_str().unwrap_or_default());
+            }
+            let data = &answer["version"]["data"];
+            if data["compared"] == json!(false) {
+                eprintln!("twoloop-live: {}", data["statement"].as_str().unwrap_or_default());
             }
             let not_met = answer["not_met"].as_array().map_or(&[][..], |v| v);
             for miss in not_met {

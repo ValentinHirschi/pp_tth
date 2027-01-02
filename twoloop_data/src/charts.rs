@@ -1,11 +1,11 @@
 //! `charts/PART.json`: the charts of a part, their numerators and lines, and where their
 //! integrals stand.
-use crate::error::{Result, at, data};
+use crate::compared::Data;
+use crate::error::{Result, data};
 use crate::place;
 use crate::system::Index;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
-use std::path::Path;
 
 pub const FORMAT: &str = "pp_tth-charts-1";
 
@@ -124,14 +124,14 @@ pub struct Reductions {
 
 impl Reductions {
     /// `None` if this part is not installed.
-    pub fn open(directory: &Path, channel: &str) -> Result<Option<Self>> {
-        let path = directory.join("reductions").join(format!("{channel}.json"));
-        if !path.exists() {
+    pub fn open(folder: &Data, channel: &str) -> Result<Option<Self>> {
+        let path = format!("reductions/{channel}.json");
+        if !folder.has(&path) {
             return Ok(None);
         }
-        let list: Self = serde_json::from_slice(&place::read(&path)?).map_err(|e| data(format!("{}: {e}", path.display())))?;
+        let list: Self = serde_json::from_slice(&folder.read(&path)?).map_err(|e| data(format!("{path}: {e}")))?;
         if list.format != REDUCTIONS {
-            return Err(data(format!("{}: unknown format {:?}", path.display(), list.format)));
+            return Err(data(format!("{path}: unknown format {:?}", list.format)));
         }
         list.charts.values().try_for_each(|r| place::inside(&r.record))?;
         Ok(Some(list))
@@ -149,26 +149,22 @@ pub struct Charts {
 
 impl Charts {
     /// The charts of all installed parts together.
-    pub fn open(directory: &Path) -> Result<Self> {
-        let folder = directory.join("charts");
-        let list = std::fs::read_dir(&folder).map_err(at(&folder))?;
-        let mut files: Vec<_> = list.flatten().map(|f| f.path()).filter(|p| p.to_string_lossy().ends_with(".json.zst")).collect();
-        files.sort();
+    pub fn open(folder: &Data) -> Result<Self> {
         let mut all: Option<Self> = None;
-        for path in files {
-            let part = Self::from_bytes(&place::read(&path)?)?;
+        for path in folder.list("charts", ".json.zst")? {
+            let part = Self::from_bytes(&folder.read(&path)?)?;
             let Some(sum) = &mut all else {
                 all = Some(part);
                 continue;
             };
             let same_eps = part.eps.iter().all(|(n, e)| sum.eps.get(n).is_none_or(|f| f == e));
             if part.mh2_over_mt2 != sum.mh2_over_mt2 || !same_eps {
-                return Err(data(format!("{}: made for other masses or values of eps", path.display())));
+                return Err(data(format!("{path}: made for other masses or values of eps")));
             }
             sum.eps.extend(part.eps);
             sum.charts.extend(part.charts);
         }
-        all.ok_or_else(|| data(format!("{}: no list of charts", folder.display())))
+        all.ok_or_else(|| data(format!("{}: no list of charts", folder.directory().display())))
     }
 
     pub fn from_bytes(bytes: &[u8]) -> Result<Self> {

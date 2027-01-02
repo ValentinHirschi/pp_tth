@@ -80,9 +80,15 @@ impl Package {
             let path = folder.as_ref().join(name);
             std::fs::read(&path).map_err(|e| format!("{}: {e}", path.display()))
         };
-        let index: Index = serde_json::from_slice(&read("index.json")?).map_err(|e| format!("index.json: {e}"))?;
+        Self::from_files(&read("index.json")?, &read("tables.gz")?)
+    }
+
+    /// From the content of `index.json` and `tables.gz`.
+    pub fn from_files(index: &[u8], tables: &[u8]) -> Result<Self, String> {
+        let packed = tables;
+        let index: Index = serde_json::from_slice(index).map_err(|e| format!("index.json: {e}"))?;
         let mut tables = vec![];
-        flate2::read::GzDecoder::new(&read("tables.gz")?[..])
+        flate2::read::GzDecoder::new(packed)
             .read_to_end(&mut tables)
             .map_err(|e| format!("tables.gz: {e}"))?;
         let package = Self { index, tables };

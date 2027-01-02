@@ -113,7 +113,7 @@ fn part(work: &Folder, name: &str, seed: u64) -> Part {
 }
 
 fn release(parts: &[&Part]) -> Release {
-    Release { format: RELEASE_FORMAT.into(), url: String::new(), parts: parts.iter().map(|p| (*p).clone()).collect() }
+    Release { format: RELEASE_FORMAT.into(), version: "test".into(), url: String::new(), parts: parts.iter().map(|p| (*p).clone()).collect() }
 }
 
 fn quiet(_: String) {}
@@ -153,7 +153,8 @@ fn a_cut_download_goes_on() {
     let done = install::fetch(&data, &r, &[&p], Some(&server.url), &quiet).unwrap();
     assert_eq!((done[0].action, done[0].official, done[0].files), ("installed", true, 2));
     assert_eq!(*server.seen.lock().unwrap(), [None, Some(100_000), Some(150_000)]);
-    assert_eq!(files(&data).len(), 3);
+    // Two files of the part, its index and the digest of the index.
+    assert_eq!(files(&data).len(), 4);
     assert_eq!(install::verify(&data, true).unwrap(), (2, vec![]));
     assert_eq!(zstd::decode_all(&std::fs::read(data.join("systems/one.system.zst")).unwrap()[..]).unwrap(), noise(1, 300_000));
     // Nothing is downloaded twice.
@@ -206,7 +207,7 @@ fn a_new_form_of_a_part_replaces_the_old_one() {
     install::fetch(&data, &both, &both.select(Some("gg")), Some(&server.url), &quiet).unwrap();
     assert!(both.select(Some("qqbar")).is_empty());
     let there = files(&data);
-    let wanted = ["index/one.json", "index/two.json", "nodes/grown/mine.node", "numerators/gg/one/5.bin.zst", "numerators/gg/two/6.bin.zst", "systems/one.system.zst", "systems/two.system.zst"];
+    let wanted = ["index/one.json", "index/one.sha256", "index/two.json", "index/two.sha256", "nodes/grown/mine.node", "numerators/gg/one/5.bin.zst", "numerators/gg/two/6.bin.zst", "systems/one.system.zst", "systems/two.system.zst"];
     assert_eq!(there, wanted);
     let status = install::status(&data, &both).unwrap();
     assert!(status.parts.iter().all(|p| p.state == "official"));

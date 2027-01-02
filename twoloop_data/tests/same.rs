@@ -139,7 +139,7 @@ fn the_index_of_the_release_again() {
     let mut nodes: Vec<PathBuf> = std::fs::read_dir(nodes).unwrap().map(|f| f.unwrap().path()).filter(|p| p.extension().is_some_and(|e| e == "node")).collect();
     nodes.sort();
     let nodes: Vec<Node> = nodes.iter().map(|p| Node::open(p).unwrap()).collect();
-    let ways: Vec<Way> = Charts::open(&data).unwrap().charts.into_iter().flat_map(|c| c.ways).collect();
+    let ways: Vec<Way> = Charts::open(&twoloop_data::compared::Data::own(&data)).unwrap().charts.into_iter().flat_map(|c| c.ways).collect();
     let read = |name: &str| System::from_bytes(&place::read(&data.join(format!("systems/{name}.system.zst"))).unwrap()).unwrap();
     let systems: HashMap<String, System> = ways.iter().map(|w| (w.system.clone(), read(&w.system))).collect();
     let (index, found) = same::index(&ways, &systems, &nodes).unwrap();

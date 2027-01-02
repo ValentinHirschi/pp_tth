@@ -37,6 +37,7 @@ pub mod schedule;
 pub mod stored;
 pub mod sum;
 pub mod traces;
+pub mod version;
 mod wide;
 
 pub use chart::{Channel, Chart, Evaluation, Line, LineName, Options};
