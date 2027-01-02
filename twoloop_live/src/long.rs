@@ -55,8 +55,9 @@ fn subtract(row: &mut [Float], done: &[Float], slot: u32, slots: &[u32], lanes: 
         if c.is_zero() {
             continue;
         }
-        for (v, s) in done[lane..].iter().step_by(lanes).zip(slots) {
-            row[*s as usize * lanes + lane] -= &c * v;
+        // A row can have nothing beside its pivot.
+        for (k, s) in slots.iter().enumerate() {
+            row[*s as usize * lanes + lane] -= &c * &done[k * lanes + lane];
         }
     }
 }
@@ -122,5 +123,30 @@ impl Sheet for Long {
     fn results(&mut self, word: usize, columns: &[u32], slots: &[u32]) {
         let all = columns.iter().zip(slots).map(|(c, s)| (*c, self.words[word][self.place(*s)].to_vec())).collect();
         self.out.push(all);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// At a symmetrical event all numbers of a row beside its pivot can cancel exactly.
+    #[test]
+    fn a_row_with_nothing_beside_its_pivot_can_be_subtracted() {
+        let number = |x: f64| Float::with_val(200, x);
+        let mut sheet = Long::of(200, 2, [3.0, 5.0, 2.0, 7.0].map(number).into(), vec![[1.0, 2.0, 4.0, 8.0].map(number).into()]);
+        // Two rows with one column each: 3 x = 0 in the first lane and 5 x = 0 in the second, then 2 x + 3 y and 7 x + 5 y.
+        sheet.begin();
+        sheet.terms(&[0], &[(0, 0)], 1);
+        sheet.finish(0, &[]);
+        sheet.begin();
+        sheet.terms(&[0, 1], &[(0, 1), (1, 0)], 2);
+        sheet.subtract(0, 0, &[], 2);
+        sheet.finish(1, &[0]);
+        assert_eq!(sheet.done[1], [2.0, 7.0].map(number).iter().zip([3.0, 5.0]).map(|(x, y)| Float::with_val(200, x * number(y).recip())).collect::<Vec<_>>());
+        sheet.word(0, &[0, 1], 2);
+        sheet.subtract_from_word(0, 0, 0, &[], 2);
+        sheet.results(0, &[7, 9], &[0, 1]);
+        assert_eq!(sheet.out, [vec![(7, [1.0, 2.0].map(number).into()), (9, [4.0, 8.0].map(number).into())]]);
     }
 }

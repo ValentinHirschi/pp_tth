@@ -500,8 +500,8 @@ impl StoredIntegrals {
         let from = place(&first)?;
         if !grid::is_choice(name) {
             let second = self.start(name, way, eps, target, digits)?;
-            // One event can be stored under two names.
-            if second.0 != first.0 && place(&second)? != from {
+            // One event can be stored under two names, or two almost at the same place.
+            if second.0 != first.0 && !self.shared.limits(&way.system)?.alike(&from, &place(&second)?) {
                 return Ok(second);
             }
         }

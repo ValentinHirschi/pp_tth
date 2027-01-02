@@ -757,6 +757,11 @@ impl Sweep<'_> {
                 } else if k == NONE {
                     own = Some((c, slot));
                 } else {
+                    // Its values are gone after the last step the record knows: an empty row
+                    // would be a wrong number without a word.
+                    if self.last.get(k as usize).is_some_and(|last| *last < r as u32) {
+                        return Err(format!("row {r} needs row {k}, which the record does not need any more").into());
+                    }
                     slots.clear();
                     slots.extend(entries[k as usize].iter().map(|&c| slot_of(c, &mut live)));
                     // The slots so far: one more than the largest.
@@ -1063,7 +1068,7 @@ impl Record {
             let part = |i: usize| self.reduce::<T, G>(point, words, parts[i], i == 0, stop);
             let others: Vec<_> = (1..parts.len()).map(|i| scope.spawn(move || part(i))).collect();
             let mut all = vec![part(0)];
-            all.extend(others.into_iter().map(|t| t.join().expect("no panic")));
+            all.extend(others.into_iter().map(|t| crate::common::joined(t.join())));
             all.into_iter().collect::<Res<Vec<_>>>()
         })?;
         let mut guard = None;
@@ -1518,7 +1523,7 @@ mod tests {
         }
         a.pop().expect("the word")[..COLUMNS - ROWS].to_vec()
     }
-    fn eliminate(a: &[Vec<Rational>], sheet: &mut dyn Sheet) {
+    fn eliminate(a: &[Vec<Rational>], last: &[u32], sheet: &mut dyn Sheet) -> Result<(), Fault> {
         let layout = Layout {
             keys: vec![0; COLUMNS],
             columns: Default::default(),
@@ -1528,8 +1533,8 @@ mod tests {
         };
         assert_eq!(a.len(), ROWS + 1);
         let words = [(0..COLUMNS as u32).collect()];
-        let sweep = Sweep { layout: &layout, zeros: &[], last: &[], words: &words, record: false, most: u64::MAX };
-        sweep.run(&mut [Box::new(sheet)], &|| false).expect("no pivot vanishes");
+        let sweep = Sweep { layout: &layout, zeros: &[], last, words: &words, record: false, most: u64::MAX };
+        sweep.run(&mut [Box::new(sheet)], &|| false).map(|_| ())
     }
     /// Largest error relative to the largest number.
     fn worst(exact: &[Rational], found: impl Fn(usize) -> Float) -> f64 {
@@ -1542,7 +1547,7 @@ mod tests {
         let two = |x: &Rational, f: i32| [Float::with_val(bits, x), Float::with_val(bits, Rational::from(x * f))];
         let table = a[..ROWS].iter().flatten().flat_map(|x| two(x, 3)).collect();
         let mut sheet = Long::of(bits, 2, table, vec![a[ROWS].iter().flat_map(|x| two(x, 1)).collect()]);
-        eliminate(a, &mut sheet);
+        eliminate(a, &[], &mut sheet).expect("no pivot vanishes");
         let exact = exact(a.to_vec());
         let out = &sheet.out[0];
         assert!(out.iter().enumerate().all(|(k, x)| x.0 == k as u32) && out.len() == exact.len());
@@ -1558,10 +1563,24 @@ mod tests {
             out: vec![],
             wide: vectors(),
         };
-        eliminate(a, &mut sheet);
+        eliminate(a, &[], &mut sheet).expect("no pivot vanishes");
         worst(&exact(a.to_vec()), |k| sheet.out[0][k].1.float(0))
     }
 
+    #[test]
+    fn a_row_needed_after_its_last_use_is_an_error() {
+        let a = rows(&Rational::from((3, 7)));
+        let sheet = || {
+            let table = a[..ROWS].iter().flatten().map(|x| Float::with_val(512, x)).collect();
+            Long::of(512, 1, table, vec![a[ROWS].iter().map(|x| Float::with_val(512, x)).collect()])
+        };
+        // Every row needs all rows before it.
+        let mut last = [ROWS as u32 - 1; ROWS];
+        assert!(eliminate(&a, &last, &mut sheet()).is_ok());
+        last[1] = 2;
+        let fault = eliminate(&a, &last, &mut sheet()).expect_err("row 3 needs row 1");
+        assert!(matches!(fault, Fault::Data(t) if t.contains("row 3 needs row 1")));
+    }
     #[test]
     fn long_numbers_reach_what_five_doubles_do_not() {
         let easy = rows(&Rational::from((3, 7)));

@@ -136,11 +136,14 @@ impl Library {
                 continue;
             }
             results.sort_by(|a, b| worst(&a.3).total_cmp(&worst(&b.3)));
-            let (_, source, _, best) = &results[0];
-            let second = results[1..].iter().find(|(_, node, _, other)| node.head.invariants != source.head.invariants && (best.report.steps < 2 || other.report.steps < 2));
-            // Agreement tests the last ways only; each start must be good by itself.
+            let (_, source, entry, best) = &results[0];
+            let (limits, from) = (shared.limits(&system)?, standing_at(source, entry)?);
+            let apart_from = |node, entry| standing_at(node, entry).is_ok_and(|x| !limits.alike(&from, &x));
+            let second = results[1..].iter().find(|(_, node, entry, other)| node.head.name != source.head.name && apart_from(node, entry) && (best.report.steps < 2 || other.report.steps < 2));
+            // Agreement confirms only what rests on own flows at two different points.
             let agreed = second.is_some_and(|(.., other)| agree(best, other));
-            let good = best.report.guarded || (agreed && best.report.start_guarded && second.is_some_and(|s| s.3.report.start_guarded));
+            let two_origins = agreed && second.is_some_and(|s| best.report.two_origins(&s.3.report));
+            let good = best.report.guarded || two_origins;
             if second.is_some() && !agreed || !good && !rule.untested {
                 growth.untested += 1;
                 continue;
@@ -148,12 +151,11 @@ impl Library {
             let (word, crossed) = match second {
                 Some((_, other, ..)) if agreed && !best.report.way.is_good() => {
                     let reason = format!("the same values from {}", other.head.name);
-                    (Word::Regular, vec![Crossed { place: 0.5, surface: "not looked for".into(), difference: apart(best, &second.expect("just found").3), reason }])
+                    (if two_origins { Word::Regular } else { best.report.way.min(Word::Converged) }, vec![Crossed { place: 0.5, surface: "not looked for".into(), difference: apart(best, &second.expect("just found").3), reason }])
                 }
                 _ => (best.report.way, vec![]),
             };
             // What the nearest of the starts would cost again.
-            let limits = shared.limits(&system)?;
             let samples = results.iter().filter_map(|(key, node, entry, _)| limits.samples(&standing_at(node, entry).ok()?, &key.target, key.digits));
             let samples = samples.min().unwrap_or(usize::MAX);
             let (key, source, entry, best) = &results[0];

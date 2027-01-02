@@ -8,7 +8,7 @@
 //! 4. [`Fit`]: the Laurent series in eps of the sum of products, from 16 values of eps.
 use crate::calculator::{TransportCache, TransportKey, Watching};
 use crate::coefficients::{CoefficientSource, Coefficients, LANES, Recorded};
-use crate::common::{WORKING_BITS, distance, fraction, modulus, parallel, read, thread_seconds};
+use crate::common::{WORKING_BITS, distance, fraction, joined, modulus, parallel, read, thread_seconds};
 use crate::equations::Index;
 use crate::error::{Error, Result};
 use crate::grid::{self, NEAREST, NEXT_NEAREST};
@@ -382,8 +382,8 @@ impl Chart {
         let keys = self.transports(event, options, context, cache)?;
         // With the choices that can turn a number into a refusal.
         let choice = (&options.second_start, options.unguarded, options.require_guarded);
-        // Version 4 could take one transport for two that agree.
-        let version = if options.second_start.is_some() { 5 } else { 4 };
+        // Versions 4 and 5 could call ways good that two starts had not tested.
+        let version = if options.second_start.is_some() { 6 } else { 4 };
         Ok(Some(format!("chart {version} {} {:?} {} {choice:?} {keys:?}", blake3::hash(&description).to_hex(), event.invariants, event.top_mass)))
     }
 
@@ -464,7 +464,7 @@ impl Chart {
                 let carried = parallel(at_once, starts.len(), |i| {
                     self.carried(&Carry { event, node: &starts[i], beside: beside(&starts, i), digits: options.integral_digits, check: options.check, threads: each, context, cache })
                 });
-                let coefficients = coefficients.join().expect("no panic")?;
+                let coefficients = joined(coefficients.join())?;
                 Ok::<_, Error>((coefficients, carried.into_iter().collect::<Result<Vec<_>>>()?))
             })?
         };

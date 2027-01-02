@@ -224,7 +224,7 @@ fn a_run_leaves_a_node_that_the_next_run_starts_from() {
     // The new point knows its last way, and that nothing is known before it.
     for report in &again.transports {
         let words = report.start_ways.iter().map(|w| w.word.to_string()).collect::<Vec<_>>();
-        assert!(!report.guarded && words[0] == "regular by a second way" && words[1..].contains(&"not tested".into()), "{words:?}");
+        assert!(!report.guarded && words[0] == "converged" && words[1..].contains(&"not tested".into()), "{words:?}");
     }
     println!("the node itself: apart {:.1e}", compare(&first, &again));
     let near = event(["149/10", "-33/10", "-257/50", "-51/10", "-39/10"]);
@@ -292,6 +292,19 @@ fn a_strict_request_wants_two_starts_of_different_origin() {
         // At N600 itself nothing is carried.
         assert!(chart.evaluate(&n600(), &strict("N600", None), &context).unwrap().guarded);
     }
+    // N600 was carried from T2. An own flow at T2 says nothing of that way, so their agreement does not either.
+    words(&data, "T2", true);
+    words(&data, "N600", false);
+    let library = self::library(&data);
+    let chart = library.chart(CHARTS[0].0, CHARTS[0].1).unwrap();
+    for (start, second) in [("T2", "N600"), ("N600", "T2")] {
+        let found = chart.evaluate(&new, &options(Some(start), Some(second)), &context).unwrap();
+        let paths = Paths::of([&found]);
+        assert!(!found.guarded && paths.regular_by_second_way == 0 && paths.two_starts_agree == paths.systems, "{paths:?}");
+        let error = chart.evaluate(&new, &strict(start, Some(second)), &context).unwrap_err().to_string();
+        assert!(error.contains("two starts of one origin agree"), "{error}");
+    }
+    words(&data, "T2", false);
     // Both from P500: the two starts agree, and that is not enough.
     words(&data, "N600", false);
     let library = self::library(&data);
@@ -314,8 +327,8 @@ fn as_before(folder: &Path) -> usize {
         let mut text = String::new();
         flate2::read::GzDecoder::new(std::fs::File::open(&file).unwrap()).read_to_string(&mut text).unwrap();
         let mut chart: serde_json::Value = serde_json::from_str(&text[64..]).unwrap();
-        let Some(key) = chart["chart"].as_str().filter(|key| key.starts_with("chart 5 ")) else { continue };
-        let key = key.replacen("chart 5 ", "chart 4 ", 1);
+        let Some(key) = chart["chart"].as_str().filter(|key| key.starts_with("chart 6 ")) else { continue };
+        let key = key.replacen("chart 6 ", "chart 4 ", 1);
         let strict = key.replacen("\"), false, false)", "\"), false, true)", 1);
         assert_ne!(key, strict);
         for key in [key, strict] {

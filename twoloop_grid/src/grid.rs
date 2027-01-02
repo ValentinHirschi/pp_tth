@@ -225,7 +225,12 @@ pub fn second<'a>(starts: &'a [Start], walls: &Walls) -> Option<&'a Start> {
 
 /// The same for a first way from the node `first`, whose block stands at `from` as the system sees it.
 pub fn beside<'a>(starts: &'a [Start], first: &str, from: &[f64; 5], walls: &Walls) -> Option<&'a Start> {
-    starts.iter().find(|s| s.node != first && walls.rate(from, &s.from).is_none_or(|rate| rate < ALIKE))
+    starts.iter().find(|s| s.node != first && !alike(from, &s.from, walls))
+}
+
+/// Two points stand almost at the same place, so ways from them pass the same poles.
+pub fn alike(a: &[f64; 5], b: &[f64; 5], walls: &Walls) -> bool {
+    !walls.rate(a, b).is_none_or(|rate| rate < ALIKE)
 }
 
 /// The integrals that are needed.

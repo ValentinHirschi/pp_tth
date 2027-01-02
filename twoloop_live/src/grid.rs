@@ -50,6 +50,14 @@ impl Limits {
     }
 }
 
+impl Limits {
+    /// Ways from these two points do not test each other, see [`twoloop_grid::alike`].
+    pub fn alike(&self, a: &[Rational; 5], b: &[Rational; 5]) -> bool {
+        let [a, b] = [a, b].map(|x| x.each_ref().map(Rational::to_f64));
+        twoloop_grid::alike(&a, &b, &self.walls)
+    }
+}
+
 type Slot = Arc<OnceLock<Result<Arc<Limits>>>>;
 
 /// The stored events of a library and the thresholds of its systems.

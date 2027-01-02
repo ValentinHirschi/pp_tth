@@ -17,7 +17,7 @@
 //! A line that crosses a threshold is refused before that, by its transport.
 use crate::calculator::{Call, TransportCache};
 use crate::chart::{Chart, Evaluation, Line, Options, Points, beside};
-use crate::common::{WORKING_BITS, distance, modulus, parallel};
+use crate::common::{WORKING_BITS, caught, distance, modulus, parallel};
 use crate::error::{DIGITS, Error, Result};
 use crate::integrals::Along;
 use crate::kinematics::Event;
@@ -185,7 +185,7 @@ impl<'a> Through<'a> {
             context.cancellation.check()?;
             let (chart, node, first) = &lines[i];
             let (events, cache) = (&through.events, &through.cache);
-            chart.along(&Along { events, chord: &chord, node, beside: first.as_deref(), digits: options.integral_digits, check: options.check, threads: threads / at_once, context, cache })
+            caught(|| chart.along(&Along { events, chord: &chord, node, beside: first.as_deref(), digits: options.integral_digits, check: options.check, threads: threads / at_once, context, cache }))
         });
         // Another failure is in the cache and comes back from the charts that need it.
         if carried.iter().any(|x| matches!(x, Err(Error::Interrupted))) { Err(Error::Interrupted) } else { Ok(through) }
@@ -197,7 +197,7 @@ impl<'a> Through<'a> {
         let need = |chart: &&Chart| Need { urgent: false, cost: chart.memory() as f64, memory: chart.memory() };
         let needs: Vec<Need> = charts.iter().flat_map(|c| std::iter::repeat_n(need(c), count)).collect();
         let each = Options { threads: (threads / needs.len().max(1)).max(1), ..self.options.clone() };
-        let one = |job: usize| charts[job / count].evaluate_open(&self.events[places.start + job % count], &each, self.context, &self.cache);
+        let one = |job: usize| caught(|| charts[job / count].evaluate_open(&self.events[places.start + job % count], &each, self.context, &self.cache));
         let found = schedule::run(&needs, threads, self.options.memory, self.context, |job| match one(job) {
             Err(Error::Interrupted) => Err(Error::Interrupted),
             other => Ok(other),

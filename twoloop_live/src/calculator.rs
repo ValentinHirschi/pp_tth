@@ -1,6 +1,6 @@
 //! Many charts at one event.
 use crate::chart::{Channel, Chart, Evaluation, Options, beside};
-use crate::common::parallel;
+use crate::common::{caught, parallel};
 use crate::error::{Error, Result};
 use crate::integrals::{Carry, Integrals};
 use crate::kinematics::Event;
@@ -460,9 +460,9 @@ fn run<C: Borrow<Chart> + Sync>(charts: &[C], call: &Call, options: &Options, re
         let Some((number, node, key)) = transports.get(job) else {
             let chart = charts[job - transports.len()];
             let found = if refusal == Refusal::EndsTheChartAlsoForALine {
-                chart.evaluate_with(event, &each, context, cache)
+                caught(|| chart.evaluate_with(event, &each, context, cache))
             } else {
-                chart.evaluate_open(event, &each, context, cache)
+                caught(|| chart.evaluate_open(event, &each, context, cache))
             };
             if let Ok(found) = &found {
                 keep(job - transports.len(), found);
@@ -477,7 +477,7 @@ fn run<C: Borrow<Chart> + Sync>(charts: &[C], call: &Call, options: &Options, re
         let second = starts.iter().position(|s| s == node).unwrap_or(0);
         let ask = Carry { event, node, beside: beside(&starts, second), digits: options.integral_digits, check: options.check, threads: each.threads, context, cache };
         // The cache keeps a failure for the charts that need this transport.
-        let carried = charts[*number].carry(key, &ask);
+        let carried = caught(|| charts[*number].carry(key, &ask));
         log(job, from, cpu, carried.as_ref().err());
         match carried {
             Err(error) if refusal == Refusal::EndsTheCallUnlessAtAZero && !error.is_at_a_zero() => Err(error),
@@ -488,4 +488,63 @@ fn run<C: Borrow<Chart> + Sync>(charts: &[C], call: &Call, options: &Options, re
     let judged = |i: usize, e: Evaluation| if refusal == Refusal::EndsTheChartAlsoForALine { given[i].borrow().judge(e, options.accuracy) } else { Ok(e) };
     let all = ready.iter_mut().enumerate().map(|(i, r)| r.take().map(|e| judged(i, e)).or_else(|| made.next()));
     all.collect::<Option<Vec<_>>>().ok_or_else(|| Error::Internal("a chart was lost".into()))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::chart::Description;
+    use crate::coefficients::{CoefficientSource, Coefficients};
+    use crate::integrals::{ChartIntegrals, IntegralSource};
+    use rug::Rational;
+
+    /// Coefficients that end in a panic, on a thread of their own if there are several, or are refused.
+    struct Broken(bool);
+
+    impl CoefficientSource for Broken {
+        fn at(&self, _: &Event, _: &[Rational], _: usize, _: &RunContext) -> Result<Coefficients> {
+            if self.0 { panic!("row {} is empty", 7) } else { Err(Error::Accuracy("as it should be".into())) }
+        }
+        fn memory(&self, _: usize) -> u64 {
+            1
+        }
+    }
+
+    struct Nothing;
+
+    impl IntegralSource for Nothing {
+        fn nodes(&self) -> Vec<String> {
+            vec!["N".into()]
+        }
+        fn transports(&self, _: &Carry) -> Result<Vec<TransportKey>> {
+            Ok(vec![])
+        }
+        fn carry(&self, _: &TransportKey, _: &Carry) -> Result<()> {
+            Ok(())
+        }
+        fn at(&self, _: &Carry) -> Result<ChartIntegrals> {
+            Ok(ChartIntegrals { values: vec![], errors: vec![], digits: vec![], reports: vec![] })
+        }
+    }
+
+    #[test]
+    fn a_fault_in_one_chart_refuses_that_chart_alone() {
+        let chart = |name: &str, broken| {
+            let eps: Vec<String> = (1..=4).flat_map(|n| [format!("{n}/701"), format!("-{n}/701")]).collect();
+            let description = Description {
+                name: name.into(), channel: Channel::Quarks, placement: crate::kinematics::Placement::Identity, masters: vec![], transport_functions: vec![],
+                reduction_unknowns: vec![], sectors: vec![], eps, numerators: vec![], lines: vec![], nodes: vec!["N".into()], files: Default::default(),
+            };
+            Chart::from_parts(description, Box::new(Broken(broken)), Box::new(Nothing)).unwrap()
+        };
+        let event = Event::new(["12", "-147/50", "-19/5", "-399/100", "-73/25"].map(|x| x.parse().unwrap()), Rational::from((1733, 10))).unwrap();
+        let charts = [chart("A", false), chart("B", true), chart("C", false)];
+        for threads in [1, 2, 8] {
+            let options = Options { threads, ..Default::default() };
+            let found = evaluate_each(&charts, &event, &options, &RunContext::default()).unwrap();
+            let why: Vec<String> = found.into_iter().map(|f| f.map(|_| ()).unwrap_err().to_string()).collect();
+            assert_eq!([&why[0], &why[2]], ["accuracy: as it should be"; 2], "{why:?}");
+            assert!(why[1].contains("a fault of the program") && why[1].contains("row 7 is empty"), "{why:?}");
+        }
+    }
 }

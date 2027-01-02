@@ -33,6 +33,20 @@ pub(crate) fn fraction(text: &str) -> Result<Rational> {
     text.parse().map_err(|_| Error::Data(format!("{text:?} is not a fraction")))
 }
 
+/// A fault of the program (a panic) in one chart or transport as a refusal, so that it does not end a
+/// call of hours with the results of all others. Standard error has the place in the program.
+pub(crate) fn caught<T>(job: impl FnOnce() -> Result<T>) -> Result<T> {
+    std::panic::catch_unwind(std::panic::AssertUnwindSafe(job)).unwrap_or_else(|why| {
+        let text = why.downcast_ref::<String>().map(String::as_str).or_else(|| why.downcast_ref::<&str>().copied());
+        Err(Error::Internal(format!("a fault of the program, please report it: {}", text.unwrap_or("no message"))))
+    })
+}
+
+/// The result of another thread, or its panic here.
+pub(crate) fn joined<T>(result: std::thread::Result<T>) -> T {
+    result.unwrap_or_else(|why| std::panic::resume_unwind(why))
+}
+
 /// `f(0), ..., f(count - 1)` on up to `threads` threads, in order.
 pub(crate) fn parallel<T: Send>(threads: usize, count: usize, f: impl Fn(usize) -> T + Sync) -> Vec<T> {
     let next = std::sync::atomic::AtomicUsize::new(0);
@@ -51,7 +65,7 @@ pub(crate) fn parallel<T: Send>(threads: usize, count: usize, f: impl Fn(usize) 
         let workers = workers.collect::<Vec<_>>();
         let mut all = work();
         for worker in workers {
-            all.extend(worker.join().expect("a worker does not panic"));
+            all.extend(joined(worker.join()));
         }
         all
     });

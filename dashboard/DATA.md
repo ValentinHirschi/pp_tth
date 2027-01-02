@@ -6,7 +6,7 @@
 
 **Who did the work** The programs, calculations and checks were made by sessions of an AI model, directed by the project owner. A separate check means another session, nearly always of the same model, so both can share its mistakes. “Author”, “auditor”, “agent” and “reader” below mean such sessions, and “independent” means separate work, not another person.
 
-**What works today** gives the public scope of each calculation. The one-loop default includes the finite part. At new momenta, `full_gluon_poles` computes its own one-loop input and returns all four ’t Hooft–Veltman poles. The CDR single pole remains unavailable there. See the [one-loop conventions](../README.md#full-virtual-at-any-event).
+**What works today** gives the public scope of each calculation. The one-loop default includes the finite part. At new momenta, `full_gluon_poles` computes its own one-loop input and returns all four ’t Hooft–Veltman poles. The CDR single pole remains unavailable there. See the [one-loop conventions](../docs/one-event-programs.md#full-virtual-at-any-event).
 
 **Time per new point** shows CPU time on one core from momenta to result. Read the three numbers as the median, the time below which 95% of events fall (95th percentile) and the slowest event. The unit at the end applies to all three. “Both” means one call returns both channels. Fresh starts a process per event. Loaded keeps the library in memory. Fresh includes startup. Loaded excludes one-time setup. Paired rows share an amplitude and channel.
 

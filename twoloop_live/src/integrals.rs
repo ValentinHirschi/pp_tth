@@ -60,7 +60,7 @@ pub enum TwoStarts {
     /// Nothing new about the ways before the two stored points: they begin at the same own flow, or
     /// that is not known.
     Agree,
-    /// The stored values rest on two different own flows, so the agreement tests all ways of both.
+    /// The stored values rest on own flows at two different points, so the agreement tests all ways of both.
     AgreeFromTwoOrigins,
     /// The second way does not test the first: it starts at the same stored event, because no other can
     /// serve, or both end with the same piece across neighbours of the event. All words stay as they were.
@@ -117,15 +117,15 @@ impl TransportReport {
         self.start.split_whitespace().next()
     }
 
-    /// The own flow on which the start values rest, and whether they came from another one and were
-    /// only compared with it.
-    fn origin(&self) -> Option<(&str, bool)> {
+    /// The own flow on which the start values rest: that of their first stored point, or one there with
+    /// which they were compared.
+    fn origin(&self) -> Option<&str> {
         let first = self.start_ways.last().filter(|link| link.from.is_none())?;
-        match first.word {
-            Word::OwnFlow => Some((&first.to, false)),
-            Word::Regular => Some((&first.to, true)),
-            _ => None,
-        }
+        matches!(first.word, Word::OwnFlow | Word::Regular).then_some(&first.to)
+    }
+
+    pub(crate) fn two_origins(&self, other: &Self) -> bool {
+        matches!((self.origin(), other.origin()), (Some(a), Some(b)) if a != b)
     }
 
     /// For the two transports of one system from two stored events whose results agree.
@@ -139,16 +139,13 @@ impl TransportReport {
             (one.two_starts, other.two_starts) = (Some(TwoStarts::NotApart), Some(TwoStarts::NotApart));
             return;
         }
-        // Values that were compared with an own flow rest on that one and on the one they came from.
-        let two_origins = match (one.origin(), other.origin()) {
-            (Some((a, a_two)), Some((b, b_two))) => a != b || a_two || b_two,
-            _ => false,
-        };
-        let good = two_origins || one.start_guarded && other.start_guarded;
+        // A comparison at a common first point says nothing of the ways after it.
+        let two_origins = one.two_origins(other);
+        // Without them a way stays good only if it is good by itself.
         for report in [one, other] {
             report.two_starts = Some(if two_origins { TwoStarts::AgreeFromTwoOrigins } else { TwoStarts::Agree });
-            report.way = report.way.min(if good { Word::Regular } else { Word::Converged });
-            report.guarded = good;
+            report.way = report.way.min(if two_origins { Word::Regular } else { Word::Converged });
+            report.guarded |= two_origins;
         }
     }
 }
@@ -597,12 +594,15 @@ mod tests {
         let same = (Some(TwoStarts::Agree), Word::Converged, false);
         // N600 was compared with an own flow there; Q874 came from it and T2 from P500.
         assert_eq!(pair(from(vec![new.clone()]), from(chain("T2", &old))), two);
-        assert_eq!(pair(from(vec![new.clone()]), from(chain("Q874", &new))), two);
+        // That says nothing of the way from N600 to Q874.
+        assert_eq!(pair(from(vec![new.clone()]), from(chain("Q874", &new))), same);
         assert_eq!(pair(from(chain("M1", &known)), from(chain("T2", &old))), two);
         assert_eq!(pair(from(chain("D05", &old)), from(chain("T2", &old))), same);
         assert_eq!(pair(report(Word::NotTested, vec![]), from(chain("T2", &old))), same);
-        // Two good starts of one origin: the last ways test each other.
-        assert_eq!(pair(from(vec![old.clone()]), from(vec![link(Some("P500"), "M1", Word::Clear), old.clone()])), (Some(TwoStarts::Agree), Word::Regular, true));
+        // Two good starts of one origin: the last ways must be good by themselves.
+        let clear = |name: &str| vec![link(Some("P500"), name, Word::Clear), old.clone()];
+        assert_eq!(pair(from(vec![old.clone()]), from(clear("M1"))), same);
+        assert_eq!(pair(report(Word::Clear, vec![old.clone()]), report(Word::Clear, clear("M1"))), (Some(TwoStarts::Agree), Word::Clear, true));
         // Nothing is said of a way over a threshold, nor of values that are known to be wrong.
         let outside = TransportReport { outside: true, ..report(Word::NotTested, vec![new.clone()]) };
         assert_eq!(pair(outside, from(chain("T2", &old))), (None, Word::NotTested, false));
