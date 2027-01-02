@@ -5,7 +5,7 @@
 ## The request
 ```json
 {"charts": ["qqbar"], "momenta": [[E, px, py, pz], [..], [..], [..], [..]],
- "data": "DATA FOLDER", "records": "FOLDER", "save": "FOLDER", "threads": 7, "memory": 32, "unguarded": true}
+ "data": "DATA FOLDER", "records": "FOLDER", "save": "FOLDER", "threads": 7, "memory": 32}
 ```
 
 | word | meaning |
@@ -19,7 +19,8 @@
 | `save` | A folder for finished transports. The same call after a break takes what is there. Worth it: they are most of the time. |
 | `threads`, `memory` | Threads, and GiB for the jobs that run side by side; a wish by estimate, no hard limit. |
 | `accuracy` | For a whole channel: error over size of `value` in `results`, 1e-5 if left out. Charts that spoil it are calculated once more with more digits where that helps; for more values of eps see `second_set`. Near a zero of `value` its own size is no measure; then a tenth of `accuracy` of the largest of `F0`, `n_l F1`, `n_l^2 F2` is enough. For parts: of the largest order of their sum, 1e-6 if left out. |
-| `unguarded` | `true` is needed at every event that is not stored, until the test for poles close to the way is in the library. With `second_start` a second way takes its place, at about twice the time. |
+| `require_guarded` | `true`: refuse an answer over ways that were not tested for singular points. Left out: the answer comes with a `WARNING`. With `second_start` the last ways test each other, at about twice the time; the ways on which the stored points were made keep their own word. |
+| `unguarded` | For tests: `true` gives an answer also where a way is known to be bad: it crosses a threshold, or a second way gave other values. |
 | `start`, `second_start` | Name of the stored event to start from. Left out: the nearest. |
 | `all_sets` | `true`: all values of eps that the data have, for every chart from the start. For tests; about twice the time. |
 | `second_set` | `"auto"` if left out: every chart starts with one set of eight values of eps, and the charts that keep `value` from its accuracy take all values that the data have. `"never"`: they keep their error. |
@@ -35,12 +36,13 @@ The remaining words are for tests and stand in `src/bin/twoloop-live.rs`. An unk
 | 3 | No answer. Standard error says why: no such event, a region without data, damaged data. |
 
 ## The answer
-Look at these five, in this order:
+Look at these, in this order:
 
 | word | meaning |
 |---|---|
 | `not_met` | A list, empty if all is well. Entries: the number of a whole channel is less accurate than asked; its list of parts has something missing, double or unknown; its poles are wrong. In the second and third case there are no `results` for the channel. |
-| `guarded`, `way` | `false`: the ways from the stored event were not tested for poles close by. Such a pole can spoil digits that the stated error does not know of. The sentence says how many charts. |
+| `WARNING` | Only if `guarded` is `false`, and then the first line of the answer and of standard error: for how many systems of equations the path to this point was not checked for singular points, or crosses a surface where nobody has shown that the values are regular. Such a surface could spoil the values beyond the stated error. |
+| `guarded`, `paths` | `true`: every way was tested and is good, back to points where the integrals were calculated and not carried. `paths` counts the systems by their worst word and lists the pieces that are not good. |
 | `refused`, `left_out` | Charts that gave no result (only with `keep_going`), and charts of the channel that were not asked for. Both empty for a whole channel. |
 | `results` | The number for the user, see below. |
 | `poles` | For each power of `1/eps`, `n_l`, `n_h` and `N`: found, predicted from one loop, difference. `agree` must be `true`. This tests the sum and not `eps^0`. |

@@ -22,6 +22,7 @@ use serde::Deserialize;
 use serde_json::{Value, json};
 use twoloop_live::known::{Known, known};
 use twoloop_live::loops::Factors;
+use twoloop_live::paths::Paths;
 use twoloop_live::stored::Library;
 use twoloop_live::{Channel, Chart, Error, Event, Options, Result, RunContext, calculator, finite, parts, poles, sum};
 
@@ -55,9 +56,12 @@ struct Request {
     integral_digits: Option<u32>,
     start: Option<String>,
     second_start: Option<String>,
-    /// For tests of the program only: no test of poles close to the way.
+    /// For tests: give an answer also over a way that is known to be bad.
     #[serde(default)]
     unguarded: bool,
+    /// Refuse an answer over ways that were not tested for singular points.
+    #[serde(default)]
+    require_guarded: bool,
     /// Compare the poles of the sums with the prediction, and give the finite remainders; only a
     /// complete part can pass.
     #[serde(default)]
@@ -265,6 +269,7 @@ fn run() -> Result<Value> {
         start: request.start.clone(),
         second_start: request.second_start.clone(),
         unguarded: request.unguarded,
+        require_guarded: request.require_guarded,
         check: request.check,
         accuracy: request.accuracy.unwrap_or(Options::default().accuracy),
         integral_digits: request.integral_digits.unwrap_or(Options::default().integral_digits),
@@ -426,11 +431,8 @@ fn run() -> Result<Value> {
         found["near_a_zero"] = json!(near_a_zero);
         results.push(found);
     }
-    let unguarded = evaluations.iter().filter(|e| !e.guarded).count();
-    let way = match unguarded {
-        0 => "every way from a stored event was tested, or there was none".into(),
-        n => format!("UNGUARDED: {n} of {} charts came over ways that were not tested for poles close by", evaluations.len()),
-    };
+    let paths = Paths::of(&evaluations);
+    let way = paths.warning();
     let mut in_full = vec![];
     if request.points {
         for channel in &whole {
@@ -438,8 +440,8 @@ fn run() -> Result<Value> {
         }
     }
     let (cpu, peak) = used();
-    Ok(json!({
-        "guarded": unguarded == 0, "way": way,
+    let mut answer = json!({
+        "guarded": evaluations.iter().all(|e| e.guarded), "paths": paths,
         "results": results,
         "not_met": not_met, "weak_parts": weak,
         "channels_at_n_3_with_5_light_flavours": whole_sums.iter().map(|(c, s)| json!({"channel": c, "series": series(&s.values, &s.errors)})).collect::<Vec<_>>(),
@@ -448,15 +450,20 @@ fn run() -> Result<Value> {
         "meaning": "bare Born projections of single graphs, 2 conj(M0) M2 summed over spins and colours, in GeV^-2; g_s^8 (g_s^4 of the Born square and g_s^4 of two loops) and the Yukawa coupling squared are taken out, the factor (16 pi^2)^-2 of two loops is inside; poles of a part do not cancel",
         "load_seconds": load, "charts": charts, "sums": sums.collect::<Vec<_>>(),
         "renormalised_parts": apart,
-    }))
+    });
+    if let Some(way) = way {
+        // Capitals come first in the answer.
+        answer["WARNING"] = json!(way);
+    }
+    Ok(answer)
 }
 
 fn main() {
     match run() {
         Ok(answer) => {
             println!("{answer:#}");
-            if answer["guarded"] == json!(false) {
-                eprintln!("twoloop-live: {}", answer["way"].as_str().unwrap_or_default());
+            if let Some(warning) = answer["WARNING"].as_str() {
+                eprintln!("twoloop-live: WARNING: {warning}");
             }
             let not_met = answer["not_met"].as_array().map_or(&[][..], |v| v);
             for miss in not_met {

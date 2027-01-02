@@ -477,7 +477,7 @@ impl StoredIntegrals {
             if target == standing_at(node, entry)? {
                 // No transport, so no record of the equations: that would take a second or more.
                 let masters = self.shared.system_file(&way_file(&way.system))?.0.masters;
-                return standing(&stored_values(node, entry, &masters)?);
+                return standing(&self.shared.values(node, entry, &masters)?);
             }
             let system = self.shared.system(&way.system)?;
             let values = self.shared.values(node, entry, &system.family.masters)?;

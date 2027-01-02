@@ -15,6 +15,7 @@ use crate::integrals::{guard, Along, Carry, ChartIntegrals, IntegralSource, Inte
 use crate::kinematics::{Event, Placement};
 use crate::laurent::{Fits, ORDERS};
 use crate::needs;
+use crate::paths;
 use crate::numerators::Numerator;
 use rug::float::Constant;
 use rug::{Complex, Float, Rational};
@@ -25,6 +26,7 @@ use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::Instant;
+use twoloop_data::verdicts::Word;
 
 /// The two production channels.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
@@ -103,9 +105,11 @@ pub struct Options {
     /// point, and refuse the result if the two disagree. The transport cannot see a pole of its
     /// equations between two of its points, so this is the test that the way was harmless.
     pub second_start: Option<String>,
-    /// Give a result although no test of poles close to the way was made. For tests of the
-    /// program only; [`Evaluation::guarded`] says it.
+    /// Give a result also over a way that is known to be bad (`stopped`). For tests only.
     pub unguarded: bool,
+    /// Refuse a result over ways that were not tested for singular points. Without this the
+    /// result is given, and [`Evaluation::guarded`] and [`Paths`](crate::paths::Paths) say it.
+    pub require_guarded: bool,
     /// Errors of the stored integrals carried in full, one solution for every integral, and not
     /// as an estimate. About a quarter more time; for tests and for new stored points.
     pub check: bool,
@@ -123,7 +127,7 @@ pub struct Options {
 
 impl Default for Options {
     fn default() -> Self {
-        Self { integral_digits: 14, threads: 1, start: None, second_start: None, unguarded: false, check: false, accuracy: 1e-6, memory: 32 << 30, save: None, log: false }
+        Self { integral_digits: 14, threads: 1, start: None, second_start: None, unguarded: false, require_guarded: false, check: false, accuracy: 1e-6, memory: 32 << 30, save: None, log: false }
     }
 }
 
@@ -161,7 +165,8 @@ pub struct Evaluation {
     pub channel: Channel,
     pub lines: Vec<Line>,
     pub transports: Vec<TransportReport>,
-    /// The way was tested for poles, by RustFlow or by a second start event.
+    /// Every way was tested for singular points and is good: the last one by RustFlow or by a second
+    /// start event, those before it as the files beside the stored points say.
     pub guarded: bool,
     pub seconds_numerators: f64,
     pub seconds_coefficients: f64,
@@ -419,18 +424,6 @@ impl Chart {
             })?
         };
         context.cancellation.check()?;
-        let open = integrals[0].reports.iter().find(|r| !r.guarded);
-        let guarded = open.is_none() || integrals.len() > 1;
-        if let Some(open) = open
-            && !guarded
-            && !options.unguarded
-        {
-            return Err(Error::Accuracy(format!(
-                "chart {}: poles of the equations close to the way were not tested (poles: {}, growth of errors: {}); \
-                 give a second start event",
-                self.description.name, open.close_poles, open.error_growth
-            )));
-        }
         let mut lines = self.lines(event, &coefficients, &integrals[0])?;
         if let Some(second) = integrals.get(1) {
             for (line, other) in lines.iter_mut().zip(self.lines(event, &coefficients, second)?) {
@@ -454,12 +447,36 @@ impl Chart {
                 line.second_start_difference = Some(difference);
             }
         }
+        let mut transports: Vec<_> = integrals.iter().flat_map(|i| i.reports.iter().cloned()).collect();
+        if integrals.len() > 1 {
+            // Two ways to the event gave the same: that is a test of both. It says nothing of the
+            // ways before the stored points, which can be the same for both.
+            for report in &mut transports {
+                if !report.way.is_good() && report.way != Word::Stopped {
+                    report.way = Word::Regular;
+                    report.guarded = report.start_guarded;
+                }
+            }
+        }
+        let guarded = transports.iter().all(|t| t.guarded);
+        for report in &transports {
+            let word = paths::word(report);
+            let text = || format!("chart {}, system {} from {}: the way to this event", self.description.name, paths::system(report), report.start);
+            if word == Word::Stopped && !options.unguarded {
+                return Err(Error::Accuracy(format!(
+                    "{} is stopped: it crosses a threshold, or another way gave other values (the file `.ways.json` beside the stored point has the surface)", text()
+                )));
+            }
+            if options.require_guarded && !report.guarded {
+                return Err(Error::Accuracy(format!("{} is {word}, and the request wants only ways that are tested for singular points", text())));
+            }
+        }
         Ok(Evaluation {
             guarded,
             chart: self.description.name.clone(),
             channel: self.description.channel,
             lines,
-            transports: integrals.iter().flat_map(|i| i.reports.iter().cloned()).collect(),
+            transports,
             seconds_numerators: coefficients.seconds_numerators,
             seconds_coefficients: coefficients.seconds_reduction,
             seconds_total: begin.elapsed().as_secs_f64(),
