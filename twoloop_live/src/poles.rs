@@ -70,7 +70,7 @@ fn failed(error: twoloop_scheme::Error) -> Error {
 /// infrared poles subtracted at amplitude level, as `twoloop_scheme` describes it. Only powers
 /// of `n_l` and `n_h` that have lines are converted, and only complete sums give a remainder.
 pub fn finite(channel: Channel, event: &Event, evaluations: &[Evaluation]) -> Result<Interference> {
-    let value = |s: &Series, k: usize| Value { re: s.values[k].real().to_f64(), im: s.values[k].imag().to_f64(), error: s.errors[k] };
+    let value = |s: &Series, k: usize| Value { re: s.values[k].real().to_f64(), im: s.values[k].imag().to_f64(), error: s.errors[k] + 4.0 * f64::EPSILON * s.values[k].real().to_f64().hypot(s.values[k].imag().to_f64()) };
     let sums = rows(channel, evaluations)?;
     let bare = sums.iter().map(|(&(n_l, n_h, power_of_n, born_order), s)| {
         (Row { n_l, n_h, power_of_n, born_order }, std::array::from_fn(|k| value(s, k)))
