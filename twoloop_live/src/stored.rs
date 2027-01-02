@@ -14,6 +14,7 @@ use crate::grid::{self, Limits, NEAREST, Starts};
 use crate::integrals::{Along, Carry, ChartIntegrals, IntegralSource, Integrals, MISSING, NodeValues, Transport, TransportReport};
 use crate::kinematics::{Event, Placement, higgs_mass_squared};
 use crate::loops::Factors;
+use crate::needs;
 use crate::numerators::Numerator;
 use crate::replayed::Replayed;
 use crate::rewriting::Rewriting;
@@ -366,7 +367,7 @@ impl Shared {
                 let system = family.system()?;
                 Ok((SystemSource::record(&system.system, &RecordOptions::default())?, system.system.free))
             })?;
-            Ok(Arc::new(WaySystem { family, transport: Transport { record, functions } }))
+            Ok(Arc::new(WaySystem { family, transport: Transport { system: name.into(), record, functions } }))
         };
         slot.get_or_init(make).clone()
     }
@@ -412,9 +413,10 @@ impl StoredIntegrals {
         let (way, set) = (&self.chart.ways[way], &self.chart.eps[set]);
         let eps = &self.shared.eps[set];
         let target = ask.event.placed(way.placement.into());
+        let digits = needs::digits(&way.system, ask.digits);
         let (name, placement) = if grid::is_choice(ask.node) {
             let limits = self.shared.limits(&way.system)?;
-            let start = self.shared.starts.choose(ask.node, &limits, eps, &target, ask.digits)?;
+            let start = self.shared.starts.choose(ask.node, &limits, eps, &target, digits)?;
             (start.node, start.placement)
         } else {
             (ask.node.to_owned(), way.placement)
@@ -433,7 +435,7 @@ impl StoredIntegrals {
             node: entry.blake3.clone(),
             target,
             eps: eps.clone(),
-            digits: ask.digits,
+            digits,
             check: ask.check,
             functions: entry.masters,
         };
@@ -444,7 +446,7 @@ impl StoredIntegrals {
     fn way(&self, set: usize, way: usize, threads: usize, ask: &Carry) -> Result<Arc<Integrals>> {
         let (node, entry, key) = self.key(set, way, ask)?;
         let way = &self.chart.ways[way];
-        let (target, eps) = (key.target.clone(), key.eps.clone());
+        let (target, eps, digits) = (key.target.clone(), key.eps.clone(), key.digits);
         ask.cache.get(key, || {
             ask.context.cancellation.check()?;
             let system = self.shared.system(&way.system)?;
@@ -453,7 +455,7 @@ impl StoredIntegrals {
             if target == standing_at(node, entry)? {
                 return standing(&values);
             }
-            system.transport.carry(&values, &target, &eps, ask.digits, ask.check, threads, ask.context)
+            system.transport.carry(&values, &target, &eps, digits, ask.check, threads, ask.context)
         })
     }
 }
@@ -521,10 +523,10 @@ impl StoredIntegrals {
         let mut single = vec![];
         for (node, entry, key) in &asked {
             // A threshold between: the way to that event will refuse, with its own words.
-            let Some(samples) = limits.samples(&standing_at(node, entry)?, &key.target, line.digits) else { return Ok(0) };
+            let Some(samples) = limits.samples(&standing_at(node, entry)?, &key.target, key.digits) else { return Ok(0) };
             single.push(samples);
         }
-        let Some(across) = limits.samples(&asked[0].2.target, &asked[last].2.target, line.digits) else { return Ok(0) };
+        let Some(across) = limits.samples(&asked[0].2.target, &asked[last].2.target, asked[0].2.digits) else { return Ok(0) };
         let (near, far) = if single[0] <= single[last] { (0, last) } else { (last, 0) };
         let (together, separate) = (single[near] + across, single.iter().sum::<usize>());
         if together >= separate {
@@ -532,6 +534,7 @@ impl StoredIntegrals {
         }
         let (node, entry, first) = &asked[near];
         let mut saved = 0;
+        let digits = first.digits;
         line.cache.get(first.clone(), || {
             line.context.cancellation.check()?;
             let system = self.shared.system(&first.system)?;
@@ -543,7 +546,7 @@ impl StoredIntegrals {
                 let (end, begin) = if single[near] == 0 {
                     (standing(&stored)?, None)
                 } else {
-                    let end = carry(line.digits + MORE_DIGITS)?;
+                    let end = carry(digits + MORE_DIGITS)?;
                     let begin = end.as_start(&format!("{}, line", stored.event), &first.target);
                     (end, Some(begin))
                 };
@@ -553,7 +556,7 @@ impl StoredIntegrals {
                 });
                 let places: Vec<Rational> = places.collect();
                 let from = begin.as_ref().unwrap_or(&stored);
-                let found = system.transport.carry_line(from, &asked[far].2.target, &places, &eps, line.digits, line.check, line.threads, line.context)?;
+                let found = system.transport.carry_line(from, &asked[far].2.target, &places, &eps, digits, line.check, line.threads, line.context)?;
                 Ok((end, found))
             };
             match across() {
@@ -569,7 +572,7 @@ impl StoredIntegrals {
                 // One event can spoil a line, for example on a pole of the equations at its end:
                 // then every event goes its own way.
                 Err(_) if single[near] == 0 => standing(&stored),
-                Err(_) => carry(line.digits),
+                Err(_) => carry(digits),
             }
         })?;
         Ok(saved)

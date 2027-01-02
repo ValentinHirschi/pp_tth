@@ -22,6 +22,7 @@ pub mod kinematics;
 pub mod known;
 pub mod laurent;
 pub mod loops;
+mod needs;
 pub mod numerators;
 mod order;
 pub mod parts;

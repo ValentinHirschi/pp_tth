@@ -8,6 +8,7 @@ use crate::equations::{lanes, point};
 use crate::error::{Error, Result};
 use crate::grid;
 use crate::kinematics::Event;
+use crate::needs;
 use crate::scan::Chord;
 use rug::{Complex, Rational};
 use rustflow::RunContext;
@@ -159,6 +160,8 @@ pub trait IntegralSource: Send + Sync {
 
 /// The differential equations of a chart as a record.
 pub struct Transport {
+    /// Name of the system, which decides its guard digits.
+    pub system: String,
     pub record: SystemSource,
     /// Numbers of the masters in the record.
     pub functions: Vec<u32>,
@@ -218,7 +221,7 @@ impl Transport {
         }
         let mut choice = CollocationOptions {
             digits,
-            guard_digits: 16,
+            guard_digits: needs::guard(&self.system, digits),
             // With these a transport takes its first number of points (measured, 392 ways).
             reserve_digits: grid::RESERVE,
             // RustFlow's default of 16 costs 14 samples more, near a third of all. With two the stated
