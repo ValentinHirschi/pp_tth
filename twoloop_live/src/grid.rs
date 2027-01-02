@@ -23,8 +23,8 @@ pub const NEXT_NEAREST: &str = "next nearest";
 /// Digits for each sample that the transport of RustFlow counts on at most, its reserve and the
 /// number of its samples that only test the equations.
 const LARGEST_RATE: f64 = 1.2;
-const RESERVE: u32 = 9;
-const CHECK: usize = 16;
+pub(crate) const RESERVE: u32 = 13;
+pub(crate) const CHECK: usize = 2;
 
 pub(crate) fn goal(digits: u32) -> Goal {
     Goal { digits, reserve: RESERVE, largest_rate: LARGEST_RATE, check: CHECK }

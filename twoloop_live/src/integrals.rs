@@ -6,6 +6,7 @@ use crate::calculator::{TransportCache, TransportKey};
 use crate::common::{WORKING_BITS, fraction, hexadecimal, modulus, thread_seconds};
 use crate::equations::{lanes, point};
 use crate::error::{Error, Result};
+use crate::grid;
 use crate::kinematics::Event;
 use crate::scan::Chord;
 use rug::{Complex, Rational};
@@ -214,8 +215,13 @@ impl Transport {
         }
         let mut choice = CollocationOptions {
             digits,
-            // As many as fit into 192 bits, three words of 64: no restart with longer numbers.
-            guard_digits: 54u32.saturating_sub(digits).max(16),
+            guard_digits: 16,
+            // With these a transport takes its first number of points (measured, 392 ways).
+            reserve_digits: grid::RESERVE,
+            // RustFlow's default of 16 costs 14 samples more, near a third of all. With two the stated
+            // error was up to 5.8 times too small next to false poles in RustFlow's tests; in
+            // 777,968 numbers of this process never. Numbers that are stored get the full test.
+            check_points: if check { 16 } else { grid::CHECK },
             max_points: 400,
             start_errors: if check { StartErrors::SumOfModuli } else { StartErrors::Estimated },
             threads,
