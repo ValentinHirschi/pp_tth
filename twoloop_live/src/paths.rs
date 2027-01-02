@@ -124,7 +124,27 @@ impl Paths {
         )
     }
 
-    /// One line for the top of an answer; `None` if every way is good.
+    /// A plain line for an answer over ways that converged and are not proven; `None` without such ways.
+    pub fn check(&self) -> Option<String> {
+        if self.converged == 0 {
+            return None;
+        }
+        let mut text = format!(
+            "path check: {} of {} systems clear or confirmed, {} crossed a singular surface of the equations, or were not searched for one, and converged, \
+             which is strong evidence and no proof",
+            self.clear + self.regular_by_second_way, self.systems, self.converged
+        );
+        if self.two_starts_agree > 0 {
+            text += &format!("; for {} of them two start events gave the same values", self.two_starts_agree);
+        }
+        if let Some(x) = self.largest_difference {
+            text += &format!("; integrals from two start events differed by up to {x:.1e} of their size, which is part of the errors");
+        }
+        Some(text)
+    }
+
+    /// One line for the top of an answer over ways that are worse than `converged`, or of which nothing
+    /// is known; `None` without such ways.
     pub fn warning(&self) -> Option<String> {
         let all = self.systems;
         let parts = [
@@ -163,6 +183,7 @@ mod tests {
             seconds_numerators: 0.0, seconds_coefficients: 0.0, seconds_total: 0.0, cpu_seconds: 0.0,
         };
         assert_eq!(Paths::of(&[chart(vec![good.clone()])]).warning(), None);
+        assert_eq!(Paths::of(&[chart(vec![good.clone()])]).check(), None);
         let all = [
             chart(vec![good.clone(), report("N600 M1 Beams a", 1, NotTested, &[(Some("T2"), "N600", Clear), own])]),
             chart(vec![report("N600 M2 Identity a", 0, OwnFlow, &[(Some("T2"), "N600", Crossed), own])]),
@@ -180,6 +201,7 @@ mod tests {
         let found = Paths::of(&all);
         assert_eq!((found.clear, found.regular_by_second_way, found.converged, found.not_tested), (0, 1, 1, 0));
         assert!(!all[0].guarded && found.pieces.len() == 1 && found.pieces[0].word == "converged" && found.warning().is_none());
+        assert!(found.check().unwrap().starts_with("path check: 1 of 2 systems clear or confirmed, 1 crossed"));
         let text = found.refusal();
         assert!(text.contains("1 of 2 systems only converged") && text.contains("second_start") && !text.contains("agree"), "{text}");
         // Two starts that agree, of one origin and of two.

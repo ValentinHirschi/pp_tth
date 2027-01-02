@@ -101,6 +101,8 @@ pub struct Report {
     pub start: Vec<String>,
     /// Every path from a stored event, and those to the stored events, was checked for singular points and is good.
     pub guarded: bool,
+    /// `way` has something worse than a way that converged.
+    pub warn: bool,
     /// The same in words, with the numbers of systems of equations; the text of the warning.
     pub way: String,
     /// What was asked for and not reached.

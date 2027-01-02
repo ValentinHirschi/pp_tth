@@ -464,7 +464,7 @@ fn run() -> Result<Value> {
     let starts = version::stored_points(evaluations.iter().flat_map(|e| &e.transports).map(|t| t.start.as_str()), &nodes);
     let mut answer = json!({
         "version": {"program": version::program(), "data": data, "stored_points": starts},
-        "guarded": evaluations.iter().all(|e| e.guarded), "paths": paths,
+        "guarded": evaluations.iter().all(|e| e.guarded), "path_check": paths.check(), "paths": paths,
         "results": results,
         "not_met": not_met, "weak_parts": weak,
         "channels_at_n_3_with_5_light_flavours": whole_sums.iter().map(|(c, s)| json!({"channel": c, "complete": !incomplete.contains_key(c), "series": series(&s.values, &s.errors)})).collect::<Vec<_>>(),
@@ -491,6 +491,9 @@ fn main() {
             let data = &answer["version"]["data"];
             if data["compared"] == json!(false) {
                 eprintln!("twoloop-live: {}", data["statement"].as_str().unwrap_or_default());
+            }
+            if let Some(check) = answer["path_check"].as_str() {
+                eprintln!("twoloop-live: {check}");
             }
             let not_met = answer["not_met"].as_array().map_or(&[][..], |v| v);
             for miss in not_met {
