@@ -34,17 +34,17 @@ The remaining words are for tests and stand in `src/bin/twoloop-live.rs`. An unk
 |---|---|
 | 0 | The answer stands on standard output, and nothing that was asked for is missed. |
 | 4 | There is an answer, but read `not_met` first: what it names cannot be used as it is. The same words stand on standard error. |
-| 3 | No answer. Standard error says why: no such event, a region without data, damaged or changed data. |
+| 3 | No answer: nothing that was asked for could be calculated, or a way is not allowed by `require_guarded`. Standard error says why: no such event, a region without data, damaged or changed data. |
 
 ## The answer
 Look at these, in this order:
 
 | word | meaning |
 |---|---|
-| `not_met` | A list, empty if all is well. Entries: the number of a whole channel is less accurate than asked; its list of parts has something missing, double or unknown; its poles are wrong. In the second and third case there are no `results` for the channel. |
+| `not_met` | A list, empty if all is well. Entries: the number of a whole channel is less accurate than asked; charts of it gave no result (see `refused`); its list of parts has something missing, double or unknown; its poles are wrong. In all but the first case there are no `results` for the channel. |
 | `WARNING` | Only if `guarded` is `false`, and then the first line of the answer and of standard error: for how many systems of equations the path to this point was not checked for singular points, or crosses a surface where nobody has shown that the values are regular. Such a surface could spoil the values beyond the stated error. |
 | `guarded`, `paths` | `true`: every way was tested and is good, back to points where the integrals were calculated and not carried. `paths` counts the systems by their worst word and lists the pieces that are not good. |
-| `refused`, `left_out` | Charts that gave no result (only with `keep_going`), and charts of the channel that were not asked for. Both empty for a whole channel. |
+| `refused`, `left_out` | Charts that gave no result, each with `why`, and charts of the channel that were not asked for. Both empty if all is well with a whole channel. A refused chart does not stop the others: what they gave stands in the answer, the sums have `"complete": false`, the exit code is 4, and nothing is repeated for accuracy. Repair or leave the cause, then call again with the same `save` folder. |
 | `results` | The number for the user, see below. |
 | `poles` | For each power of `1/eps`, `n_l`, `n_h` and `N`: found, predicted from one loop, difference. `agree` must be `true`: no difference above three errors **and** above a thousandth of `accuracy` times the largest order of its row. This tests the sum and not `eps^0`. |
 

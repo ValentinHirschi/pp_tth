@@ -254,7 +254,8 @@ pub fn repeat<C: Borrow<Chart> + Sync>(charts: &[C], call: &Call, found: &mut [E
     Ok(log)
 }
 
-/// The same as [`evaluate_once`], but a refusal ends one chart only. For tests: a sum needs all charts.
+/// The same as [`evaluate_once`], but a refused chart does not stop the others. The caller has to
+/// say that a sum lacks it.
 pub fn evaluate_once_each(charts: &[Chart], call: &Call) -> Result<Vec<Result<Evaluation>>> {
     run(charts, call, call.options, Refusal::EndsTheChart)
 }
