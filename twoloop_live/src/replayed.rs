@@ -5,7 +5,7 @@ use crate::common::parallel;
 use crate::equations::Index;
 use crate::error::{Error, Result};
 use crate::kinematics::{Event, Placement, higgs_mass_squared};
-use crate::numerators::Numerator;
+use crate::numerators::{Numerator, sums_at};
 use crate::replay::{Fault, Point, Record};
 use rug::Rational;
 use rustflow::RunContext;
@@ -40,6 +40,14 @@ impl Replayed {
     }
 }
 
+impl Replayed {
+    /// Estimated peak of the memory, in bytes, at `eps` values of eps, for the order of the jobs
+    /// under a limit. See [`Record::memory`].
+    pub fn memory(&self, eps: usize) -> usize {
+        self.record.memory(eps)
+    }
+}
+
 impl From<Fault> for Error {
     fn from(fault: Fault) -> Self {
         match fault {
@@ -71,15 +79,22 @@ impl Replayed {
         let begin = Instant::now();
         let requests = parallel(threads, self.numerators.len(), |i| {
             context.cancellation.check()?;
-            self.numerators[i].at(event)
+            let one = vec![(0, Rational::from(1))];
+            sums_at(&self.numerators[i..=i], &[one], event)
         });
-        let requests = requests.into_iter().collect::<Result<Vec<_>>>()?;
+        let requests = requests.into_iter().collect::<Result<Vec<_>>>()?.concat();
         let numerators = begin.elapsed().as_secs_f64();
         let invariants = event.placed(self.placement);
         let higgs = higgs_mass_squared();
         let point = Point { invariants: &invariants, higgs: &higgs };
         let stop = || context.cancellation.check().is_err();
-        let found = self.record.coefficients(&point, &requests, eps, threads, &stop)?;
+        let exact = || {
+            let all = parallel(threads, self.numerators.len(), |i| {
+                if stop() { Err(Fault::Stopped) } else { self.numerators[i].at(event).map_err(|e| e.to_string().into()) }
+            });
+            all.into_iter().collect()
+        };
+        let found = self.record.coefficients(&point, &requests, &exact, eps, threads, &stop)?;
         let needed = Needed { doubles: found.doubles, own_record: found.special };
         let mut values = vec![];
         let mut relative_errors = vec![];

@@ -13,7 +13,9 @@ use std::collections::HashMap;
 pub type Index = [i8; 11];
 /// Integral and its coefficient: factors of `1, eps, eps^2`.
 pub type Request = (Index, [Rational; 3]);
-type Res<T> = Result<T, Fault>;
+pub type Res<T> = Result<T, Fault>;
+/// Forms the numerators once more, exactly.
+pub type Exact<'a> = &'a dyn Fn() -> Res<Vec<Vec<Request>>>;
 /// Asked about every millisecond; true ends the calculation with [`Fault::Stopped`].
 pub type Stop<'a> = &'a (dyn Fn() -> bool + Sync);
 
@@ -750,6 +752,14 @@ fn numbers<T: Number>(r: &Record, ops: &[Operator], l: &Layout, words: &[Vec<Req
 pub type Values<T> = Vec<Vec<(usize, T)>>;
 
 impl Record {
+    /// Bytes that the coefficients need at `eps` values of eps, if the width to begin with is
+    /// enough; one double more takes a third more. Within 5 % of the peak of 90 charts.
+    pub fn memory(&self, eps: usize) -> usize {
+        let doubles = self.doubles as usize;
+        let numbers = eps.div_ceil(LANES) * doubles + doubles - 1;
+        self.entries * (numbers * size_of::<[f64; LANES]>() + 4) + 1500 * self.equations.rows.len()
+    }
+
     /// Leaves out the dependent equations of the list and notes the zeros, modulo a prime at a
     /// general event.
     pub fn make(equations: Equations, higgs: &Rational) -> Res<(Self, Work)> {
@@ -871,7 +881,10 @@ impl Record {
     /// than `self.bits`, exact numbers tell whether the event needs its own record; then the same is
     /// done with four and three doubles, and with five and four. A record can say that its
     /// chart begins with more than three.
-    pub fn coefficients(&self, point: &Point, words: &[Vec<Request>], eps: &[Rational], threads: usize, stop: Stop) -> Res<Coefficients> {
+    ///
+    /// `words` may be rounded (to 300 bits or more); `exact` is asked for them only where
+    /// exact numbers are needed.
+    pub fn coefficients(&self, point: &Point, words: &[Vec<Request>], exact: Exact, eps: &[Rational], threads: usize, stop: Stop) -> Res<Coefficients> {
         // The smallest eps lose most digits, so their group comes first: it has the guard.
         let smallest = |g: &[Rational]| g.iter().map(|e| e.to_f64().abs()).fold(f64::INFINITY, f64::min);
         let mut order: Vec<usize> = (0..eps.len().div_ceil(LANES)).collect();
@@ -911,12 +924,13 @@ impl Record {
             };
             if zero.is_none() && found.as_ref().is_none_or(|f| f.worst() > goal) {
                 // Exact numbers: which coefficients vanish, and whether a pivot does.
-                match self.vanishing(point, words) {
+                let words = exact()?;
+                match self.vanishing(point, &words) {
                     Ok(z) => zero = Some(z),
                     Err(Fault::Stopped) => return Err(Fault::Stopped),
                     Err(_) => {
                         let own = self.special(point)?;
-                        zero = Some(own.vanishing(point, words)?);
+                        zero = Some(own.vanishing(point, &words)?);
                         special = Some(own);
                         continue;
                     }
