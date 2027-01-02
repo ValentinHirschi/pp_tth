@@ -42,3 +42,9 @@ RustFlow does not know the zeros of the denominators of a recorded system. `Tran
 - 0: first version.
 - 0, same day, after a review: fit tested with orders 9 and 10 (values of eps in pairs: 9 tests odd orders only); `LineName` has `kind`, `heavy_loops`, `light_loops`; sums keep them apart; refusal without a guard; `Coefficients::relative_errors`, rounding counted before terms cancel; `Options::accuracy`.
 - 0, 2 January: `Replayed`, a second `CoefficientSource`. Nothing else changed.
+
+## Compared so far (2 January 2027)
+- N600, one gluon chart (Md8dda5b17e-FamBeam, 4 lines) and one quark chart (M50201ed2d8-FamBeam, 6 lines): equal to the values of the earlier programs in double precision. Same start event and same method, so this tests the program, not the method.
+- A new event at 640 GeV, started from T2 and from D05: both charts agree within their errors (relative 1e-17 and better at eps^0). Both ways share the coefficients, so this does not test those.
+- 1 and 8 threads give the same digits. Without a guard, and with an accuracy out of reach, the call refuses.
+- Not compared: every other chart, and no sum of a whole part yet.

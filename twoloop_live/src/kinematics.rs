@@ -163,3 +163,68 @@ fn short(x: Rational) -> Rational {
     let (number, _) = (x * &scale).round().into_numer_denom();
     Rational::from((number, scale))
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// 640 GeV, `m_t = 173.3`, `m_H = 125`.
+    const MOMENTA: [[f64; 4]; 5] = [
+        [320.0, 0.0, 0.0, 320.0],
+        [320.0, 0.0, 0.0, -320.0],
+        [253.83812712294042, -95.48061935423833, -41.10143774452227, 153.60673137706655],
+        [176.70205016313068, 34.27739579490229, -2.328469480267188, -3.219145733361799],
+        [209.45982271392887, 61.20322355933603, 43.42990722478946, -150.38758564370474],
+    ];
+
+    fn event(momenta: &[[f64; 4]; 5]) -> Result<Event> {
+        Event::from_momenta(momenta, 173.3, 125.0)
+    }
+
+    #[test]
+    fn momenta_give_invariants_in_units_of_the_top_mass() {
+        let found = event(&MOMENTA).unwrap();
+        let energy = (640.0f64 / 173.3).powi(2);
+        assert!((found.invariants[0].to_f64() - energy).abs() < 1e-12);
+        // (p1 - t)^2 = m_t^2 - 2 p1.t
+        let [p, t] = [MOMENTA[0], MOMENTA[2]];
+        let product = p[0] * t[0] - p[1] * t[1] - p[2] * t[2] - p[3] * t[3];
+        assert!((found.invariants[1].to_f64() - (1.0 - 2.0 * product / 173.3f64.powi(2))).abs() < 1e-12);
+    }
+
+    #[test]
+    fn exchanged_momenta_are_exchanged_invariants() {
+        let plain = event(&MOMENTA).unwrap();
+        let [a, b, t, u, h] = MOMENTA;
+        let same = |x: &[Rational; 5], y: &[Rational; 5]| {
+            x.iter().zip(y).all(|(x, y)| Rational::from(x - y).to_f64().abs() < 1e-12)
+        };
+        for (placement, momenta) in [
+            (Placement::Beams, [b, a, t, u, h]),
+            (Placement::Tops, [a, b, u, t, h]),
+            (Placement::BeamsAndTops, [b, a, u, t, h]),
+        ] {
+            assert!(same(&plain.placed(placement), &event(&momenta).unwrap().invariants), "{placement:?}");
+        }
+    }
+
+    #[test]
+    fn events_outside_of_the_tested_range_are_refused() {
+        let mut wrong = MOMENTA;
+        wrong[4][1] += 1.0;
+        assert!(matches!(event(&wrong), Err(Error::Kinematics(_))));
+        let numbers = |x: [&str; 5]| Event::new(x.map(|x| x.parse().unwrap()), Rational::from(1));
+        assert!(numbers(["12", "-147/50", "-19/5", "-399/100", "-73/25"]).is_ok());
+        assert!(matches!(numbers(["7", "-1", "-1", "-1", "-1"]), Err(Error::Kinematics(_))));
+        assert!(matches!(numbers(["12", "-147/50", "19/5", "-399/100", "-73/25"]), Err(Error::Kinematics(_))));
+        let above = [
+            [350.0, 0.0, 0.0, 350.0],
+            [350.0, 0.0, 0.0, -350.0],
+            [281.66913331005037, -112.80917299612443, -49.620894831878445, 184.7064372014388],
+            [177.4142142888893, 37.81263102445652, -3.5967736272320607, -0.42612935439473176],
+            [240.91665240106028, 74.99654197166791, 53.217668459110506, -184.2803078470441],
+        ];
+        assert!(matches!(event(&above), Err(Error::Unsupported(_))));
+        assert!(Event::from_momenta(&MOMENTA, 173.3, 120.0).is_err());
+    }
+}
