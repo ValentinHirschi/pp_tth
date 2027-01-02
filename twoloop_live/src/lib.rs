@@ -49,8 +49,16 @@ pub use error::{Error, Result};
 pub use kinematics::{Event, Placement};
 pub use rustflow::{CancellationToken, RunContext};
 
-/// Whether Symbolica has a licence. Without one it allows one thread in one program, and the
-/// calculator needs more.
+/// Whether Symbolica has a licence. Without one it allows one thread in one program at a time;
+/// the calculator works so too, with [`Options::threads`] 1, and only takes longer.
 pub fn licensed() -> bool {
     symbolica::license::LicenseManager::is_licensed()
 }
+
+/// The threads that a call can have, and a line for the user if these are fewer than wanted.
+pub fn threads(wanted: usize) -> (usize, Option<&'static str>) {
+    if wanted <= 1 || licensed() { (wanted, None) } else { (1, Some(NO_KEY)) }
+}
+
+const NO_KEY: &str = "no key of Symbolica was found, so this call runs on one thread, and only one such call can run at a time; \
+                      for a key see https://symbolica.io/license";

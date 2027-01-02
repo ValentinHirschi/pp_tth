@@ -250,8 +250,13 @@ fn asked(request: &Request) -> Result<Asked> {
 }
 
 fn run() -> Result<Value> {
-    let request: Request = serde_json::from_reader(std::io::stdin().lock())
+    let mut request: Request = serde_json::from_reader(std::io::stdin().lock())
         .map_err(|e| Error::Unsupported(format!("request: {e}")))?;
+    let (threads, line) = twoloop_live::threads(request.threads);
+    request.threads = threads;
+    if let Some(line) = line {
+        eprintln!("twoloop-live: {line}");
+    }
     let event = match (&request.momenta, &request.invariants) {
         (Some(momenta), None) => Event::from_momenta(momenta, request.top_mass, request.higgs_mass)?,
         (None, Some(text)) => {

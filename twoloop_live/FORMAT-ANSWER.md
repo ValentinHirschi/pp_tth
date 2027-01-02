@@ -18,7 +18,7 @@
 | `data`, `records` | The data of `pp_tth data fetch`, and a folder in which the program may keep what it prepares. |
 | `own_data` | `true`: the data folder holds files of your own. They are not compared with the index of the installation, and the answer says so. Left out: every file is compared before its use, and a changed, missing or unknown one is refused by name. |
 | `save` | A folder for finished transports and finished charts. The same call after a break or a refusal takes what is there and needs no transport for a finished chart. |
-| `threads`, `memory` | Threads, and GiB for the jobs that run side by side; a wish by estimate, no hard limit. |
+| `threads`, `memory` | Threads, and GiB for the jobs that run side by side; a wish by estimate, no hard limit. Without a key of Symbolica the call runs on one thread and says so on standard error. |
 | `accuracy` | For a whole channel: error over size of `value` in `results`, 1e-5 if left out. Charts that spoil it are calculated once more with more digits where that helps; for more values of eps see `second_set`. Near a zero of `value` its own size is no measure; then a tenth of `accuracy` of the largest of `F0`, `n_l F1`, `n_l^2 F2` is enough. For parts: of the largest order of their sum, 1e-6 if left out. |
 | `require_guarded` | `true`: refuse an answer unless every way is known to be regular. Left out: the answer comes, with a `path_check` or a `WARNING`. What can confirm a way is `second_start`, at about twice the time: if the two stored points rest on two different own flows and the results agree, the answer is `guarded`. |
 | `unguarded` | For tests: `true` gives an answer also where a way is known to be bad: it crosses a threshold, or a second way gave other values. |
