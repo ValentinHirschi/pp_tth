@@ -1,0 +1,25 @@
+//! Two-loop QCD contributions to `g g -> t tbar H` and `q qbar -> t tbar H` at any event.
+//!
+//! The way from an event to a number is the same for every contribution: charts (graphs that
+//! share a family of integrals), their coefficients, their integrals from a stored node, and
+//! the sum. See `INTERFACE.md`.
+//!
+//! What a chart gives is unrenormalised and has no meaning alone: only the sum of all charts
+//! has poles that can be compared with the infrared prediction.
+pub mod calculator;
+pub mod chart;
+pub mod coefficients;
+mod common;
+pub mod equations;
+pub mod error;
+pub mod integrals;
+pub mod kinematics;
+pub mod laurent;
+pub mod numerators;
+pub mod record;
+pub mod sum;
+
+pub use chart::{Channel, Chart, Evaluation, Line, LineName, Options};
+pub use error::{Error, Result};
+pub use kinematics::{Event, Placement};
+pub use rustflow::{CancellationToken, RunContext};
