@@ -24,6 +24,9 @@ pub struct TransportKey {
     pub target: [rug::Rational; 5],
     pub eps: Vec<String>,
     pub digits: u32,
+    /// Digest of what was known of the ways before the start, and the number of the test of the
+    /// last way: a saved result with an older word is not found again.
+    pub guard: String,
     /// Errors of the stored integrals in full ([`Options::check`]).
     pub check: bool,
     /// Number of integrals, for the order of the jobs.

@@ -22,6 +22,7 @@ loops/NAME/index.json, tables.gz           graphs that are products of one-loop 
 slots/DIGEST.slots.zst                     which integrals of different ways are the same; DIGEST: first 16 hex digits
 nodes/NAME.node                            points of a release
 nodes/grown/NAME.node                      points added on this machine; never touched by fetch, install or a new release
+nodes/NAME.ways.json, nodes/grown/NAME.ways.json   what is known of the ways of the blocks (may be missing)
 ```
 `CHANNEL` is `gg` or `qqbar`. Every `.zst` is one zstd frame, so that a chart is read without the others. `loops/` holds the files of the crate `factor_live`, unchanged. All numbers are little-endian.
 
@@ -144,3 +145,9 @@ Further graphs for a family that is already there come as charts with a name of 
 
 ## Commands
 `pp_tth data fetch [--channel gg|qqbar]`, `status`, `verify [--deep]`, `install FILE`; see `pp_tth data --help`. A download that was cut goes on where it stopped. A part is unpacked beside its place, every file is checked against the index, and only then the files are renamed into place; the index comes last. `make-node` writes a node from the files of a transport program.
+
+## `NAME.ways.json`
+
+Beside a node, and may be missing. For every block the way on which it was carried: where it started (name, invariants and the digest of the values there), and for each straight piece a word. From best to worst: `own flow` (not carried), `clear` (no singular surface is crossed), `regular by a second way` (crossed, and another way gave the same values; the largest difference is in `crossed`), `not tested`, `crossed` (no physical threshold, the way converged, nobody has shown that the values are regular), `stopped` (a physical threshold, no convergence, or another way gave other values).
+
+The word that counts for a block is the worst one back to a block that was not carried. If `own_flow` is there, a flow at the node itself gave the same values for all integrals of the block, and the ways before no longer matter: the block counts as `regular by a second way`. Only the own way stands in the file. An entry belongs to a block only if `functions` and `values` are those of the head of the node. What is missing, unknown or does not fit is `not tested`. Blocks of a node of version 2 are `not tested` for now, because they mix integrals of several ways. The reader is `src/verdicts.rs`.
