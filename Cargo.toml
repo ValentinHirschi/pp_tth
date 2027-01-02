@@ -8,7 +8,7 @@ description = "One-loop QCD amplitudes for top-pair plus Higgs production"
 [workspace]
 members = ["python"]
 default-members = ["."]
-exclude = ["reduction", "oneloop_live", "quark_nl1"]
+exclude = ["reduction", "oneloop_live", "quark_nl1", "twoloop_data", "twoloop_scheme"]
 resolver = "3"
 
 [dependencies]
@@ -30,6 +30,7 @@ spenso = { git = "https://github.com/alphal00p/gammaloop", rev = "cd79757a5285b4
 rug = { version = "1.28", default-features = false, features = ["float", "integer", "rational", "complex"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["float_roundtrip"] }
+twoloop_data = { path = "twoloop_data" }
 
 [dev-dependencies]
 sha2 = "0.10.9"
