@@ -124,6 +124,8 @@ impl Saved {
             seconds_coefficients: 0.0,
             seconds_total: 0.0,
             cpu_seconds: 0.0,
+            // Charts from neighbours are not saved.
+            around: None,
         })
     }
 
@@ -240,6 +242,7 @@ mod tests {
             seconds_coefficients: 1.0,
             seconds_total: 1.0,
             cpu_seconds: 1.0,
+            around: None,
         };
         assert!(saved.read_chart("key").is_none());
         saved.write_chart("key", &chart).unwrap();
