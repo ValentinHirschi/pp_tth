@@ -1,8 +1,11 @@
 """Points, terms, numbers, errors and warnings of ``Calculator.evaluate``."""
 
+import csv
+import json
 import pickle
 from decimal import Decimal
 from fractions import Fraction
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -39,6 +42,22 @@ def test_the_light_quark_term_is_the_stored_one():
     name = "2Re(2loop tree*)[nl^1]"
     out = pp_tth.Calculator(precision=1e-7).evaluate(invariants=STORED, channel="qq~", terms=name, scheme="subtracted")
     assert out[name][0, 0] == pytest.approx(1.683649972907705299e-7 * (16 * np.pi**2) ** 2, rel=1e-7)
+
+
+def test_the_light_quark_terms_are_those_of_the_published_results():
+    root = Path(__file__).parents[2]
+    points = json.loads((root / "example/points.json").read_text())["points"]
+    with open(root / "results/two-loop-500-600/results.tsv") as file:
+        stored = {(r["channel"], r["quantity"], int(r["point"])): float(r["value_GeV^-2"]) for r in csv.DictReader(file, delimiter="\t") if r["average"] == "1"}
+    for channel, old, term, quantity in (
+        ("gg", "gg", "2Re(2loop tree*)[nl^2]", "F2"),
+        ("qq~", "qqbar", "2Re(2loop tree*)[nl^2]", "F2"),
+        ("qq~", "qqbar", "2Re(2loop tree*)[nl^1]", "F1"),
+    ):
+        # from 1e-8 on the one with n_l^1 takes another, slower way
+        out = pp_tth.Calculator(precision=1e-7).evaluate(invariants=points, channel=channel, terms=term, scheme="subtracted")
+        expected = [stored[old, quantity, i] * (16 * np.pi**2) ** 2 for i in range(1, 6)]
+        np.testing.assert_allclose(out.coefficient(term, 0), expected, rtol=1e-7)
 
 
 def test_every_kind_of_number_and_shape():
