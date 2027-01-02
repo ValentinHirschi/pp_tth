@@ -23,7 +23,7 @@ use serde_json::{Value, json};
 use twoloop_live::known::{Known, known};
 use twoloop_live::loops::Factors;
 use twoloop_live::stored::Library;
-use twoloop_live::{Channel, Chart, Error, Event, Options, Result, RunContext, calculator, poles, sum};
+use twoloop_live::{Channel, Chart, Error, Event, Options, Result, RunContext, calculator, parts, poles, sum};
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -306,6 +306,11 @@ fn run() -> Result<Value> {
         json!({"part": part, "lines": s.lines,
                "series": series(&s.values, &s.errors)})
     });
+    for channel in &whole {
+        let others = apart.iter().filter(|a| a["channel"] == json!(channel)).filter_map(|a| a["part"].as_str()).collect::<Vec<_>>();
+        let faults = parts::faults(*channel, &evaluations, &others);
+        not_met.extend(faults.iter().map(|f| format!("the channel {channel:?} is not complete, its sum cannot be used: {f}")));
+    }
     let (mut poles, mut finite) = (vec![], vec![]);
     for channel in [Channel::Gluons, Channel::Quarks] {
         let whole = whole.contains(&channel);
@@ -343,7 +348,7 @@ fn run() -> Result<Value> {
         "channels_at_n_3_with_5_light_flavours": whole_sums.iter().map(|(c, s)| json!({"channel": c, "series": series(&s.values, &s.errors)})).collect::<Vec<_>>(),
         "cost": {"cpu_seconds": cpu, "elapsed_seconds": begin.elapsed().as_secs_f64(), "peak_gib": peak, "threads": options.threads, "cpu_by_step": steps},
         "refused": refused, "left_out": left_out, "poles": poles, "finite_remainders": finite, "invariants": event.invariants.iter().map(|x| x.to_string()).collect::<Vec<_>>(),
-        "meaning": "bare Born projections of single graphs, 2 conj(M0) M2 summed over spins and colours, (alpha_s/(4 pi))^2 and couplings taken out, in GeV^-2; poles of a part do not cancel",
+        "meaning": "bare Born projections of single graphs, 2 conj(M0) M2 summed over spins and colours, in GeV^-2; g_s^8 (g_s^4 of the Born square and g_s^4 of two loops) and the Yukawa coupling squared are taken out, the factor (16 pi^2)^-2 of two loops is inside; poles of a part do not cancel",
         "load_seconds": load, "charts": charts, "sums": sums.collect::<Vec<_>>(),
         "renormalised_parts": apart,
     }))

@@ -137,7 +137,8 @@ impl Default for Options {
 #[derive(Debug, Clone)]
 pub struct Line {
     pub name: LineName,
-    /// In units of the inverse mass squared, `(alpha_s/(4 pi))^2` and all couplings taken out.
+    /// In units of the inverse mass squared, all couplings taken out. The factor `(16 pi^2)^-2` of
+    /// two loops is **inside**: what was taken out of it is `g_s^4` and not `(alpha_s/(4 pi))^2`.
     pub values: Vec<Complex>,
     /// Estimates, no bounds.
     pub errors: Vec<f64>,
