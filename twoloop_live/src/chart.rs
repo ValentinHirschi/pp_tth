@@ -150,6 +150,11 @@ pub struct Evaluation {
     pub seconds_total: f64,
 }
 
+/// The largest error of a line.
+fn worst(line: &Line) -> f64 {
+    line.errors.iter().fold(0.0, |a: f64, b| a.max(*b))
+}
+
 /// A chart with its records in memory.
 pub struct Chart {
     description: Description,
@@ -157,6 +162,8 @@ pub struct Chart {
     coefficients: Box<dyn CoefficientSource>,
     integrals: Box<dyn IntegralSource>,
     fits: [Fit; 3],
+    /// Size of the orders in eps that no fit has over those that the tests leave out.
+    missing: f64,
 }
 
 /// The integrals of a chart folder: one transport for all of them.
@@ -235,7 +242,12 @@ impl Chart {
         if description.lines.iter().flat_map(|l| &l.terms).any(|t| t.0 >= description.numerators.len()) {
             return Err(Error::Data(format!("chart {}: a line asks for a numerator that is not there", description.name)));
         }
-        Ok(Self { description, eps, coefficients, integrals, fits })
+        // With 8 values the given fit has no order to spare, so its tests leave out two orders
+        // that it has. The first missing ones are smaller by eps^2; 10^4 allows for growing
+        // coefficients. Products of one-loop integrals known to 30 digits show 10 and less.
+        let largest = eps.iter().map(|e| e.to_f64().abs()).fold(0.0, f64::max);
+        let missing = if eps.len() < 14 { (1e4 * largest * largest).min(1.0) } else { 1.0 };
+        Ok(Self { description, eps, coefficients, integrals, fits, missing })
     }
 
     /// Reads a chart folder. Every file is compared with its digest.
@@ -388,12 +400,17 @@ impl Chart {
                         )));
                     }
                 }
+                // Both are good: the one with the smaller error. The errors of a stored node grow
+                // along the way, so the nearer node is often the better one.
+                if worst(&other) < worst(line) {
+                    *line = other;
+                }
                 line.second_start_difference = Some(difference);
             }
         }
         for line in &lines {
             let size = line.values.iter().map(modulus).fold(0.0, f64::max);
-            let error = line.errors.iter().fold(0.0, |a: f64, b| a.max(*b));
+            let error = worst(line);
             if !(error <= options.accuracy * size) {
                 return Err(Error::Accuracy(format!(
                     "chart {}, graph {}: error {error:.1e} of a line of size {size:.1e}, asked for {:.0e} of it",
@@ -452,6 +469,7 @@ impl Chart {
                 let carried = self.fits.iter().map(|fit| fit.errors(&errors)).collect::<Vec<_>>();
                 let errors = (0..ORDERS).map(|k| {
                     let cut = tests.iter().map(|test| distance(&given[k], &test[k])).fold(0.0, f64::max);
+                    let cut = cut * self.missing;
                     carried.iter().map(|e| e[k]).fold(0.0, f64::max) + cut
                 });
                 Ok(Line {

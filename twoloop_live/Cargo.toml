@@ -17,6 +17,9 @@ serde_json = { version = "1", features = ["float_roundtrip"] }
 flate2 = "1"
 twoloop_data = { path = "../twoloop_data" }
 symbolica = { version = "3.1.0", default-features = false, features = ["integer-gmp", "float-mpfr"] }
+factor_live = { path = "../factor_live" }
+oneloop_live = { path = "../oneloop_live" }
+quark_nl1 = { path = "../quark_nl1", default-features = false, features = ["gmp"] }
 rustflow = { package = "symbolica-amflow", git = "https://github.com/alphal00p/RustFlow", rev = "c5822d43" }
 
 [patch.crates-io]

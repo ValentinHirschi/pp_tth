@@ -7,7 +7,7 @@
 //!
 //! `"charts"` are folders, or, with `"records": "FOLDER"` for the eliminations that are made on
 //! the way, charts of the data folder by channel and name: `"qqbar/NAME"`. `"qqbar"` alone
-//! stands for all charts of the channel without closed loops. The data folder is
+//! stands for all charts of the channel that have a line without closed loops. The data folder is
 //! `"data"`, or else the usual place.
 //!
 //! `"invariants": ["12", "-147/50", ...]` in units of the top mass squared can stand in
@@ -16,17 +16,28 @@
 use rug::Rational;
 use serde::Deserialize;
 use serde_json::{Value, json};
+use twoloop_live::known::{Known, known};
+use twoloop_live::loops::Factors;
 use twoloop_live::stored::Library;
-use twoloop_live::{Chart, Error, Event, Options, Result, RunContext, calculator, sum};
+use twoloop_live::{Channel, Chart, Error, Event, Options, Result, RunContext, calculator, sum};
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Request {
+    #[serde(default)]
     charts: Vec<String>,
     data: Option<String>,
     records: Option<String>,
     /// GiB, for the jobs side by side.
     memory: Option<u64>,
+    /// Folders of `factor_live`, all of one channel: products and insertions.
+    #[serde(default)]
+    factors: Vec<String>,
+    /// The channel of the parts that need no chart: squared one loop, `n_l^2` and, for the
+    /// quarks, `n_l`. They are renormalised and stand apart in the answer.
+    known: Option<Channel>,
+    #[serde(default = "five")]
+    light_flavours: u32,
     momenta: Option<[[f64; 4]; 5]>,
     invariants: Option<[String; 5]>,
     #[serde(default = "top_mass")]
@@ -50,6 +61,10 @@ fn top_mass() -> f64 {
 
 fn higgs_mass() -> f64 {
     125.0
+}
+
+fn five() -> u32 {
+    5
 }
 
 fn one() -> usize {
@@ -76,7 +91,7 @@ fn charts(request: &Request) -> Result<Vec<Chart>> {
             None => {
                 for (channel, name) in library.names().filter(|n| n.0 == asked) {
                     let chart = library.entry(channel, name)?;
-                    if chart.lines.iter().all(|l| l.heavy_loops == 0 && l.light_loops == 0) {
+                    if chart.lines.iter().any(|l| l.heavy_loops == 0 && l.light_loops == 0) {
                         names.push((channel.into(), name.into()));
                     }
                 }
@@ -117,7 +132,23 @@ fn run() -> Result<Value> {
     let begin = std::time::Instant::now();
     let charts = charts(&request)?;
     let load = begin.elapsed().as_secs_f64();
-    let evaluations = calculator::evaluate(&charts, &event, &options, &RunContext::default())?;
+    let context = RunContext::default();
+    let mut evaluations = calculator::evaluate(&charts, &event, &options, &context)?;
+    if !request.factors.is_empty() {
+        let factors = Factors::load(&request.factors)?;
+        evaluations.push(factors.evaluate(&event, options.threads, options.accuracy, &context)?);
+    }
+    let mut apart = Vec::new();
+    if let Some(channel) = request.known {
+        let light = (channel == Channel::Quarks).then_some((Known::QuarkLight, "n_l"));
+        for (part, name) in [(Known::OneLoopSquared, "one_loop_squared"), (Known::LightSquared, "n_l^2")].into_iter().chain(light) {
+            let begin = std::time::Instant::now();
+            let sums = known(part, channel, &event, request.light_flavours, 10)?;
+            let sums = sums.iter().map(|s| json!({"name": s.name, "first_power_of_eps": s.first, "values": s.values, "abs_errors": s.errors}));
+            let sums = sums.collect::<Vec<_>>();
+            apart.push(json!({"part": name, "sums": sums, "seconds": begin.elapsed().as_secs_f64()}));
+        }
+    }
     let charts = evaluations.iter().map(|e| {
         let lines = e.lines.iter().map(|l| {
             json!({"line": l.name, "series": series(&l.values, &l.errors),
@@ -137,6 +168,7 @@ fn run() -> Result<Value> {
         "invariants": event.invariants.iter().map(|x| x.to_string()).collect::<Vec<_>>(),
         "meaning": "bare Born projections of single graphs, 2 conj(M0) M2 summed over spins and colours, (alpha_s/(4 pi))^2 and couplings taken out, in GeV^-2; poles of a part do not cancel",
         "load_seconds": load, "charts": charts, "sums": sums.collect::<Vec<_>>(),
+        "renormalised_parts": apart,
     }))
 }
 

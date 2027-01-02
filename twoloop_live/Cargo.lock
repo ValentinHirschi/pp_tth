@@ -888,6 +888,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "factor_live"
+version = "0.1.0"
+dependencies = [
+ "flate2",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "fastrand"
 version = "2.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2073,6 +2082,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe"
 
 [[package]]
+name = "oneloop_live"
+version = "0.1.0"
+
+[[package]]
 name = "option-ext"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2342,6 +2355,14 @@ dependencies = [
  "quote",
  "rustpython-parser",
  "syn 2.0.119",
+]
+
+[[package]]
+name = "quark_nl1"
+version = "0.1.0"
+dependencies = [
+ "numerica",
+ "oneloop_live",
 ]
 
 [[package]]
@@ -3761,7 +3782,10 @@ name = "twoloop_live"
 version = "0.1.0"
 dependencies = [
  "blake3",
+ "factor_live",
  "flate2",
+ "oneloop_live",
+ "quark_nl1",
  "rug",
  "serde",
  "serde_json",
