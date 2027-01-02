@@ -82,7 +82,7 @@ Charts of `stored::Library` start at `grid::NEAREST` unless `Options::start` nam
 
 The forecast (crate `twoloop_grid`) follows from the thresholds alone and is a lower bound: it orders the starts, runs need up to twice as many samples. All stored events of the release descend from one of them, so two starts test the transport, not that origin.
 
-`library.keep(name, &event, &cache, &GrowthRule::default())` makes a new stored event from the results of a run, for the ways that it carried. The run needs `Options::check`, errors carried in full. A block is taken only if it was guarded or if the run had a second start and both results agree for every integral; then `twoloop_grid::GrowthRule` decides. It is used from the next `Library::open` on.
+`library.keep(name, &event, &cache, &GrowthRule::default())` makes a new stored event from the results of a run, for the ways that it carried. The run needs `Options::check`, errors carried in full. A block is taken only if it was guarded or if the run had a second start and both results agree for every integral; then `twoloop_grid::GrowthRule` decides. It is used from the next `Library::open` on. `Growth::comparison` says in words whether systems that hold the same integral agree at the new event; read it, it is a free test of the run.
 
 ## Many events
 ```rust

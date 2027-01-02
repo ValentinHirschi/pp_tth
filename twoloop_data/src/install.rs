@@ -147,12 +147,12 @@ pub fn digest(path: &Path) -> Result<(u64, String)> {
     through(&mut file, &mut std::io::sink()).map_err(at(path))
 }
 
-/// Only one process installs at a time. The lock goes with the process.
+/// Only one process installs at a time. The lock goes with this value or with the process.
 struct Lock(File);
 
-/// Closing the file is not enough: a program that another thread starts at this moment holds a
-/// copy of it until it runs.
 impl Drop for Lock {
+    /// To close the file is not enough: a program that another thread starts at this moment has
+    /// a copy of it until it runs, and would keep the lock that long.
     fn drop(&mut self) {
         let _ = self.0.unlock();
     }
@@ -355,11 +355,12 @@ fn staged(directory: &Path, archive: &Path, staging: &Path, part: Option<&Part>,
     }
     let bytes = std::fs::read(staging.join(&index_name)).map_err(at(&place))?;
     write_whole(&place, &bytes)?;
-    // What an older form of this part had and no part has now.
+    // What an older form of this part had and no part has now. An index of integrals stays: the
+    // user's own nodes can name it.
     let kept: BTreeSet<&str> = others.iter().filter(|(o, _)| o.part != index.part).flat_map(|(o, _)| &o.files).chain(&index.files).map(|f| f.path.as_str()).collect();
     for f in others.iter().filter(|(o, _)| o.part == index.part).flat_map(|(o, _)| &o.files) {
         let old = directory.join(&f.path);
-        if !kept.contains(f.path.as_str()) && old.exists() {
+        if !kept.contains(f.path.as_str()) && !f.path.starts_with("slots/") && old.exists() {
             std::fs::remove_file(&old).map_err(at(&old))?;
         }
     }
@@ -514,4 +515,31 @@ pub fn pack(folder: &Path, part: &str, files: &[String], output: &Path) -> Resul
     std::fs::rename(&beside, output).map_err(at(output))?;
     let (bytes, sha256) = digest(output)?;
     Ok(Part { name: part.into(), file: name, bytes, sha256, index_sha256: hex(&Sha256::digest(&text)), channels: vec![], about: String::new() })
+}
+
+#[cfg(all(test, unix))]
+mod tests {
+    use super::*;
+    use std::os::unix::process::CommandExt;
+    use std::time::Duration;
+
+    /// Another thread starts a program: until that runs, it holds copies of all open files, and
+    /// with them the lock. Here this moment lasts a second.
+    #[test]
+    fn the_lock_goes_though_another_thread_starts_a_program() {
+        let folder = std::env::temp_dir().join(format!("twoloop-data-lock-{}", std::process::id()));
+        let held = lock(&folder).unwrap();
+        assert!(lock(&folder).is_err());
+        let other = std::thread::spawn(|| {
+            let mut slow = Command::new("true");
+            // SAFETY: the new process only sleeps before it runs the program.
+            unsafe { slow.pre_exec(|| Ok(std::thread::sleep(Duration::from_secs(1)))) };
+            slow.status().unwrap()
+        });
+        std::thread::sleep(Duration::from_millis(300));
+        drop(held);
+        lock(&folder).unwrap();
+        assert!(other.join().unwrap().success());
+        std::fs::remove_dir_all(&folder).unwrap();
+    }
 }

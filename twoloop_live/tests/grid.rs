@@ -204,6 +204,8 @@ fn a_run_leaves_a_node_that_the_next_run_starts_from() {
     println!("{growth:?}");
     assert_eq!((growth.blocks, growth.untested), (cache.len() / 2, 0));
     assert!(library.keep("E671", &new, &cache, &rule).is_err(), "no node is replaced");
+    // With an index of the integrals the copies of the run are compared.
+    assert_eq!(growth.comparison.contains("different integrals"), data.join("slots").exists());
     assert_eq!(twoloop_grid::verify(growth.file.as_ref().unwrap()).unwrap().name, "E671");
 
     let library = self::library(&data);

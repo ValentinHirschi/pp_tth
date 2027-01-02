@@ -30,6 +30,16 @@ pub enum Placement {
 impl Placement {
     pub const ALL: [Self; 4] = [Self::Identity, Self::Beams, Self::Tops, Self::BeamsAndTops];
 
+    /// The name in the files.
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::Identity => "identity",
+            Self::Beams => "beams",
+            Self::Tops => "tops",
+            Self::BeamsAndTops => "beams_and_tops",
+        }
+    }
+
     /// Number of the plain invariant (`s12, t13, t14, t23, t24`) that
     /// stands at each place of the invariants as the system sees them.
     pub fn order(self) -> [usize; 5] {
