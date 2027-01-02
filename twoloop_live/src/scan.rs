@@ -140,7 +140,7 @@ pub fn prepare(charts: &[Chart], events: &[Event], options: &Options, context: &
         context.cancellation.check()?;
         let (chord, chart) = jobs[i];
         let node = options.start.as_deref().unwrap_or(NEAREST);
-        chart.along(&Along { events, chord, node, digits: options.integral_digits, threads: threads / at_once, context, cache })
+        chart.along(&Along { events, chord, node, digits: options.integral_digits, check: options.check, threads: threads / at_once, context, cache })
     });
     let saved_samples = saved.into_iter().sum::<Result<usize>>()?;
     Ok(Prepared { chords, saved_samples })

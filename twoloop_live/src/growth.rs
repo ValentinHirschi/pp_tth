@@ -25,7 +25,8 @@ pub struct Growth {
     /// The new node; `None` if no block was worth it.
     pub file: Option<PathBuf>,
     pub blocks: usize,
-    /// Neither guarded nor carried from two stored events with the same result.
+    /// Neither guarded nor carried from two stored events with the same result, or without
+    /// [`Options::check`](crate::chart::Options::check).
     pub untested: usize,
     pub near_already: usize,
     pub too_many_hops: usize,
@@ -69,7 +70,8 @@ impl Library {
     /// holds the ways of the charts that were evaluated and no others.
     ///
     /// A block must be guarded, or the run had a second start and both results agree, every
-    /// integral by itself. `rule` decides the rest: no block that saves nothing, none that was
+    /// integral by itself. Only results with [`Options::check`](crate::chart::Options::check)
+    /// count, because their errors become the errors of the stored numbers. `rule` decides the rest: no block that saves nothing, none that was
     /// carried too often or has lost too many digits.
     pub fn keep(&self, name: &str, event: &Event, cache: &TransportCache, rule: &GrowthRule) -> Result<Growth> {
         let shared = &self.shared;
@@ -107,6 +109,11 @@ impl Library {
             all.map(|(z, e)| if *e == 0.0 { 0.0 } else { e / modulus(z) }).fold(0.0, f64::max)
         };
         for ((system, placement, set), mut results) in found {
+            results.retain(|(key, ..)| key.check);
+            if results.is_empty() {
+                growth.untested += 1;
+                continue;
+            }
             // A result that was not carried is that node itself.
             if results.iter().any(|(.., i)| i.report.steps == 0) {
                 growth.near_already += 1;

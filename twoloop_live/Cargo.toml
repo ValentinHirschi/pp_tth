@@ -18,7 +18,13 @@ flate2 = "1"
 twoloop_data = { path = "../twoloop_data" }
 twoloop_grid = { path = "../twoloop_grid" }
 symbolica = { version = "3.1.0", default-features = false, features = ["integer-gmp", "float-mpfr"] }
-rustflow = { package = "symbolica-amflow", git = "https://github.com/alphal00p/RustFlow", rev = "c5822d43" }
+factor_live = { path = "../factor_live" }
+oneloop_live = { path = "../oneloop_live" }
+quark_nl1 = { path = "../quark_nl1", default-features = false, features = ["gmp"] }
+# Renormalisation and infrared subtraction; predicts the poles of the bare sum.
+twoloop_scheme = { path = "../twoloop_scheme" }
+# Without "automatic": its reductions need rustred, which alone compiles for half an hour.
+rustflow = { package = "symbolica-amflow", git = "https://github.com/alphal00p/RustFlow", rev = "4fc3ca9f", default-features = false, features = ["native"] }
 
 [patch.crates-io]
 symbolica = { git = "https://github.com/symbolica-dev/symbolica", branch = "main" }

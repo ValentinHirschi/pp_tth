@@ -5,18 +5,39 @@
 //!  "top_mass": 173.3, "higgs_mass": 125, "threads": 1, "second_start": "D05"}
 //! ```
 //!
+//! `"charts"` are folders, or, with `"records": "FOLDER"` for the eliminations that are made on
+//! the way, charts of the data folder by channel and name: `"qqbar/NAME"`. `"qqbar"` alone
+//! stands for all charts of the channel that have a line without closed loops. The data folder is
+//! `"data"`, or else the usual place.
+//!
 //! `"invariants": ["12", "-147/50", ...]` in units of the top mass squared can stand in
 //! place of the momenta. The answer is JSON; a refusal is a line on standard error and exit
 //! code 3.
 use rug::Rational;
 use serde::Deserialize;
 use serde_json::{Value, json};
-use twoloop_live::{Chart, Error, Event, Options, Result, RunContext, calculator, sum};
+use twoloop_live::known::{Known, known};
+use twoloop_live::loops::Factors;
+use twoloop_live::stored::Library;
+use twoloop_live::{Channel, Chart, Error, Event, Options, Result, RunContext, calculator, poles, sum};
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Request {
+    #[serde(default)]
     charts: Vec<String>,
+    data: Option<String>,
+    records: Option<String>,
+    /// GiB, for the jobs side by side.
+    memory: Option<u64>,
+    /// Folders of `factor_live`, all of one channel: products and insertions.
+    #[serde(default)]
+    factors: Vec<String>,
+    /// The channel of the parts that need no chart: squared one loop, `n_l^2` and, for the
+    /// quarks, `n_l`. They are renormalised and stand apart in the answer.
+    known: Option<Channel>,
+    #[serde(default = "five")]
+    light_flavours: u32,
     momenta: Option<[[f64; 4]; 5]>,
     invariants: Option<[String; 5]>,
     #[serde(default = "top_mass")]
@@ -31,7 +52,16 @@ struct Request {
     /// For tests of the program only: no test of poles close to the way.
     #[serde(default)]
     unguarded: bool,
+    /// Compare the poles of the sums with the prediction; only a complete part can pass.
+    #[serde(default)]
+    poles: bool,
     accuracy: Option<f64>,
+    /// For tests: a refusal ends one chart only, and the sums lack it.
+    #[serde(default)]
+    keep_going: bool,
+    /// Errors of the stored integrals carried in full.
+    #[serde(default)]
+    check: bool,
 }
 
 fn top_mass() -> f64 {
@@ -40,6 +70,10 @@ fn top_mass() -> f64 {
 
 fn higgs_mass() -> f64 {
     125.0
+}
+
+fn five() -> u32 {
+    5
 }
 
 fn one() -> usize {
@@ -51,6 +85,32 @@ fn series(values: &[rug::Complex], errors: &[f64]) -> Value {
         json!({"eps": k as i32 - 4, "re": z.real().to_f64(), "im": z.imag().to_f64(), "abs_error": e})
     };
     values.iter().zip(errors).enumerate().map(order).collect()
+}
+
+fn charts(request: &Request) -> Result<Vec<Chart>> {
+    let Some(records) = &request.records else {
+        return request.charts.iter().map(Chart::load).collect();
+    };
+    let place = twoloop_data::place::directory(request.data.as_ref().map(|d| d.as_ref()))?;
+    let library = Library::open(&place, records.as_ref())?;
+    let mut names: Vec<(String, String)> = vec![];
+    for asked in &request.charts {
+        match asked.split_once('/') {
+            Some((channel, name)) => names.push((channel.into(), name.into())),
+            None => {
+                for (channel, name) in library.names().filter(|n| n.0 == asked) {
+                    let chart = library.entry(channel, name)?;
+                    if chart.lines.iter().any(|l| l.heavy_loops == 0 && l.light_loops == 0) {
+                        names.push((channel.into(), name.into()));
+                    }
+                }
+            }
+        }
+    }
+    if names.is_empty() {
+        return Err(Error::Unsupported("no chart of this name".into()));
+    }
+    names.iter().map(|(channel, name)| library.chart(channel, name)).collect()
 }
 
 fn run() -> Result<Value> {
@@ -71,16 +131,45 @@ fn run() -> Result<Value> {
     };
     let options = Options {
         threads: request.threads,
-        start: request.start,
-        second_start: request.second_start,
+        start: request.start.clone(),
+        second_start: request.second_start.clone(),
         unguarded: request.unguarded,
+        check: request.check,
         accuracy: request.accuracy.unwrap_or(Options::default().accuracy),
         integral_digits: request.integral_digits.unwrap_or(Options::default().integral_digits),
+        memory: request.memory.map_or(Options::default().memory, |m| m << 30),
     };
     let begin = std::time::Instant::now();
-    let charts = request.charts.iter().map(Chart::load).collect::<Result<Vec<_>>>()?;
+    let charts = charts(&request)?;
     let load = begin.elapsed().as_secs_f64();
-    let evaluations = calculator::evaluate(&charts, &event, &options, &RunContext::default())?;
+    let context = RunContext::default();
+    let mut refused = vec![];
+    let mut evaluations = vec![];
+    if request.keep_going {
+        for (chart, found) in charts.iter().zip(calculator::evaluate_each(&charts, &event, &options, &context)?) {
+            match found {
+                Ok(found) => evaluations.push(found),
+                Err(error) => refused.push(json!({"chart": chart.description().name, "why": error.to_string()})),
+            }
+        }
+    } else {
+        evaluations = calculator::evaluate(&charts, &event, &options, &context)?;
+    }
+    if !request.factors.is_empty() {
+        let factors = Factors::load(&request.factors)?;
+        evaluations.push(factors.evaluate(&event, options.threads, options.accuracy, &context)?);
+    }
+    let mut apart = Vec::new();
+    if let Some(channel) = request.known {
+        let light = (channel == Channel::Quarks).then_some((Known::QuarkLight, "n_l"));
+        for (part, name) in [(Known::OneLoopSquared, "one_loop_squared"), (Known::LightSquared, "n_l^2")].into_iter().chain(light) {
+            let begin = std::time::Instant::now();
+            let sums = known(part, channel, &event, request.light_flavours, 10)?;
+            let sums = sums.iter().map(|s| json!({"name": s.name, "first_power_of_eps": s.first, "values": s.values, "abs_errors": s.errors}));
+            let sums = sums.collect::<Vec<_>>();
+            apart.push(json!({"part": name, "sums": sums, "seconds": begin.elapsed().as_secs_f64()}));
+        }
+    }
     let charts = evaluations.iter().map(|e| {
         let lines = e.lines.iter().map(|l| {
             json!({"line": l.name, "series": series(&l.values, &l.errors),
@@ -96,10 +185,19 @@ fn run() -> Result<Value> {
         json!({"part": part, "lines": s.lines,
                "series": series(&s.values, &s.errors)})
     });
+    let mut poles = vec![];
+    for channel in [Channel::Gluons, Channel::Quarks] {
+        if request.poles && evaluations.iter().any(|e| e.channel == channel) {
+            let found = poles::compare(channel, &event, &evaluations)?;
+            let good = found.iter().all(|p| p.agrees());
+            poles.push(json!({"channel": channel, "agree": good, "poles": found}));
+        }
+    }
     Ok(json!({
-        "invariants": event.invariants.iter().map(|x| x.to_string()).collect::<Vec<_>>(),
+        "refused": refused, "poles": poles, "invariants": event.invariants.iter().map(|x| x.to_string()).collect::<Vec<_>>(),
         "meaning": "bare Born projections of single graphs, 2 conj(M0) M2 summed over spins and colours, (alpha_s/(4 pi))^2 and couplings taken out, in GeV^-2; poles of a part do not cancel",
         "load_seconds": load, "charts": charts, "sums": sums.collect::<Vec<_>>(),
+        "renormalised_parts": apart,
     }))
 }
 

@@ -394,6 +394,8 @@ impl StoredIntegrals {
             target,
             eps: eps.clone(),
             digits: ask.digits,
+            check: ask.check,
+            functions: entry.masters,
         };
         Ok((node, entry, key))
     }
@@ -411,7 +413,7 @@ impl StoredIntegrals {
             if target == standing_at(node, entry)? {
                 return standing(&values);
             }
-            system.transport.carry(&values, &target, &eps, ask.digits, threads, ask.context)
+            system.transport.carry(&values, &target, &eps, ask.digits, ask.check, threads, ask.context)
         })
     }
 }
@@ -493,7 +495,7 @@ impl StoredIntegrals {
             let system = self.shared.system(&first.system)?;
             let eps = first.eps.iter().map(|e| fraction(e)).collect::<Result<Vec<_>>>()?;
             let stored = stored_values(node, entry, &system.family.masters)?;
-            let carry = |digits| system.transport.carry(&stored, &first.target, &eps, digits, line.threads, line.context);
+            let carry = |digits| system.transport.carry(&stored, &first.target, &eps, digits, line.check, line.threads, line.context);
             let others: Vec<usize> = (0..=last).filter(|place| *place != near && single[*place] > 0).collect();
             let across = || {
                 let (end, begin) = if single[near] == 0 {
@@ -509,7 +511,7 @@ impl StoredIntegrals {
                 });
                 let places: Vec<Rational> = places.collect();
                 let from = begin.as_ref().unwrap_or(&stored);
-                let found = system.transport.carry_line(from, &asked[far].2.target, &places, &eps, line.digits, line.threads, line.context)?;
+                let found = system.transport.carry_line(from, &asked[far].2.target, &places, &eps, line.digits, line.check, line.threads, line.context)?;
                 Ok((end, found))
             };
             match across() {

@@ -34,6 +34,9 @@ pub trait CoefficientSource: Send + Sync {
     /// Coefficients at `event` for every value of `eps`, in the order of the masters and the
     /// numerators of the chart. An error if one of them cannot be given: never a rough number.
     fn at(&self, event: &Event, eps: &[Rational], threads: usize, context: &RunContext) -> Result<Coefficients>;
+
+    /// Estimated peak of the memory in bytes at `eps` values of eps.
+    fn memory(&self, eps: usize) -> u64;
 }
 
 /// Exact numerators at the event, and the replay of a recorded elimination.
@@ -48,6 +51,10 @@ pub struct Recorded {
 }
 
 impl CoefficientSource for Recorded {
+    fn memory(&self, _eps: usize) -> u64 {
+        1 << 30
+    }
+
     fn at(&self, event: &Event, eps: &[Rational], threads: usize, context: &RunContext) -> Result<Coefficients> {
         let begin = Instant::now();
         let alive = |x: &Index| self.sectors.contains(&sector(x));

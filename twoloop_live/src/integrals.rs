@@ -83,6 +83,8 @@ pub struct Carry<'a> {
     pub node: &'a str,
     /// Relative digits of the transport.
     pub digits: u32,
+    /// See [`crate::chart::Options::check`].
+    pub check: bool,
     pub threads: usize,
     pub context: &'a RunContext,
     /// Transports that other charts at this event may have made.
@@ -96,6 +98,7 @@ pub struct Along<'a> {
     /// As in [`Carry`], with what follows.
     pub node: &'a str,
     pub digits: u32,
+    pub check: bool,
     pub threads: usize,
     pub context: &'a RunContext,
     pub cache: &'a TransportCache,
@@ -104,8 +107,8 @@ pub struct Along<'a> {
 impl Along<'_> {
     /// What the chart will ask for at an event of the chord.
     pub fn ask(&self, place: usize) -> Carry<'_> {
-        let Self { events, chord, node, digits, threads, context, cache } = *self;
-        Carry { event: &events[chord.places[place].0], node, digits, threads, context, cache }
+        let Self { events, chord, node, digits, check, threads, context, cache } = *self;
+        Carry { event: &events[chord.places[place].0], node, digits, check, threads, context, cache }
     }
 }
 
@@ -160,8 +163,8 @@ impl Transport {
     ///
     /// Errors of the node become part of the errors of the result. What nobody knows about
     /// poles between the points of the transport is written in the report, no more.
-    pub fn carry(&self, node: &NodeValues, target: &[Rational; 5], eps: &[Rational], digits: u32, threads: usize, context: &RunContext) -> Result<Integrals> {
-        let mut all = self.carry_line(node, target, &[Rational::from(1)], eps, digits, threads, context)?;
+    pub fn carry(&self, node: &NodeValues, target: &[Rational; 5], eps: &[Rational], digits: u32, check: bool, threads: usize, context: &RunContext) -> Result<Integrals> {
+        let mut all = self.carry_line(node, target, &[Rational::from(1)], eps, digits, check, threads, context)?;
         Ok(all.remove(0))
     }
 
@@ -170,7 +173,7 @@ impl Transport {
     /// equations. RustFlow tests the growth of errors up to the end of the way only, so a result
     /// before the end is never `guarded` and its errors can be stated too small.
     #[allow(clippy::too_many_arguments)]
-    pub fn carry_line(&self, node: &NodeValues, target: &[Rational; 5], places: &[Rational], eps: &[Rational], digits: u32, threads: usize, context: &RunContext) -> Result<Vec<Integrals>> {
+    pub fn carry_line(&self, node: &NodeValues, target: &[Rational; 5], places: &[Rational], eps: &[Rational], digits: u32, check: bool, threads: usize, context: &RunContext) -> Result<Vec<Integrals>> {
         let begin = Instant::now();
         let stored = node;
         let name = &node.event;
@@ -212,7 +215,7 @@ impl Transport {
             // As many as fit into 192 bits, three words of 64: no restart with longer numbers.
             guard_digits: 54u32.saturating_sub(digits).max(16),
             max_points: 400,
-            start_errors: StartErrors::SumOfModuli,
+            start_errors: if check { StartErrors::SumOfModuli } else { StartErrors::Estimated },
             threads,
             ..Default::default()
         };

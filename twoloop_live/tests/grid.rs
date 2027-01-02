@@ -185,15 +185,16 @@ fn a_run_leaves_a_node_that_the_next_run_starts_from() {
     let context = RunContext::default();
     let (library, rule) = (library(&data), GrowthRule::default());
     let (channel, name) = CHARTS[0];
+    let checked = |second| Options { check: true, ..options(None, second) };
     let chart = library.chart(channel, name).unwrap();
 
     let untested = TransportCache::default();
-    chart.evaluate_with(&new, &options(None, None), &context, &untested).unwrap();
+    chart.evaluate_with(&new, &checked(None), &context, &untested).unwrap();
     let growth = library.keep("E671", &new, &untested, &rule).unwrap();
     assert!(growth.file.is_none() && growth.untested > 0, "one way without a guard makes no node: {growth:?}");
 
     let cache = TransportCache::default();
-    let first = chart.evaluate_with(&new, &options(None, Some(NEXT_NEAREST)), &context, &cache).unwrap();
+    let first = chart.evaluate_with(&new, &checked(Some(NEXT_NEAREST)), &context, &cache).unwrap();
     let growth = library.keep("E671", &new, &cache, &rule).unwrap();
     assert_eq!((growth.blocks, growth.near_already), (0, cache.len() / 2), "N600 is at the floor for this small system");
     let rule = GrowthRule { least_gain: 0, ..rule };

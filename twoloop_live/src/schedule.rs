@@ -6,6 +6,8 @@ use std::sync::{Condvar, Mutex};
 /// What a job is expected to need. Wrong numbers cost time or memory, never a result.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Need {
+    /// Before all jobs that are not.
+    pub urgent: bool,
     /// In any unit that is the same for all jobs.
     pub cost: f64,
     /// Bytes at the same time.
@@ -31,7 +33,7 @@ pub fn run<T: Send>(
     job: impl Fn(usize) -> Result<T> + Sync,
 ) -> Result<Vec<T>> {
     let mut waiting = (0..needs.len()).collect::<Vec<_>>();
-    waiting.sort_by(|&a, &b| needs[a].cost.total_cmp(&needs[b].cost).then(b.cmp(&a)));
+    waiting.sort_by(|&a, &b| needs[a].urgent.cmp(&needs[b].urgent).then(needs[a].cost.total_cmp(&needs[b].cost)).then(b.cmp(&a)));
     let state = Mutex::new(State { waiting, free: memory, failed: false });
     let change = Condvar::new();
     let results = Mutex::new((0..needs.len()).map(|_| None).collect::<Vec<Option<Result<T>>>>());
@@ -98,7 +100,7 @@ mod tests {
 
     #[test]
     fn longest_first_within_the_memory_and_in_the_old_order() {
-        let needs = (0..40u64).map(|i| Need { cost: (i * 7 % 40) as f64, memory: i % 5 + 1 }).collect::<Vec<_>>();
+        let needs = (0..40u64).map(|i| Need { urgent: false, cost: (i * 7 % 40) as f64, memory: i % 5 + 1 }).collect::<Vec<_>>();
         let (used, most, order) = (AtomicU64::new(0), AtomicU64::new(0), Mutex::new(vec![]));
         for threads in [1, 4] {
             order.lock().unwrap().clear();
@@ -120,9 +122,9 @@ mod tests {
 
     #[test]
     fn a_job_above_the_limit_runs_and_a_failure_ends_the_rest() {
-        let large = [Need { cost: 1.0, memory: 100 }, Need { cost: 2.0, memory: 1 }];
+        let large = [Need { urgent: false, cost: 1.0, memory: 100 }, Need { urgent: false, cost: 2.0, memory: 1 }];
         assert_eq!(run(&large, 3, 10, &RunContext::default(), Ok).unwrap(), [0, 1]);
-        let needs = [Need { cost: 1.0, memory: 1 }; 20];
+        let needs = [Need { urgent: false, cost: 1.0, memory: 1 }; 20];
         let found = run(&needs, 2, 10, &RunContext::default(), |i| {
             if i == 3 { Err(Error::Internal("three".into())) } else { Ok(i) }
         });

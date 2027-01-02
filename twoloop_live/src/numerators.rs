@@ -255,7 +255,7 @@ impl Externals {
 
 /// The eleven products of a loop momentum with itself, the other one and the external
 /// momenta: `k.k, k.l, l.l, k.p, l.p`.
-const UNKNOWNS: [(usize, usize); 11] = [
+pub(crate) const UNKNOWNS: [(usize, usize); 11] = [
     (0, 0), (0, 1), (1, 1), (0, 2), (0, 3), (0, 4), (0, 5), (1, 2), (1, 3), (1, 4), (1, 5),
 ];
 

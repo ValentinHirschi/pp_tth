@@ -15,8 +15,12 @@ Every contribution goes the same way: **event → charts → coefficients → in
 | many events | `scan::prepare(&charts, &events, …)`, `scan::rotations` | `scan.rs` |
 | Laurent series | `Fit::new(eps, highest, bits)`, `eps^-4 … eps^0` from 16 values of eps, 8 for some charts | `laurent.rs` |
 | all charts of an event | `calculator::evaluate(&charts, …)`, `TransportCache`: charts with the same equations, node, placement, eps and digits share one transport, across both channels | `calculator.rs` |
-| order of jobs | `schedule::run(&needs, threads, memory, …)`: longest first under a memory limit; the calculator does not use it yet | `schedule.rs` |
+| pole test | `poles::compare(channel, &event, &evaluations)`: the poles of the sum against the prediction of `twoloop_scheme`, by powers of n_l, n_h and N; only a complete part can pass | `poles.rs` |
+| order of jobs | `schedule::run(&needs, threads, memory, …)`: transports first, then charts, both the longest first, under a memory limit | `schedule.rs` |
 | line, sum | `Line`, `LineName`, `sum::sum_by(evaluations, key) -> Series`, `sum::by_part` (channel, interference or square, n_h, n_l, power of N) | `chart.rs`, `sum.rs` |
+| products and insertions | `loops::Factors::load(&folders)`, `.evaluate(&event, threads, accuracy, &context) -> Evaluation`: the same lines as a chart, no node, no transport; crate `factor_live` | `loops.rs` |
+| parts of other crates | `known::known(part, channel, &event, n_light, digits)`: squared one loop, `n_l^2` of both channels, light loop of the quarks; **renormalised** sums, not bare lines | `known.rs` |
+| numerators of quark graphs with closed fermion loops, once | programs `twoloop-graphs`, `twoloop-factor-graphs` | `graphs.rs`, `traces.rs`, `colour.rs` |
 | errors | `Error::{Kinematics, Unsupported, Accuracy, Data, Interrupted, Internal}` | `error.rs` |
 | preparation, once per chart | `record::make(settings, folder)`, program `twoloop-record` | `record.rs`, `equations.rs` |
 
@@ -45,12 +49,25 @@ Every contribution goes the same way: **event → charts → coefficients → in
 - At the stored event itself nothing is carried.
 - The coefficients come from `Replayed` if the data have the reduction of the chart, else from `Recorded`.
 
+## Closed loops
+- Quarks, one closed top loop: 23 charts (T01 to T14 with exchanges) and the package `factors-qq-top`. The charts P01 to P05 hold the same products as that package: take one of the two, never both.
+- Gluons, one closed top loop: 105 of the 360 gluon charts hold these graphs beside others (`heavy_loops` of a line says it); the products are in the package `factors-gg`.
+- Gluons, one light loop, 407 graphs: 251 are the package `factors-gg-light`. A light quark has the same propagator as a gluon, so the other 156 are further numerators of eleven gluon charts, which are transported anyway. 22 of them fit only one chart each (Md5b063bf99-FamId, four of Mcd5435b3bd), so fewer than eleven charts do not hold all.
+- Quarks with a light loop, `n_l n_h` of the quarks, `n_l^2` and the squared one loop come from other crates (`known.rs`).
+- The equations of the coefficients are written in the momenta of the chart: for a chart with `placement` other than `identity` the columns of `lines` **and** the vectors of the operators in `rows` are exchanged. Unexchanged ones give wrong numbers without an error.
+- Graph numbers of different lists overlap. A line is named by graph, `heavy_loops` and `light_loops` together.
+- Charts with 8 values of eps are accepted; their fit error is calibrated with products known to 30 digits.
+- `twoloop-node` calculates the lines of a chart with stored integrals, without a transport, from recorded or replayed coefficients.
+- Requests of `twoloop-live`: `"factors": [folders]` adds the packages to the sums, `"known": "gg"` or `"qqbar"` gives the renormalised parts apart.
+
 ## Coefficients by replay
 `Replayed::new(numerators, packed, placement, masters)` takes one file a family and channel: the chosen equations in their order and where a number is exactly zero, 0.5 MB packed on average; no pattern of the elimination, which is found again on the way. The same file serves all crossings: `placement` is the exchange of momenta from the chart to the crossing that was recorded, and is **not** the placement of the transport. `m_H/m_t` enters only through the event, but the zeros were found at 125/173.3.
 
 Numbers are sums of 3 doubles, eight values of eps side by side (AVX-512, AVX2 or plain, same results). Beside them runs a replay with one double less for the group with the smallest eps; the difference is the measured loss and gives the errors. If they miss the goal written in the file (good bits relative to the largest coefficient of a numerator, for six digits of every line), exact numbers modulo a prime tell which coefficients vanish and whether a pivot does; then another record is made, or 4 and 5 doubles are used, and after that the call refuses. `at_with_report` says what was needed. `Replayed::memory(eps)` estimates the peak in bytes (0.4 to 14 GiB).
 
 `Replayed::with_combinations(..)` adds sums of integrals after the numerators, for a chart whose transported integrals are not its masters (family `Md553a7978f`, five integrals with another numerator). Their factors are linear in the invariants after `placement`, so all crossings have the same combinations.
+
+`Replayed::with_sums(..)` reduces sums of numerators with constant factors in place of the single numerators; `values` then has one entry for every sum. For graphs that enter with the same colour and the same tree.
 
 The numerators come from `numerators::sums_at`: sums of stored numerators with factors, rounded to about 380 bits, eight times faster than `Numerator::at` and equal to 110 digits. The exact ones are formed only for the test modulo a prime.
 
@@ -59,7 +76,7 @@ Charts of `stored::Library` start at `grid::NEAREST` unless `Options::start` nam
 
 The forecast (crate `twoloop_grid`) follows from the thresholds alone and is a lower bound: it orders the starts, runs need up to twice as many samples. All stored events of the release descend from one of them, so two starts test the transport, not that origin.
 
-`library.keep(name, &event, &cache, &GrowthRule::default())` makes a new stored event from the results of a run, for the ways that it carried. A block is taken only if it was guarded or if the run had a second start and both results agree for every integral; then `twoloop_grid::GrowthRule` decides. It is used from the next `Library::open` on.
+`library.keep(name, &event, &cache, &GrowthRule::default())` makes a new stored event from the results of a run, for the ways that it carried. The run needs `Options::check`, errors carried in full. A block is taken only if it was guarded or if the run had a second start and both results agree for every integral; then `twoloop_grid::GrowthRule` decides. It is used from the next `Library::open` on.
 
 ## Many events
 ```rust
@@ -81,7 +98,9 @@ RustFlow does not know the zeros of the denominators of a recorded system. `Tran
 ## Changes
 - 0: first version.
 - 0, same day, after a review: fit tested with orders 9 and 10 (values of eps in pairs: 9 tests odd orders only); `LineName` has `kind`, `heavy_loops`, `light_loops`; sums keep them apart; refusal without a guard; `Coefficients::relative_errors`, rounding counted before terms cancel; `Options::accuracy`.
-- 0, 2 January: `Replayed`, a second `CoefficientSource`. Later `numerators::sums_at`, `Replayed::memory` and `Replayed::with_combinations`.
+- 0, same day: products and insertions (`loops.rs`), parts of other crates (`known.rs`), generators for quark graphs with closed loops, 8 values of eps. With two starts a line is the result with the smaller error.
+- 0, 2 January: `Replayed`, a second `CoefficientSource`. Later `numerators::sums_at`, `Replayed::memory`, `Replayed::with_combinations` and `Replayed::with_sums`.
+- 0, 2 January: errors of the stored integrals are estimated unless `Options::check` asks for the full sum. An event is refused if a top quark and the Higgs boson have a squared mass of 9 m_t² or more (threshold of three top quarks), no longer by its energy; above 693 GeV no transport has been compared yet.
 - 0, 2 January: start at the nearest stored event, each way for itself; events on a line (`scan`).
 
 ## Compared so far (2 January 2027)
@@ -90,4 +109,11 @@ RustFlow does not know the zeros of the denominators of a recorded system. `Tran
 - 1 and 8 threads give the same digits. Without a guard, and with an accuracy out of reach, the call refuses.
 - Coefficients: `Recorded` and `Replayed` agree within the stated errors at N600 and at the 640 GeV event for both charts (`examples/two_sources.rs`). They share the equations and the numerators, nothing else.
 - Coefficients of all 360 gluon and 77 quark charts at N600 from `Replayed` against the stored eliminations with 512-bit numbers: none missing, the largest difference 1.5e-29 of the largest coefficient of a numerator; within the stated error in all charts but one, where four and five doubles agree with each other and the stored numbers are the worse ones. 5,500 CPU seconds in all, numerators included, 16 values of eps.
-- Not compared: every other chart, and no sum of a whole part yet.
+- Closed loops at N600 and D05, with stored integrals and no transport: the `n_l` and `n_l n_h` totals of the gluons equal those of a separate program to 2e-13, the `n_h` and `n_h^2` totals of the quarks the stored ones to 1e-12. All poles of these parts, and with the stored values of the 360 charts those of the gluons for `n_l = 0`, agree with the poles that follow from one-loop amplitudes, in the 8 digits compared.
+- The 23 quark charts with a top loop from T2 to N600 with a second start: each equals its value with stored integrals to 3e-16, the total the stored one to 1e-12.
+- The same in one call at a new event (10.565, -3.067, -2.789, -2.503, -2.477), from N600 with D05 as second start: the poles of the quark parts with one and two closed top loops, and of the gluon products for `n_h^2` and `n_l n_h`, are right to 1e-8 relative or better.
+- The six light-loop charts of the gluons that have a transport of their own, from T2 to N600 with a second start: 2.2e-16 from their values with stored integrals. The other five take their integrals from several systems and need the loader of the stored data.
+- `Replayed` against `Recorded` for the eleven light-loop charts and the 23 quark charts with a top loop, N600 and D05: 4.5e-15 or better.
+- A point where `t14 + t24 = -s12/2` exactly: some charts are refused, because the equations have a pole there. The others agree with a point 1e-11 away.
+- From the data folder (node T2, replayed coefficients, all transports and charts as jobs): one gluon and one quark chart at N600, all 50 numbers equal to the stored ones within the errors. Both together 69 CPU s.
+- Not compared: every other chart with a transport, and no sum of a whole part without a closed loop.

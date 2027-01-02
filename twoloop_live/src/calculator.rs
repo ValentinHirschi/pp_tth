@@ -1,11 +1,11 @@
 //! Many charts at one event.
 use crate::chart::{Chart, Evaluation, Options};
-use crate::common::parallel;
 use crate::error::Result;
-use crate::integrals::Integrals;
+use crate::integrals::{Carry, Integrals};
 use crate::kinematics::Event;
+use crate::schedule::{self, Need};
 use rustflow::RunContext;
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::sync::{Arc, Mutex, OnceLock};
 
 /// What decides the result of a transport: digests of the equations and of the stored
@@ -19,6 +19,10 @@ pub struct TransportKey {
     pub target: [rug::Rational; 5],
     pub eps: Vec<String>,
     pub digits: u32,
+    /// Errors of the stored integrals in full ([`Options::check`]).
+    pub check: bool,
+    /// Number of integrals, for the order of the jobs.
+    pub functions: usize,
 }
 
 type Slot = Arc<OnceLock<Result<Arc<Integrals>>>>;
@@ -56,15 +60,60 @@ impl TransportCache {
     }
 }
 
+/// CPU seconds and bytes of a transport of `functions` integrals for eight values of eps, and
+/// CPU seconds of a reduction for a byte of its memory. Rough: they only set the order of the jobs.
+const TRANSPORT_SECONDS: f64 = 8e-4;
+const TRANSPORT_BYTES: u64 = 4_000;
+const REDUCTION_SECONDS: f64 = 8e-9;
+
 /// All charts at an event, in the order of `charts`. The first refusal ends the call.
+///
+/// Every different transport and every chart is a job of its own. All transports start before
+/// the first chart, both the longest first, so a chart waits at the end for running transports
+/// only. `options.memory` limits what the running jobs are expected to need.
 pub fn evaluate(charts: &[Chart], event: &Event, options: &Options, context: &RunContext) -> Result<Vec<Evaluation>> {
+    run(charts, event, options, context, true)?.into_iter().collect()
+}
+
+/// The same, but a refusal ends one chart only. For tests: a sum needs all charts.
+pub fn evaluate_each(charts: &[Chart], event: &Event, options: &Options, context: &RunContext) -> Result<Vec<Result<Evaluation>>> {
+    run(charts, event, options, context, false)
+}
+
+fn run(charts: &[Chart], event: &Event, options: &Options, context: &RunContext, stop: bool) -> Result<Vec<Result<Evaluation>>> {
     let cache = TransportCache::default();
     let threads = options.threads.max(1);
-    let at_once = threads.min(charts.len()).max(1);
-    let each = Options { threads: threads / at_once, ..options.clone() };
-    let found = parallel(at_once, charts.len(), |i| {
-        context.cancellation.check()?;
-        charts[i].evaluate_with(event, &each, context, &cache)
+    let mut transports = vec![];
+    let mut known = HashSet::new();
+    for (number, chart) in charts.iter().enumerate() {
+        for (node, key) in chart.transports(event, options, context, &cache)? {
+            if known.insert(key.clone()) {
+                transports.push((number, node, key));
+            }
+        }
+    }
+    let size = |n: usize| (n * n).max(1);
+    let mut needs = vec![];
+    for (_, _, key) in &transports {
+        let n = size(key.functions);
+        needs.push(Need { urgent: true, cost: n as f64 * TRANSPORT_SECONDS, memory: n as u64 * TRANSPORT_BYTES });
+    }
+    for chart in charts {
+        let memory = chart.memory();
+        needs.push(Need { urgent: false, cost: memory as f64 * REDUCTION_SECONDS, memory });
+    }
+    let each = Options { threads: (threads / needs.len().max(1)).max(1), ..options.clone() };
+    let found = schedule::run(&needs, threads, options.memory, context, |job| {
+        let Some((number, node, key)) = transports.get(job) else {
+            let found = charts[job - transports.len()].evaluate_with(event, &each, context, &cache);
+            return if stop { found.map(|e| Some(Ok(e))) } else { Ok(Some(found)) };
+        };
+        let ask = Carry { event, node, digits: options.integral_digits, check: options.check, threads: each.threads, context, cache: &cache };
+        // The cache keeps a failure for the charts that need this transport.
+        match charts[*number].carry(key, &ask) {
+            Err(error) if stop => Err(error),
+            _ => Ok(None),
+        }
     });
-    found.into_iter().collect()
+    Ok(found?.into_iter().flatten().collect())
 }

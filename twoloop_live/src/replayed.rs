@@ -18,14 +18,19 @@ use std::time::Instant;
 /// the chart of the record; so all crossings of a family have the same combinations.
 pub type Combination = Vec<(Index, [i32; 6])>;
 
+/// Numbers of numerators with their factors.
+pub type Sum = Vec<(usize, Rational)>;
+
 pub struct Replayed {
     numerators: Vec<Numerator>,
+    /// Sums of numerators that are reduced in their place, if there are any.
+    sums: Vec<Sum>,
     /// Wanted in terms of the masters too, after the numerators.
     combinations: Vec<Combination>,
     record: Record,
     placement: Placement,
     /// Place of every master of the chart in the record.
-    places: Vec<usize>,
+    places: Vec<Option<usize>>,
 }
 
 impl Replayed {
@@ -39,15 +44,30 @@ impl Replayed {
         let record = Record::from_bytes(&bytes)?;
         let own = record.equations.masters.iter().enumerate();
         let own: HashMap<&Index, usize> = own.map(|(i, m)| (m, i)).collect();
-        let places = masters.iter().map(|m| own.get(m).copied()).collect::<Option<Vec<usize>>>();
-        match places {
-            Some(places) if places.len() == own.len() => Ok(Self { numerators, combinations: vec![], record, placement, places }),
-            _ => Err(Error::Data("the record of the reduction has other masters than the chart".into())),
+        let places = masters.iter().map(|m| own.get(m).copied()).collect::<Vec<Option<usize>>>();
+        // A chart can list masters that none of its numerators needs: their coefficients are
+        // zero. The other way round an integral would be lost.
+        if places.iter().flatten().count() == own.len() {
+            Ok(Self { numerators, sums: vec![], combinations: vec![], record, placement, places })
+        } else {
+            Err(Error::Data("the record of the reduction has other masters than the chart".into()))
         }
     }
 }
 
 impl Replayed {
+    /// Reduces these sums in place of the single numerators: [`Coefficients::values`] then has
+    /// one entry for every sum. Worth it where many graphs of a chart enter with the same
+    /// colour and the same tree, as the reduction of the numerators is a good quarter of the work.
+    /// The errors are relative to the sums, so nothing that cancels between graphs is lost.
+    pub fn with_sums(mut self, sums: Vec<Sum>) -> Result<Self> {
+        if sums.iter().flatten().any(|(i, _)| *i >= self.numerators.len()) {
+            return Err(Error::Data("a sum names a numerator that the chart does not have".into()));
+        }
+        self.sums = sums;
+        Ok(self)
+    }
+
     /// Gives these combinations of integrals in terms of the masters too, as further entries of
     /// [`Coefficients::values`] after the numerators. A chart needs it if its transported
     /// integrals are not its masters, for example if they have another numerator.
@@ -61,6 +81,18 @@ impl Replayed {
     pub fn memory(&self, eps: usize) -> usize {
         self.record.memory(eps)
     }
+}
+
+fn summed(sum: &Sum, numerators: &[Vec<Request>]) -> Vec<Request> {
+    let mut out: HashMap<Index, [Rational; 3]> = HashMap::new();
+    for (number, factor) in sum {
+        for (index, values) in &numerators[*number] {
+            let entry = out.entry(*index).or_default();
+            entry.iter_mut().zip(values).for_each(|(x, y)| *x += Rational::from(y * factor));
+        }
+    }
+    out.retain(|_, x| x.iter().any(|x| *x != 0));
+    out.into_iter().collect()
 }
 
 fn combined(combination: &Combination, invariants: &[Rational; 5]) -> Vec<Request> {
@@ -91,6 +123,10 @@ pub struct Needed {
 }
 
 impl CoefficientSource for Replayed {
+    fn memory(&self, eps: usize) -> u64 {
+        Replayed::memory(self, eps) as u64
+    }
+
     fn at(&self, event: &Event, eps: &[Rational], threads: usize, context: &RunContext) -> Result<Coefficients> {
         Ok(self.at_with_report(event, eps, threads, context)?.0)
     }
@@ -100,12 +136,16 @@ impl Replayed {
     /// The coefficients, and how long the numbers had to be.
     pub fn at_with_report(&self, event: &Event, eps: &[Rational], threads: usize, context: &RunContext) -> Result<(Coefficients, Needed)> {
         let begin = Instant::now();
-        let requests = parallel(threads, self.numerators.len(), |i| {
-            context.cancellation.check()?;
-            let one = vec![(0, Rational::from(1))];
-            sums_at(&self.numerators[i..=i], &[one], event)
-        });
-        let mut requests = requests.into_iter().collect::<Result<Vec<_>>>()?.concat();
+        let mut requests = if self.sums.is_empty() {
+            let requests = parallel(threads, self.numerators.len(), |i| {
+                context.cancellation.check()?;
+                let one = vec![(0, Rational::from(1))];
+                sums_at(&self.numerators[i..=i], &[one], event)
+            });
+            requests.into_iter().collect::<Result<Vec<_>>>()?.concat()
+        } else {
+            sums_at(&self.numerators, &self.sums, event)?
+        };
         let invariants = event.placed(self.placement);
         let others: Vec<Vec<Request>> = self.combinations.iter().map(|c| combined(c, &invariants)).collect();
         requests.extend(others.iter().cloned());
@@ -117,7 +157,10 @@ impl Replayed {
             let all = parallel(threads, self.numerators.len(), |i| {
                 if stop() { Err(Fault::Stopped) } else { self.numerators[i].at(event).map_err(|e| e.to_string().into()) }
             });
-            all.into_iter().chain(others.iter().cloned().map(Ok)).collect()
+            let all = all.into_iter().collect::<std::result::Result<Vec<_>, Fault>>()?;
+            let sums = self.sums.iter().map(|s| summed(s, &all));
+            let words: Vec<_> = if self.sums.is_empty() { all.clone() } else { sums.collect() };
+            Ok(words.into_iter().chain(others.iter().cloned()).collect())
         };
         let found = self.record.coefficients(&point, &requests, &exact, eps, threads, &stop)?;
         let needed = Needed { doubles: found.doubles, own_record: found.special };
@@ -125,7 +168,8 @@ impl Replayed {
         let mut relative_errors = vec![];
         for (word, errors) in found.values.into_iter().zip(&found.errors) {
             let mut word = word;
-            let sizes = self.places.iter().map(|&p| {
+            let sizes = self.places.iter().map(|p| {
+                let Some(p) = *p else { return 0.0 };
                 // The smallest of all values of eps, so that the error is never too small.
                 let least = |v: &Vec<rug::Float>| {
                     let sizes = v.iter().map(|x| x.to_f64().abs()).filter(|x| *x > 0.0);
@@ -133,8 +177,8 @@ impl Replayed {
                 };
                 word[p].as_ref().map_or(0.0, least)
             });
-            relative_errors.push(sizes.zip(&self.places).map(|(s, &p)| if s > 0.0 { errors[p] / s } else { 0.0 }).collect());
-            values.push(self.places.iter().map(|&p| word[p].take()).collect());
+            relative_errors.push(sizes.zip(&self.places).map(|(s, p)| p.filter(|_| s > 0.0).map_or(0.0, |p| errors[p] / s)).collect());
+            values.push(self.places.iter().map(|p| p.and_then(|p| word[p].take())).collect());
         }
         let coefficients = Coefficients {
             values,
