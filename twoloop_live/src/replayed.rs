@@ -91,6 +91,10 @@ pub struct Needed {
 }
 
 impl CoefficientSource for Replayed {
+    fn memory(&self, eps: usize) -> u64 {
+        Replayed::memory(self, eps) as u64
+    }
+
     fn at(&self, event: &Event, eps: &[Rational], threads: usize, context: &RunContext) -> Result<Coefficients> {
         Ok(self.at_with_report(event, eps, threads, context)?.0)
     }

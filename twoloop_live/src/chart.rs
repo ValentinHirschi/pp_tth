@@ -113,11 +113,14 @@ pub struct Options {
     pub unguarded: bool,
     /// Largest error of a line over its largest order. Above it the call refuses.
     pub accuracy: f64,
+    /// Bytes that the jobs running side by side may need together, by estimate; a job that
+    /// needs more runs alone.
+    pub memory: u64,
 }
 
 impl Default for Options {
     fn default() -> Self {
-        Self { integral_digits: 28, threads: 1, start: None, second_start: None, unguarded: false, accuracy: 1e-6 }
+        Self { integral_digits: 28, threads: 1, start: None, second_start: None, unguarded: false, accuracy: 1e-6, memory: 32 << 30 }
     }
 }
 
@@ -185,6 +188,7 @@ impl FolderIntegrals {
             target: ask.event.placed(self.description.placement),
             eps: self.description.eps.clone(),
             digits: ask.digits,
+            functions: self.description.masters.len(),
         }
     }
 
@@ -317,6 +321,11 @@ impl Chart {
             && found.values.iter().all(|v| v.len() == count)
             && found.errors.iter().all(|v| v.len() == count);
         if good { Ok(found) } else { Err(Error::Internal(format!("chart {}: the integrals have other sizes", self.description.name))) }
+    }
+
+    /// Estimated peak of the memory of an evaluation without its transports, in bytes.
+    pub fn memory(&self) -> u64 {
+        self.coefficients.memory(self.eps.len())
     }
 
     pub fn description(&self) -> &Description {

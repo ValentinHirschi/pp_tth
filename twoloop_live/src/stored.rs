@@ -378,6 +378,7 @@ impl StoredIntegrals {
             target: ask.event.placed(way.placement.into()),
             eps: eps.clone(),
             digits: ask.digits,
+            functions: entry.masters,
         };
         Ok((node, entry, key))
     }
