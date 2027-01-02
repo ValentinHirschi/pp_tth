@@ -100,7 +100,8 @@ impl Transport {
         }
         let choice = CollocationOptions {
             digits: digits,
-            guard_digits: 16,
+            // As many as fit into 192 bits, three words of 64: no restart with longer numbers.
+            guard_digits: 54u32.saturating_sub(digits).max(16),
             max_points: 400,
             start_errors: StartErrors::SumOfModuli,
             threads,

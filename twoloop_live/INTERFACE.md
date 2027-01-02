@@ -11,6 +11,7 @@ Every contribution goes the same way: **event → charts → coefficients → in
 | transport | `Transport::carry(&node, &target, &eps, digits, threads, &context) -> Integrals` | `integrals.rs` |
 | Laurent series | `Fit::new(eps, highest, bits)`, `eps^-4 … eps^0` from 16 values of eps | `laurent.rs` |
 | all charts of an event | `calculator::evaluate(&charts, …)`, `TransportCache`: charts with the same equations, node, placement, eps and digits share one transport, across both channels | `calculator.rs` |
+| order of jobs | `schedule::run(&needs, threads, memory, …)`: longest first under a memory limit; the calculator does not use it yet | `schedule.rs` |
 | line, sum | `Line`, `LineName`, `sum::sum_by(evaluations, key) -> Series`, `sum::by_part` (channel, interference or square, n_h, n_l, power of N) | `chart.rs`, `sum.rs` |
 | errors | `Error::{Kinematics, Unsupported, Accuracy, Data, Interrupted, Internal}` | `error.rs` |
 | preparation, once per chart | `record::make(settings, folder)`, program `twoloop-record` | `record.rs`, `equations.rs` |
@@ -47,4 +48,5 @@ RustFlow does not know the zeros of the denominators of a recorded system. `Tran
 - N600, one gluon chart (Md8dda5b17e-FamBeam, 4 lines) and one quark chart (M50201ed2d8-FamBeam, 6 lines): equal to the values of the earlier programs in double precision. Same start event and same method, so this tests the program, not the method.
 - A new event at 640 GeV, started from T2 and from D05: both charts agree within their errors (relative 1e-17 and better at eps^0). Both ways share the coefficients, so this does not test those.
 - 1 and 8 threads give the same digits. Without a guard, and with an accuracy out of reach, the call refuses.
+- Coefficients: `Recorded` and `Replayed` agree within the stated errors at N600 and at the 640 GeV event for both charts (`examples/two_sources.rs`). They share the equations and the numerators, nothing else.
 - Not compared: every other chart, and no sum of a whole part yet.

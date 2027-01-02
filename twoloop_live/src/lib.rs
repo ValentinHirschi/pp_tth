@@ -19,6 +19,7 @@ pub mod numerators;
 pub mod record;
 pub mod replay;
 pub mod replayed;
+pub mod schedule;
 pub mod sum;
 mod wide;
 
