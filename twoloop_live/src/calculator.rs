@@ -7,6 +7,7 @@ use crate::saved::Saved;
 use crate::schedule::{self, Need};
 use crate::sum;
 use rustflow::RunContext;
+use std::borrow::Borrow;
 use std::collections::{HashMap, HashSet};
 use std::path::Path;
 use std::sync::{Arc, Mutex, OnceLock};
@@ -80,6 +81,9 @@ impl TransportCache {
     }
 }
 
+/// Further digits of the integrals of a chart whose first result is not good enough for the sum.
+const MORE_DIGITS: u32 = 14;
+
 /// CPU seconds and bytes of a transport of `functions` integrals for eight values of eps, and
 /// CPU seconds of a reduction for a byte of its memory. Rough: they only set the order of the jobs.
 const TRANSPORT_SECONDS: f64 = 8e-4;
@@ -101,7 +105,20 @@ pub fn evaluate(charts: &[Chart], event: &Event, options: &Options, context: &Ru
 /// The same without the test of the accuracy, so that one bad part does not take the others with
 /// it. The caller has to ask [`sum::misses`] and to show what it says.
 pub fn evaluate_open(charts: &[Chart], event: &Event, options: &Options, context: &RunContext) -> Result<Vec<Evaluation>> {
-    run(charts, event, options, context, true)?.into_iter().collect()
+    let mut found = run(charts, event, options, context, true)?.into_iter().collect::<Result<Vec<_>>>()?;
+    // In a few charts large terms cancel, and the usual digits leave too little. Only these again.
+    let again = sum::spoilers(&found, options.accuracy);
+    if !again.is_empty() {
+        let charts = again.iter().map(|i| &charts[*i]).collect::<Vec<_>>();
+        let more = Options { integral_digits: options.integral_digits + MORE_DIGITS, ..options.clone() };
+        for (place, better) in again.into_iter().zip(run(&charts, event, &more, context, false)?) {
+            // One that fails or is not better leaves the first result, with its stated errors.
+            if let Ok(better) = better && sum::largest_error(&better) < sum::largest_error(&found[place]) {
+                found[place] = better;
+            }
+        }
+    }
+    Ok(found)
 }
 
 /// The same, but a refusal ends one chart only. For tests: a sum needs all charts.
@@ -109,13 +126,13 @@ pub fn evaluate_each(charts: &[Chart], event: &Event, options: &Options, context
     run(charts, event, options, context, false)
 }
 
-fn run(charts: &[Chart], event: &Event, options: &Options, context: &RunContext, stop: bool) -> Result<Vec<Result<Evaluation>>> {
+fn run<C: Borrow<Chart> + Sync>(charts: &[C], event: &Event, options: &Options, context: &RunContext, stop: bool) -> Result<Vec<Result<Evaluation>>> {
     let cache = options.save.as_ref().map_or_else(|| Ok(TransportCache::default()), |folder| TransportCache::with_folder(folder))?;
     let threads = options.threads.max(1);
     let mut transports = vec![];
     let mut known = HashSet::new();
     for (number, chart) in charts.iter().enumerate() {
-        for (node, key) in chart.transports(event, options, context, &cache)? {
+        for (node, key) in chart.borrow().transports(event, options, context, &cache)? {
             if known.insert(key.clone()) {
                 transports.push((number, node, key));
             }
@@ -128,13 +145,13 @@ fn run(charts: &[Chart], event: &Event, options: &Options, context: &RunContext,
         needs.push(Need { urgent: true, cost: n as f64 * TRANSPORT_SECONDS, memory: n as u64 * TRANSPORT_BYTES });
     }
     for chart in charts {
-        let memory = chart.memory();
+        let memory = chart.borrow().memory();
         needs.push(Need { urgent: false, cost: memory as f64 * REDUCTION_SECONDS, memory });
     }
     let each = Options { threads: (threads / needs.len().max(1)).max(1), ..options.clone() };
     let found = schedule::run(&needs, threads, options.memory, context, |job| {
         let Some((number, node, key)) = transports.get(job) else {
-            let chart = &charts[job - transports.len()];
+            let chart = charts[job - transports.len()].borrow();
             return if stop {
                 chart.evaluate_open(event, &each, context, &cache).map(|e| Some(Ok(e)))
             } else {
@@ -143,7 +160,7 @@ fn run(charts: &[Chart], event: &Event, options: &Options, context: &RunContext,
         };
         let ask = Carry { event, node, digits: options.integral_digits, check: options.check, threads: each.threads, context, cache: &cache };
         // The cache keeps a failure for the charts that need this transport.
-        match charts[*number].carry(key, &ask) {
+        match charts[*number].borrow().carry(key, &ask) {
             Err(error) if stop => Err(error),
             _ => Ok(None),
         }
