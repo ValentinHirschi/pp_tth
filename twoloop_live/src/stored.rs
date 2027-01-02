@@ -381,9 +381,10 @@ impl StoredIntegrals {
             (ask.node.to_owned(), way.placement)
         };
         let node = self.shared.node(&name)?;
-        let entry = node.find(&way.system, placement, set).ok_or_else(|| {
-            Error::Data(format!("the stored point {name} has no integrals of {} for {set}", way.system))
-        })?;
+        let Some(entry) = node.find(&way.system, placement, set) else {
+            let masters = self.shared.system_file(&way_file(&way.system))?.0.masters;
+            return Err(node.missing(&way.system, placement, set, &masters).into());
+        };
         if node.head.eps.get(set) != Some(eps) {
             return Err(Error::Data(format!("the stored point {name} has other values of eps for {set}")));
         }
